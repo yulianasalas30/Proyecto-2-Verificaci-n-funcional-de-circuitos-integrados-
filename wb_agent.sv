@@ -120,7 +120,7 @@ class wb_driver extends uvm_driver #(wb_item);
     vif.drv_cb.sel <= 4'b0000;
   endtask
 
-  //wb_rst_i es activo en alto y asíncrono
+  //wb_rst_i es activo en alto y asncrono
   task do_reset(int unsigned n);
     @(vif.drv_cb);
     bus_idle();
@@ -159,7 +159,7 @@ do begin
         `uvm_fatal("WB_DRV", $sformatf("sin ack despues de 1000 ciclos: %s", it.convert2string()))
     end while (vif.drv_cb.ack !== 1'b1);
     //en lectura devolvemos la palabra completa
-    //el adaptador del RAL saca el byte que corresponde con byte_data()
+    //el adaptador del RAL saca el byte que corresponde con byte_data
     if (!it.we) it.data = vif.drv_cb.dat_s2m;
     it.stamp = vif.drv_cb.cnt;
     bus_idle();
@@ -227,4 +227,34 @@ class wb_monitor extends uvm_monitor;
       end
     end
   endtask
+endclass
+
+//-------------------------------------------agente-----------------------------------------------------
+class wb_agent extends uvm_agent;
+  `uvm_component_utils(wb_agent)
+  uart_wb_agent_cfg cfg;
+  wb_sequencer sqr;
+  wb_driver drv;
+  wb_monitor mon;
+
+  function new(string name, uvm_component parent);
+    super.new(name, parent);
+  endfunction
+
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    if (!uvm_config_db#(uart_wb_agent_cfg)::get(this, "", "cfg", cfg))
+      `uvm_fatal("NOCFG","wb_agent no encontró uart_wb_agent_cfg")
+
+    mon = wb_monitor::type_id::create("mon", this);
+    if (cfg.is_active == UVM_ACTIVE) begin
+      sqr= wb_sequencer::type_id::create("sqr", this);
+      drv= wb_driver::type_id::create("drv", this);
+    end
+  endfunction
+
+  function void connect_phase(uvm_phase phase);
+    if (cfg.is_active== UVM_ACTIVE)
+      drv.seq_item_port.connect(sqr.seq_item_export);
+  endfunction
 endclass
