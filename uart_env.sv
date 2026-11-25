@@ -8,6 +8,7 @@ class uart_vsequencer extends uvm_sequencer;
   uart_modem_sequencer mdm_sqr;
   uart_reg_block regm;
   uart_env_cfg cfg;
+  uart_line_cfg line; //la misma que ve el scoreboard
 
 function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -113,6 +114,7 @@ class uart_env extends uvm_env;
     vsqr.mdm_sqr=mdm_agt.sqr;
     vsqr.regm=regm;
     vsqr.cfg=cfg;
+    vsqr.line=cfg.line;
   endfunction
 
 endclass
