@@ -6,9 +6,11 @@
 // --------------------------------------
 `timescale 1ns/1ps
 
-`include "wb_if.sv"      // PEND P-05 (Cris): nombre de los archivos de las interfaces
-`include "uart_if.sv"
-`include "uart_sva.sv"   // aserciones (Cris)
+// salen UART_ADDR_WIDTH y UART_DATA_WIDTH que usan también los agentes.
+`include "wb_if.sv"
+`include "uart_ser_if.sv"
+`include "modem_if.sv"
+`include "uart_sva.sv"
 `include "uart_pkg.sv"
 
 module tb_top;
@@ -20,13 +22,16 @@ module tb_top;
   logic clk = 1'b0;
   always #10 clk = ~clk;
 
-  // wb_if (la usan el driver y el monitor Wishbone): rst, adr[4:0],
-  // dat_m2s[31:0], dat_s2m[31:0], we, stb, cyc, sel[3:0], ack e irq (int_o),
-  // con los clocking blocks drv_cb y mon_cb (este último con cnt).
-  // PEND P-05 (Cris): uart_if trae stx, srx, rts, cts, dtr, dsr, ri, dcd, y
-  // lo usan el agente serie y el de módem.
-  wb_if   wb_if0   (clk);
-  uart_if uart_if0 (clk);
+  // wb_if: Wishbone e int_o (irq). uart_ser_if: stx y srx. modem_if: rts, dtr,
+  // cts, dsr, ri y dcd. Las tres traen su contador de ciclos cnt, que los
+  // monitores usan como estampa; arrancan juntas en 0, así que son comparables.
+  wb_if       wb_if0  (clk);
+  uart_ser_if ser_if0 (clk);
+  modem_if    mdm_if0 (clk);
+
+  // El reset se sostiene desde el tiempo 0: antes del primer flanco el driver
+  // todavía no lo maneja y las aserciones de salidas sin X estarían activas.
+  initial wb_if0.rst = 1'b1;
 
   uart_top dut (
     .wb_clk_i (clk),
@@ -42,29 +47,29 @@ module tb_top;
     .wb_ack_o (wb_if0.ack),
     .int_o    (wb_if0.irq),
     // Serie
-    .stx_pad_o (uart_if0.stx),
-    .srx_pad_i (uart_if0.srx),
+    .stx_pad_o (ser_if0.stx),
+    .srx_pad_i (ser_if0.srx),
     // Módem
-    .rts_pad_o (uart_if0.rts),
-    .cts_pad_i (uart_if0.cts),
-    .dtr_pad_o (uart_if0.dtr),
-    .dsr_pad_i (uart_if0.dsr),
-    .ri_pad_i  (uart_if0.ri),
-    .dcd_pad_i (uart_if0.dcd)
+    .rts_pad_o (mdm_if0.rts),
+    .cts_pad_i (mdm_if0.cts),
+    .dtr_pad_o (mdm_if0.dtr),
+    .dsr_pad_i (mdm_if0.dsr),
+    .ri_pad_i  (mdm_if0.ri),
+    .dcd_pad_i (mdm_if0.dcd)
   );
 
   // Aserciones enlazadas a la instancia del DUT. Con .* los puertos de
   // uart_sva se conectan a las señales de uart_top que se llamen igual.
-  // PEND P-27 (Cris): puertos de uart_sva y si necesita señales internas
-  // (por ejemplo tstate o rstate de las instancias de uart_regs).
+  // Los puertos de uart_sva (wb_*, int_o, stx_pad_o, rts_pad_o, dtr_pad_o)
+  // existen todos en uart_top, con los mismos nombres.
   bind uart_top uart_sva u_uart_sva (.*);
 
-  // PEND P-25 (Cris): valor inicial de cts, dsr, ri y dcd. Lo debe poner la
-  // interfaz o el agente de módem, no este módulo.
+  // cts, dsr, ri y dcd quedan en 1 (inactivos) cuando arranca modem_driver.
 
   initial begin
-    uvm_config_db#(virtual wb_if)::set  (null, "uvm_test_top", "wb_if",   wb_if0);
-    uvm_config_db#(virtual uart_if)::set(null, "uvm_test_top", "uart_if", uart_if0);
+    uvm_config_db#(virtual wb_if)::set       (null, "uvm_test_top", "wb_if",  wb_if0);
+    uvm_config_db#(virtual uart_ser_if)::set (null, "uvm_test_top", "ser_if", ser_if0);
+    uvm_config_db#(virtual modem_if)::set    (null, "uvm_test_top", "mdm_if", mdm_if0);
     run_test("uart_test");
   end
 

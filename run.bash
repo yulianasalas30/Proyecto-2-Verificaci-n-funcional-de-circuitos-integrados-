@@ -81,16 +81,23 @@ run() {
   log=${name}_${seed}.log
   timeout $SIM_TIMEOUT ./simv +vcs+lic+wait +ntb_random_seed=$seed -cm $CM -cm_name ${name}_${seed} \
          +UVM_VERBOSITY=UVM_NONE "$@" > $log 2>&1
-  if grep -q "PASO LA PRUEBA" $log; then res="PASA "; else res="FALLA"; fi
-  printf "%-18s semilla %-4s %s tx=%-5s rx=%-5s lecturas=%-6s omitidos=%-5s cov=%s\n" \
-    "$name" "$seed" "$res" \
+  # Las aserciones de uart_sva imprimen su ID (A-WB-01, A-TX-02, ...) con $error;
+  # no son UVM_ERROR, así que se cuentan aparte. A-MDM-02 es el error conocido
+  # AMB-03 (falla en cada reset) y no cuenta como falla.
+  nsva=$(grep -E "A-(WB|TX|LB|MDM|INT)-[0-9]+" $log | grep -v -E "^UVM_|A-MDM-02" | wc -l)
+  if grep -q "PASO LA PRUEBA" $log && [ "$nsva" = "0" ]; then res="PASA "; else res="FALLA"; fi
+  printf "%-18s semilla %-4s %s sva=%-3s tx=%-5s rx=%-5s lecturas=%-6s omitidos=%-5s cov=%s\n" \
+    "$name" "$seed" "$res" "$nsva" \
     "$(grep -m1 'caracteres TX comparados' $log | awk '{print $NF}')" \
     "$(grep -m1 'caracteres RX comparados' $log | awk '{print $NF}')" \
     "$(grep -m1 'lecturas comparadas' $log | awk '{print $NF}')" \
     "$(grep -m1 'omitidos por ambigüedad' $log | awk '{print $NF}')" \
     "$(grep -m1 'total   :' $log | awk '{print $3}')"
   # Solo los mensajes (UVM_ERROR archivo(línea) @ tiempo), no la línea "UVM_ERROR : 0" del resumen
-  if [ "$res" = "FALLA" ]; then grep -E "^UVM_(ERROR|FATAL) +[^ :]|Error-" $log | head -8; fi
+  if [ "$res" = "FALLA" ]; then
+    grep -E "^UVM_(ERROR|FATAL) +[^ :]|Error-" $log | head -8
+    grep -E "A-(WB|TX|LB|MDM|INT)-[0-9]+" $log | grep -v -E "^UVM_|A-MDM-02" | head -4
+  fi
 }
 
 # Lanza una simulación en segundo plano sin pasar de JOBS a la vez
@@ -125,6 +132,8 @@ n_pasa=$(grep -l "PASO LA PRUEBA" base_*.log cc_*_*.log 2>/dev/null | wc -l)
 echo "=== Resultado: $n_pasa de $n_total simulaciones pasan ==="
 echo "--- Errores conocidos del DUT (ID: ocurrencias en los logs) ---"
 grep -h -o "KNOWN_BUG_AMB[0-9]*" base_*.log cc_*_*.log 2>/dev/null | sort | uniq -c
+echo "--- Aserciones que fallaron (ID: ocurrencias; A-MDM-02 es AMB-03) ---"
+grep -h -o -E "A-(WB|TX|LB|MDM|INT)-[0-9]+" base_*.log cc_*_*.log 2>/dev/null | sort | uniq -c
 
 echo "=== Cobertura fusionada (URG) ==="
 urg -full64 -dir simv.vdb -format both $EL -report urg_all > urg.log 2>&1

@@ -90,11 +90,13 @@ class uart_scoreboard extends uvm_component;
   `uvm_component_utils(uart_scoreboard)
 
   // Los conecta uart_env: wb_agt.mon.ap -> wb_fifo, wb_agt.mon.evt_ap -> evt_fifo,
-  // ser_agt.mon.ap -> ser_fifo, mdm_agt.mon.ap -> mdm_fifo, cov_ap -> cov.
-  uvm_tlm_analysis_fifo #(wb_item)      wb_fifo;    // accesos al bus (WB_BUS)
-  uvm_tlm_analysis_fifo #(wb_item)      evt_fifo;   // reset (WB_RESET) e int_o (WB_IRQ)
-  uvm_tlm_analysis_fifo #(ser_item)     ser_fifo;   // caracteres de stx y de srx
-  uvm_tlm_analysis_fifo #(modem_item)   mdm_fifo;   // pines de módem
+  // ser_agt.ap_tx -> ser_tx_fifo, ser_agt.ap_rx -> ser_rx_fifo,
+  // mdm_agt.ap -> mdm_fifo, cov_ap -> cov.
+  uvm_tlm_analysis_fifo #(wb_item)      wb_fifo;      // accesos al bus (WB_BUS)
+  uvm_tlm_analysis_fifo #(wb_item)      evt_fifo;     // reset (WB_RESET) e int_o (WB_IRQ)
+  uvm_tlm_analysis_fifo #(ser_item)     ser_tx_fifo;  // caracteres vistos en stx
+  uvm_tlm_analysis_fifo #(ser_item)     ser_rx_fifo;  // caracteres vistos en srx
+  uvm_tlm_analysis_fifo #(modem_item)   mdm_fifo;     // pines de módem
   uvm_analysis_port #(uart_evt)         cov_ap;
 
   uart_env_cfg   cfg;
@@ -108,16 +110,29 @@ class uart_scoreboard extends uvm_component;
   // dispara uart_main_vseq. El sentido y la cantidad de caracteres se cuentan
   // aquí, así no dependen de que la secuencia cambie line antes de tiempo.
   //
-  // PEND P-22 (Cris): ser_item trae dir (SER_TX o SER_RX), chr[7:0],
-  //   start_stamp (bajada del bit de inicio), end_stamp (mitad del primer bit
-  //   de parada), dl, wls, stb, pen, eps y las banderas perr, ferr, brk.
-  //   Debe publicarse a más tardar 40 marcas después de end_stamp.
-  // PEND P-24 (Cris): modem_item trae cts, dsr, ri, dcd, rts, dtr (valor de los
-  //   pines) y stamp. Se publica uno con todos los pines cada vez que cambia
-  //   cualquiera de ellos y uno más cuando termina cada reset.
-  // PEND P-20 (Cris): uart_scb_cfg trae lag, lag_marks, tol_marks,
-  //   tx_start_marks, rx_lat, int_tol, check_int, check_fmt, waive_amb03,
-  //   waive_amb04, waive_amb05, waive_amb12.
+  // De ser_item (ser_agent.svh) se usa: data[7:0] (con ceros en los bits que
+  // sobran de un carácter corto), parity_err, frame_err, start_edge (primer
+  // ciclo con el bit de inicio en 0) y end_edge (mitad del primer bit de
+  // parada). Un break llega como frame_err con data = 0. Los monitores
+  // decodifican con el formato de cfg.ser: la secuencia debe llamar a
+  // cfg.ser.set_format() al programar el DUT (on_tx_item lo comprueba).
+  // De modem_item (modem_agent.svh) se usa: cts, dsr, ri, dcd, rts, dtr y stamp.
+  // El monitor publica un item cada vez que cambia cualquiera de sus siete
+  // campos, int_o incluido; aquí solo se actúa sobre los cambios de pines.
+  // De uart_scb_cfg (uart_cfg.svh) solo se usa waive_bugs: vale para los cuatro
+  // errores conocidos (AMB-03, 04, 05 y 12).
+
+  // ------------------------------------------------ parámetros de calibración
+  // Se ajustan en la primera simulación; no son plusargs (uart_scb_cfg solo
+  // trae waive_bugs).
+  int unsigned lag            = 8;    // ciclos de retraso fijo del modelo
+  int unsigned lag_marks      = 40;   // marcas (16 x DL) de retraso, para que los monitores alcancen a publicar
+  int unsigned tol_marks      = 3;    // tolerancia del inicio de trama en stx, en marcas
+  int unsigned tx_start_marks = 1;    // marcas entre sacar el dato de la FIFO y el bit de inicio
+  int unsigned rx_lat         = 4;    // ciclos entre el centro del bit de parada y el empuje a la RX FIFO
+  int unsigned int_tol        = 4;    // ciclos de ambigüedad al comparar int_o
+  bit          int_check_en   = 1;    // comparar int_o contra el modelo
+  bit          check_fmt      = 1;    // comparar el formato de los monitores con el LCR y DL del modelo
 
   // -------------------------------------------------- estado previsto del DUT
   bit [7:0]   lcr = 8'h03;
@@ -170,14 +185,16 @@ class uart_scoreboard extends uvm_component;
 
   // Estadísticas
   int unsigned n_reads, n_tx, n_rx, n_irq_checks, n_errors, n_amb, n_noise;
-  int unsigned n_rbr_empty, n_overrun, n_tx_full, n_stage2;
+  int unsigned n_rbr_empty, n_overrun, n_tx_full, n_stage2, n_cut;
+  longint unsigned rst_assert_at;               // ciclo en que subió el último reset
   int unsigned n_known[string];
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
     wb_fifo  = new("wb_fifo",  this);
     evt_fifo = new("evt_fifo", this);
-    ser_fifo = new("ser_fifo", this);
+    ser_tx_fifo = new("ser_tx_fifo", this);
+    ser_rx_fifo = new("ser_rx_fifo", this);
     mdm_fifo = new("mdm_fifo", this);
     cov_ap   = new("cov_ap",   this);
   endfunction
@@ -194,7 +211,8 @@ class uart_scoreboard extends uvm_component;
     fork
       collect_wb();
       collect_evt();
-      collect_ser();
+      collect_ser_tx();
+      collect_ser_rx();
       collect_mdm();
       collect_ep();
     join_none
@@ -225,20 +243,24 @@ class uart_scoreboard extends uvm_component;
     end
   endtask
 
-  // Un solo monitor serie publica los dos sentidos; dir dice cuál es.
-  task collect_ser();
+  // El agente serie publica los caracteres de stx y de srx por puertos distintos.
+  task collect_ser_tx();
     ser_item x;
     forever begin
-      ser_fifo.get(x);
-      if (x.dir == SER_TX) begin
-        if (tx_at.exists(x.end_stamp))
-          err("SCB_TX", $sformatf("dos caracteres de stx terminan en el mismo ciclo %0d", x.end_stamp));
-        tx_at[x.end_stamp] = x;
-      end else begin
-        if (rx_at.exists(x.end_stamp))
-          err("SCB_RX", $sformatf("dos caracteres de srx terminan en el mismo ciclo %0d", x.end_stamp));
-        rx_at[x.end_stamp] = x;
-      end
+      ser_tx_fifo.get(x);
+      if (tx_at.exists(x.end_edge))
+        err("SCB_TX", $sformatf("dos caracteres de stx terminan en el mismo ciclo %0d", x.end_edge));
+      tx_at[x.end_edge] = x;
+    end
+  endtask
+
+  task collect_ser_rx();
+    ser_item x;
+    forever begin
+      ser_rx_fifo.get(x);
+      if (rx_at.exists(x.end_edge))
+        err("SCB_RX", $sformatf("dos caracteres de srx terminan en el mismo ciclo %0d", x.end_edge));
+      rx_at[x.end_edge] = x;
     end
   endtask
 
@@ -268,10 +290,10 @@ class uart_scoreboard extends uvm_component;
 
   function bit waived(string id);
     case (id)
-      "KNOWN_BUG_AMB03": return cfg.scb.waive_amb03;
-      "KNOWN_BUG_AMB04": return cfg.scb.waive_amb04;
-      "KNOWN_BUG_AMB05": return cfg.scb.waive_amb05;
-      "KNOWN_BUG_AMB12": return cfg.scb.waive_amb12;
+      "KNOWN_BUG_AMB03",
+      "KNOWN_BUG_AMB04",
+      "KNOWN_BUG_AMB05",
+      "KNOWN_BUG_AMB12": return cfg.scb.waive_bugs;
       default:           return 0;
     endcase
   endfunction
@@ -295,7 +317,7 @@ class uart_scoreboard extends uvm_component;
   endfunction
 
   function longint unsigned eff_lag();
-    return cfg.scb.lag + cfg.scb.lag_marks * dl_eff();
+    return lag + lag_marks * dl_eff();
   endfunction
 
   // Holgura de una ventana de ambigüedad: una marca más unos ciclos de lógica.
@@ -396,7 +418,7 @@ class uart_scoreboard extends uvm_component;
     rls_d = 0; rda_d = 0; thre_d = 0; ms_d = 0; ti_d = 0;
     delta_rtl = 0; teri_spec = 0;
     int_exp = 0; int_exp_prev = 0; int_mis = 0;
-    int_amb_until = c + cfg.scb.int_tol + slack();
+    int_amb_until = c + int_tol + slack();
     mdm_amb_until = c + 4;
   endfunction
 
@@ -733,61 +755,80 @@ class uart_scoreboard extends uvm_component;
   function void on_tx_item(longint unsigned c, ser_item x);
     uart_txexp r;
     bit [7:0]  msk = wl_mask();
-    if (mcr[4]) begin
-      err("SCB_LOOP", $sformatf("stx se movió en loopback (carácter 0x%02h terminado en %0d)", x.chr, c));
+    // Carácter que empezó antes de un reset y terminó después: el monitor lo
+    // decodifica a medias, no es un carácter del DUT.
+    if (cut_by_reset(x)) begin
+      n_cut++;
       return;
     end
-    if (x.perr || x.ferr || x.brk) n_stage2++;
+    if (mcr[4]) begin
+      err("SCB_LOOP", $sformatf("stx se movió en loopback (carácter 0x%02h terminado en %0d)", x.data, c));
+      return;
+    end
+    if (x.parity_err || x.frame_err) n_stage2++;
     if (tx_exp.size() == 0) begin
       if (tx_unc > 0) begin
         tx_unc--;                  // era un empuje dudoso y el DUT sí lo aceptó
         n_amb++;
       end else begin
-        err("SCB_TX", $sformatf("carácter 0x%02h en stx (ciclo %0d) sin dato en la TX FIFO", x.chr, c));
+        err("SCB_TX", $sformatf("carácter 0x%02h en stx (ciclo %0d) sin dato en la TX FIFO", x.data, c));
       end
       return;
     end
     r = tx_exp.pop_front();
     n_tx++;
-    if (x.chr !== r.val) begin
-      if (r.alt_v && x.chr === (r.alt & msk))
+    if (x.data !== r.val) begin
+      if (r.alt_v && x.data === (r.alt & msk))
         known("KNOWN_BUG_AMB12", $sformatf("stx en el ciclo %0d: con la TX FIFO llena el DUT sacó 0x%02h (dato nuevo sobre el más antiguo), el modelo esperaba 0x%02h",
-                                           c, x.chr, r.val));
+                                           c, x.data, r.val));
       else
-        err("SCB_TX", $sformatf("carácter en stx terminado en %0d: DUT 0x%02h, modelo 0x%02h", c, x.chr, r.val));
+        err("SCB_TX", $sformatf("carácter en stx terminado en %0d: DUT 0x%02h, modelo 0x%02h", c, x.data, r.val));
     end
     begin
-      longint dd = longint'(x.start_stamp) - longint'(r.start_pred);
-      longint tol = longint'(cfg.scb.tol_marks) * longint'(r.dl_snap == 0 ? 1 : r.dl_snap) + 4;
+      longint dd = longint'(x.start_edge) - longint'(r.start_pred);
+      longint tol = longint'(tol_marks) * longint'(r.dl_snap == 0 ? 1 : r.dl_snap) + 4;
       if (dd > tol || dd < -tol)
         err("SCB_TXT", $sformatf("bit de inicio en stx en el ciclo %0d, el modelo lo esperaba en %0d (tolerancia %0d)",
-                                 x.start_stamp, r.start_pred, tol));
+                                 x.start_edge, r.start_pred, tol));
     end
-    if (cfg.scb.check_fmt &&
-        (x.dl !== r.dl_snap || x.wls !== r.lcr_snap[1:0] || x.stb !== r.lcr_snap[2] ||
-         x.pen !== r.lcr_snap[3] || x.eps !== r.lcr_snap[4]))
-      err("SCB_FMT", $sformatf("formato de stx distinto al programado: DL %0d/%0d, LCR[4:0] modelo %05b",
-                               x.dl, r.dl_snap, r.lcr_snap));
+    // El monitor decodifica con cfg.ser; si no coincide con lo que el modelo
+    // cree que tiene el DUT, la secuencia no llamó a cfg.ser.set_format().
+    if (check_fmt &&
+        (cfg.ser.dl !== int'(r.dl_snap) || cfg.ser.nbits !== 5 + int'(r.lcr_snap[1:0]) ||
+         cfg.ser.stb !== r.lcr_snap[2] || cfg.ser.pen !== r.lcr_snap[3] || cfg.ser.eps !== r.lcr_snap[4]))
+      err("SCB_FMT", $sformatf("el monitor serie usa DL=%0d nbits=%0d stb=%0b pen=%0b eps=%0b y el DUT tiene DL=%0d LCR[4:0]=%05b (falta cfg.ser.set_format)",
+                               cfg.ser.dl, cfg.ser.nbits, cfg.ser.stb, cfg.ser.pen, cfg.ser.eps, r.dl_snap, r.lcr_snap));
     // Se reajusta el fin de la trama con lo que realmente pasó (evita acumular deriva)
     if (r == tx_cur) tx_idle_at = c + rest_cyc(r.lcr_snap, r.dl_snap);
+  endfunction
+
+  // Un reset cayó dentro de la trama que describe el item.
+  function bit cut_by_reset(ser_item x);
+    return (x.start_edge <= rst_assert_at) && (rst_assert_at <= x.end_edge);
   endfunction
 
   function void on_rx_item(longint unsigned c, ser_item x);
     uart_ent e;
     if (in_reset) return;
+    // Con DL = 0 (después de un reset, antes de reprogramar) el receptor no
+    // corre: el carácter se pierde. Lo mismo si un reset cortó la trama.
+    if (dl == 0 || cut_by_reset(x)) begin
+      n_cut++;
+      return;
+    end
     if (mcr[4]) begin
       n_noise++;                   // ruido en srx durante loopback (V-LB-01)
       return;
     end
-    if (x.perr || x.ferr || x.brk) begin
+    if (x.parity_err || x.frame_err) begin
       n_stage2++;
       `uvm_warning("SCB_STAGE2", $sformatf("carácter con error de línea en srx (ciclo %0d): no se modela en la etapa 1", c))
     end
     ep_rx++;
-    e = new(x.chr & wl_mask());
+    e = new(x.data & wl_mask());
     // El DUT empuja el carácter cerca de la mitad del bit de parada, más los
     // 2 flops de sincronización (D-05).
-    schedule_rx(c + cfg.scb.rx_lat + 2, e);
+    schedule_rx(c + rx_lat + 2, e);
   endfunction
 
   function void schedule_rx(longint unsigned t, uart_ent e);
@@ -821,7 +862,7 @@ class uart_scoreboard extends uvm_component;
     // 1. el carácter anterior ya terminó
     if (tx_busy && c >= tx_idle_at) tx_busy = 0;
     // 2. un carácter esperado que nunca apareció en stx
-    if (tx_exp.size() > 0 && c > tx_exp[0].end_pred + longint'(cfg.scb.tol_marks) * dl_eff() + 8) begin
+    if (tx_exp.size() > 0 && c > tx_exp[0].end_pred + longint'(tol_marks) * dl_eff() + 8) begin
       err("SCB_TX", $sformatf("el carácter 0x%02h previsto para el ciclo %0d nunca salió por stx", tx_exp[0].val, tx_exp[0].start_pred));
       void'(tx_exp.pop_front());
     end
@@ -834,7 +875,7 @@ class uart_scoreboard extends uvm_component;
       r.alt        = e.alt;
       r.lcr_snap   = lcr[4:0];
       r.dl_snap    = dl;
-      r.start_pred = c + cfg.scb.tx_start_marks * dl_eff();
+      r.start_pred = c + tx_start_marks * dl_eff();
       r.end_pred   = r.start_pred + frame_cyc();
       tx_busy    = 1;
       tx_cur     = r;
@@ -843,7 +884,7 @@ class uart_scoreboard extends uvm_component;
       if (mcr[4]) begin
         // Loopback: stx queda en 1 y el carácter vuelve por el receptor, sin
         // pasar por los 2 flops de sincronización.
-        schedule_rx(r.start_pred + pre_stop_cyc() + cfg.scb.rx_lat, new(r.val));
+        schedule_rx(r.start_pred + pre_stop_cyc() + rx_lat, new(r.val));
       end else begin
         tx_exp.push_back(r);
       end
@@ -879,11 +920,11 @@ class uart_scoreboard extends uvm_component;
 
   function void check_int(longint unsigned c);
     if (int_exp !== int_exp_prev) begin
-      int_amb_until = c + cfg.scb.int_tol;
+      int_amb_until = c + int_tol;
       if (int_exp) int_rise_at = c;
     end
     int_exp_prev = int_exp;
-    if (!cfg.scb.check_int || !int_obs_valid) return;
+    if (!int_check_en || !int_obs_valid) return;
     if (c <= int_amb_until || irq_ambiguous(c)) return;
     n_irq_checks++;
     if (int_obs !== int_exp) begin
@@ -904,6 +945,7 @@ class uart_scoreboard extends uvm_component;
     // RTS y DTR se comparen contra el MCR ya en su valor de reset.
     if (rst_at.exists(c)) begin
       if (rst_at[c]) begin
+        rst_assert_at = c;
         if (!in_reset) begin
           uart_evt e = new_evt(EV_RST);
           e.busy = tx_busy || (txq.size() > 0) || (rxq.size() > 0) || (rx_sched.size() > 0);
@@ -990,8 +1032,8 @@ class uart_scoreboard extends uvm_component;
       n_kn += n_known[k];
       ids   = {ids, $sformatf("\n    %s : %0d", k, n_known[k])};
     end
-    msg = $sformatf("\nResumen del scoreboard:\n  caracteres TX comparados : %0d\n  caracteres RX comparados : %0d\n  lecturas comparadas      : %0d\n  ciclos de int_o          : %0d\n  omitidos por ambigüedad  : %0d\n  ruido en loopback        : %0d\n  lecturas de RBR vacía    : %0d\n  overruns                 : %0d\n  TX FIFO llena            : %0d\n  errores conocidos        : %0d%s\n  errores                  : %0d",
-                    n_tx, n_rx, n_reads, n_irq_checks, n_amb, n_noise,
+    msg = $sformatf("\nResumen del scoreboard:\n  caracteres TX comparados : %0d\n  caracteres RX comparados : %0d\n  lecturas comparadas      : %0d\n  ciclos de int_o          : %0d\n  omitidos por ambigüedad  : %0d\n  ruido en loopback        : %0d\n  cortados por un reset    : %0d\n  lecturas de RBR vacía    : %0d\n  overruns                 : %0d\n  TX FIFO llena            : %0d\n  errores conocidos        : %0d%s\n  errores                  : %0d",
+                    n_tx, n_rx, n_reads, n_irq_checks, n_amb, n_noise, n_cut,
                     n_rbr_empty, n_overrun, n_tx_full, n_kn, ids, n_errors);
     `uvm_info("SCB", msg, UVM_NONE)
   endfunction
