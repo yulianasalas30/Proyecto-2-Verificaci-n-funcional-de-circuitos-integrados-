@@ -25,21 +25,26 @@ interface wb_if (input logic clk);
   logic                         ack;
   logic                         irq;      // int_o del DUT
 
+  // Contador de ciclos: los monitores y el driver lo usan como stamp
+  // para ordenar las transacciones en el scoreboard.
+  longint unsigned              cnt = 0;
+  always @(posedge clk) cnt <= cnt + 1;
+
   // Clocking block del driver: maneja las señales del maestro un poco
   // después del flanco y muestrea las respuestas justo antes del flanco.
   clocking drv_cb @(posedge clk);
     default input #1step output #1;
-    output adr, dat_m2s, sel, we, stb, cyc;
-    input  dat_s2m, ack, irq;
+    output rst, adr, dat_m2s, sel, we, stb, cyc;   // rst: el reset lo da el driver
+    input  dat_s2m, ack, irq, cnt;
   endclocking
 
   // Clocking block del monitor: solo observa.
   clocking mon_cb @(posedge clk);
     default input #1step;
-    input rst, adr, dat_m2s, dat_s2m, sel, we, stb, cyc, ack, irq;
+    input rst, adr, dat_m2s, dat_s2m, sel, we, stb, cyc, ack, irq, cnt;
   endclocking
 
-  modport drv (clocking drv_cb, input rst);
+  modport drv (clocking drv_cb);
   modport mon (clocking mon_cb);
 
 endinterface : wb_if
