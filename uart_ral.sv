@@ -341,8 +341,10 @@ map_dbg.add_reg(debug2, 'hC, "RO");
   endfunction
 
 
+  //DLL y DLM salen porque las secuencias de UVM no ponen DLAB=1 antes de usar map_dlab1
+  //y terminarian escribiendo THR e IER, se prueban a mano en uart_ral_check_vseq
   function void set_test_exclusions();
-    uvm_reg sin_pruebas[$] = '{thr, fcr, mcr, rbr, iir, lsr, msr, debug1, debug2};
+    uvm_reg sin_pruebas[$] = '{thr, fcr, mcr, rbr, iir, lsr, msr, debug1, debug2, dll, dlm};
     foreach (sin_pruebas[i])
       uvm_resource_db#(bit)::set({"REG::", sin_pruebas[i].get_full_name()}, "NO_REG_TESTS", 1);
   endfunction
