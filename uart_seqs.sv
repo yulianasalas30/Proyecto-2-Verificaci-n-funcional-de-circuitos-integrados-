@@ -1,7 +1,7 @@
 //-----------------------------secuencia base ----------------------------------
 class uart_base_vseq extends uvm_sequence;
   `uvm_object_utils(uart_base_vseq)
-  `uvm_declare_p_sequencer(uart_vsqr)
+  `uvm_declare_p_sequencer(uart_vsequencer)
 
   uart_reg_block regm;
   uart_env_cfg cfg;
@@ -26,13 +26,13 @@ class uart_base_vseq extends uvm_sequence;
   task lock();   llave.get(1); endtask
   task unlock(); llave.put(1); endtask
 
-  // --------------------------------------------------------------- tiempo ---
+  // -------------------------tiempo---------------------------------
   task wait_cycles(longint unsigned n);
     repeat (n) @(vif.mon_cb);
   endtask
 
-  // Ciclos de reloj que dura un caracter con la configuracion actual
-  // Se cuenta en medios bits para que quepa el 1,5 de parada
+  //ciclos de reloj que dura un caracter con la configuracion actual
+  //se cuenta en medios bits para que quepa el 1,5 de parada
   function longint unsigned char_cycles();
     int unsigned medios;
     medios = 2 *(1 + (line.wls + 5) + line.pen);
@@ -42,7 +42,7 @@ class uart_base_vseq extends uvm_sequence;
     return 64'd8 * line.dl* medios;
   endfunction
 
-  // ---------------------------------------------------- acceso por el RAL ---
+  // ------------------------------acceso por el RAL----------------------------
   task wr(uvm_reg r, bit [7:0] v, uvm_reg_map m = null);
     maybe_illegal();
     r.write(st, v, .map(m), .parent(this));
@@ -58,7 +58,7 @@ class uart_base_vseq extends uvm_sequence;
   endtask
 
 
-  // ----------------acceso directo al bus -------------------------------------
+  //----------------acceso directo al bus-------------------------------------
   //para lo que el ral no sabe hacer como sel ilegal
   task raw_rd(bit [`UART_ADDR_WIDTH-1:0] r, output bit [7:0] v);
     wb_item it= wb_item::type_id::create("raw_rd");
@@ -69,7 +69,7 @@ class uart_base_vseq extends uvm_sequence;
     v=it.byte_data();
   endtask
 
-  // Lectura con sel ilegal 
+  //lectura con sel ilegal 
   task illegal_rd();
     wb_item it= wb_item::type_id::create("ilegal");
     start_item(it, -1, p_sequencer.wb_sqr);
@@ -112,7 +112,7 @@ class uart_base_vseq extends uvm_sequence;
     return {3'b000, line.loop, line.mcr_bits};
   endfunction
 
-  // ------------------------------------------------------- programar el DUT ---
+  // --------------programar el DUT ------------------------------
   task program_dut();
     wr(regm.lcr,lcr_val(1)); // DLAB= 1
     wr(regm.dlm,line.dl[15:8], regm.map_dlab1);
@@ -123,7 +123,7 @@ class uart_base_vseq extends uvm_sequence;
     wr(regm.mcr,mcr_val());
   endtask
 
-  // ------------------------------------------------------------- servicio ---
+  // --------------------------------servicio----------------------------------
   //saca datos de la FIFO RX mientras LSR.DR=1
   task drain_rx(int unsigned n);
     bit [7:0] s,d;
@@ -165,7 +165,7 @@ class uart_ral_check_vseq extends uart_base_vseq;
   task body();
     uvm_reg_hw_reset_seq rst_seq;
     uvm_reg_bit_bash_seq bb_seq;
-    uvm_reg_data_t fd, bd;
+    uvm_reg_data_t fd, bd, orig;
     bit [7:0] v, pat[$];
     init();
 
@@ -193,7 +193,7 @@ class uart_ral_check_vseq extends uart_base_vseq;
     end
     wr(regm.lcr, 8'h03);
 
-    //DLL y DLM, hay que poner DLAB=1 antes de usar map_dlab1
+    //DLL y DLM, hay que poner dlab en 1 antes de usar map_dlab1
     `uvm_info("RAL", "DLL y DLM con DLAB = 1", UVM_LOW)
     wr(regm.lcr, 8'h83);
     regm.dll.mirror(st, UVM_CHECK, .map(regm.map_dlab1), .parent(this));
@@ -218,13 +218,17 @@ class uart_ral_check_vseq extends uart_base_vseq;
     wr(regm.scr, v);
     check_front_back(regm.scr, v);
 
-    //Escribir por puerta trasera y leer por el bus
-    regm.scr.poke(st, ~v, .parent(this));
-    regm.scr.read(st, fd, .parent(this));
-    if (fd[7:0] !== ~v)
-      `uvm_error("RAL", $sformatf("SCR: poke 0x%02h, el bus lee 0x%02h", ~v, fd[7:0]))
+    //escribir por puerta trasera y revisar tambien por puerta trasera
+    //el bus nunca ve el valor temporal, asi el scoreboard no da un error falso
+    regm.scr.peek(st, orig, .parent(this));
+    regm.scr.poke(st, ~orig[7:0], .parent(this));
+    regm.scr.peek(st, bd, .parent(this));
+    if (bd[7:0] !== ~orig[7:0])
+      `uvm_error("RAL", $sformatf("SCR: poke 0x%02h, la puerta trasera ve 0x%02h", ~orig[7:0], bd[7:0]))
+    regm.scr.poke(st, orig, .parent(this)); //se deja como estaba
+    regm.scr.mirror(st, UVM_CHECK, .parent(this));
 
-    //MCR se escribe, se revisa por puerta trasera y se confirma
+    //mcr se escribe, se revisa por puerta trasera y se confirma
     `uvm_info("RAL", "MCR (lectura da 0)", UVM_LOW)
     v= $urandom_range(15);
     wr(regm.mcr, v);
@@ -236,8 +240,7 @@ class uart_ral_check_vseq extends uart_base_vseq;
       `uvm_error("RAL", $sformatf("leer MCR debería dar 0 (AMB-02) y dio 0x%02h", v))
     wr(regm.mcr, 8'h00);
 
-    //DEBUG1 y DEBUG2 (32 bits, sel = 1111), en reposo no cambian, asi
-    //que el bus y la puerta trasera tienen que dar lo mismo
+    //debug1 y debug2 (32 bits, sel de 1111), en reposo no cambian, asi que el bus y la puerta trasera tienen que dar lo mismo
     `uvm_info("RAL", "DEBUG1 y DEBUG2", UVM_LOW)
     check_debug(regm.debug1);
     check_debug(regm.debug2);
@@ -285,7 +288,7 @@ class uart_main_vseq extends uart_base_vseq;
   task body();
     uart_ral_check_vseq rc;
     init();
-    pines = 4'b0000;
+    pines= 4'b0000;
     wait_cycles(10);// el driver WB da el reset inicial
 
     rc= uart_ral_check_vseq::type_id::create("rc");
@@ -295,7 +298,7 @@ class uart_main_vseq extends uart_base_vseq;
     wait_cycles(100);
   endtask
 
-  // ------------------------------------------------------------- episodio ---
+  //------------------------------------------------------------- episodio ---
   task run_episode(int idx);
     pick_episode(idx);
 
@@ -303,7 +306,7 @@ class uart_main_vseq extends uart_base_vseq;
     program_dut();
     unlock();
 
-    // El servicio corre aparte porque tiene que seguir atendiendo mientras se cierra el episodio
+    //El servicio corre aparte porque tiene que seguir atendiendo mientras se cierra el episodio
     stop_svc = 0;
     fork
       svc_thread();
@@ -318,7 +321,7 @@ class uart_main_vseq extends uart_base_vseq;
 
     close_episode();
     stop_svc= 1;
-    wait fork; // espera que svc_thread salga
+    wait fork; //espera que svc_thread salga
 
     uvm_event_pool::get_global("uart_episode_done").trigger();
   endtask
@@ -332,7 +335,7 @@ class uart_main_vseq extends uart_base_vseq;
       cfg.dir_w[1]: dir = DIR_RX;
       cfg.dir_w[2]: dir = DIR_BOTH;
     endcase
-    if (line.loop) dir = DIR_TX;// en loopback no entra nada por srx
+    if (line.loop) dir = DIR_TX;//en loopback no entra nada por srx
 
     nchars = $urandom_range(cfg.nchars_max, cfg.nchars_min);
     if (line.dl >= 256 && nchars > cfg.slow_chars_max)
@@ -345,7 +348,7 @@ class uart_main_vseq extends uart_base_vseq;
                                 idx, line.convert2string(), dir.name(), nchars, do_reset), UVM_LOW)
   endtask
 
-  // --------------------- TX ------------------------------------------------
+  // ---------------------tx------------------------------------------------
   task tx_thread();
     if (dir == DIR_RX) return;
     repeat (nchars) begin
@@ -355,8 +358,8 @@ class uart_main_vseq extends uart_base_vseq;
     end
   endtask
 
-  // --------------------------RX-------------------------------------------
-  // El agente serie manda caracteres con el mismo formato que el dut
+  //--------------------------rx-------------------------------------------
+  //El agente serie manda caracteres con el mismo formato que el dut
   task rx_thread();
     bit ruido;
     if (line.loop) begin
@@ -391,7 +394,7 @@ class uart_main_vseq extends uart_base_vseq;
     if ($urandom_range(99) >= cfg.mdm.toggle_pct) return;
 
     npulsos= $urandom_range(4, 1);
-    espacio= (nchars * char_cycles()) / (2 * npulsos) + 1;   // repartidos en el episodio
+    espacio= (nchars * char_cycles()) / (2 * npulsos) + 1;   //repartidos en el episodio
     repeat (npulsos) begin
       int unsigned pin = $urandom_range(3);
       wait_cycles($urandom_range(espacio));
@@ -413,7 +416,7 @@ class uart_main_vseq extends uart_base_vseq;
   endtask
 
   // -----------------------------reset------------------------------
-  // En un momento al azar dentro de lo que debería durar el episodio
+  //En un momento al azar dentro de lo que deberia durar el episodio
   task rst_thread();
     if (!do_reset) return;
     wait_cycles($urandom_range(nchars * char_cycles()));
@@ -424,7 +427,7 @@ class uart_main_vseq extends uart_base_vseq;
     unlock();
   endtask
 
-  // --------------------------------servicio---------------------------------
+  //--------------------------------servicio---------------------------------
   task svc_thread();
     forever begin
       while (vif.mon_cb.irq !== 1'b1 && !stop_svc) @(vif.mon_cb);
@@ -436,7 +439,7 @@ class uart_main_vseq extends uart_base_vseq;
     end
   endtask
 
-  // ----------------------cierre----------------------------------
+  //----------------------cierre----------------------------------
   //esperar que salga lo ultimo por TX y que llegue lo último por RX,
   // vaciar la FIFO RX y revisar el espejo de los registros que se leen
   task close_episode();
