@@ -882,9 +882,10 @@ class uart_scoreboard extends uvm_component;
       tx_idle_at = r.end_pred;
       tx_pop_at  = c;
       if (mcr[4]) begin
+        uart_ent lb = new(r.val);   // new() no se puede pasar directo como argumento
         // Loopback: stx queda en 1 y el carácter vuelve por el receptor, sin
         // pasar por los 2 flops de sincronización.
-        schedule_rx(r.start_pred + pre_stop_cyc() + rx_lat, new(r.val));
+        schedule_rx(r.start_pred + pre_stop_cyc() + rx_lat, lb);
       end else begin
         tx_exp.push_back(r);
       end
