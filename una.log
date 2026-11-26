@@ -1,0 +1,173 @@
+=== Compilación ===
+      1 Warning-[TLRCE] Too large repetition count expression
+(compilación: 32 s)
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2_Full64; Runtime version R-2020.12-SP2_Full64;  Nov 26 14:59 2026
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+(tb_top.dut) UART INFO: Data bus width is 32. Debug Interface present.
+
+(tb_top.dut) UART INFO: Doesn't have baudrate output
+
+UVM_INFO @ 0: reporter [RNTST] Running test uart_test...
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rsv0
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rxclr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.txclr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rsv
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.tl
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.ip
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.id
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.rsv
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.fifoen
+UVM_INFO uart_cfg.svh(306) @ 0: reporter [KNOBS] 
+Knobs del ambiente (valor y origen):
+  +UART_SEQ_EPISODES        = 2                       plusarg
+  +UART_NCHARS_MIN          = 1                       defecto
+  +UART_NCHARS_MAX          = 20                      defecto
+  +UART_SEQ_SLOW_CHARS_MAX  = 4                       defecto
+  +UART_LCR_WLS_W           = 25,25,25,25             defecto
+  +UART_LCR_STB_PCT         = 50                      defecto
+  +UART_LCR_PEN_PCT         = 50                      defecto
+  +UART_LCR_EPS_PCT         = 50                      defecto
+  +UART_DL_W                = 1,1,0,0                 plusarg
+  +UART_FCR_TL_W            = 25,25,25,25             defecto
+  +UART_IER_THRE_PCT        = 50                      defecto
+  +UART_IER_RLS_PCT         = 50                      defecto
+  +UART_IER_MS_PCT          = 50                      defecto
+  +UART_MCR_BIT_PCT         = 50                      defecto
+  +UART_MCR_LOOP_PCT        = 20                      defecto
+  +UART_DIR_WEIGHTS         = 20,20,60                defecto
+  +UART_SVC_DELAY_MIN       = 0                       defecto
+  +UART_SVC_DELAY_MAX       = 8                       defecto
+  +UART_RST_PCT             = 1                       defecto
+  +UART_WB_GAP_MAX          = 4                       defecto
+  +UART_WB_SEL_ILLEGAL_PCT  = 1                       defecto
+  +UART_SER_GAP_MAX         = 2                       defecto
+  +UART_SER_LOOP_NOISE_PCT  = 50                      defecto
+  +UART_MDM_TOGGLE_PCT      = 10                      defecto
+  +UART_SCB_WAIVE_BUGS      = 1                       defecto
+  +UART_PRINT_KNOBS         = 1                       defecto
+
+"uart_sva.sv", 139: tb_top.dut.u_uart_sva.a_mdm_reset: started at 130000ps failed at 130000ps
+	Offending '(rts_pad_o && dtr_pad_o)'
+Error: "uart_sva.sv", 139: tb_top.dut.u_uart_sva.a_mdm_reset: at time 130000 ps
+A-MDM-02 (AMB-03, error conocido del DUT): rts=0 dtr=0 al salir de reset
+UVM_INFO uart_seqs.sv(177) @ 190000: uvm_test_top.env.vsqr@@vseq.rc [RAL] uvm_reg_hw_reset_seq
+UVM_INFO @ 190000: uvm_test_top.env.vsqr@@vseq.rc.rst_seq [STARTING_SEQ] 
+
+Starting rst_seq sequence...
+
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/reg/sequences/uvm_reg_hw_reset_seq.svh(147) @ 190000: uvm_test_top.env.vsqr@@vseq.rc.rst_seq [uvm_reg_hw_reset_seq] Verifying reset value of register regm.ier in map "regm.map_dlab0"...
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/reg/sequences/uvm_reg_hw_reset_seq.svh(147) @ 330000: uvm_test_top.env.vsqr@@vseq.rc.rst_seq [uvm_reg_hw_reset_seq] Verifying reset value of register regm.lcr in map "regm.map_dlab0"...
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/reg/sequences/uvm_reg_hw_reset_seq.svh(147) @ 490000: uvm_test_top.env.vsqr@@vseq.rc.rst_seq [uvm_reg_hw_reset_seq] Verifying reset value of register regm.scr in map "regm.map_dlab0"...
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/reg/sequences/uvm_reg_hw_reset_seq.svh(147) @ 590000: uvm_test_top.env.vsqr@@vseq.rc.rst_seq [uvm_reg_hw_reset_seq] Verifying reset value of register regm.lcr in map "regm.map_dlab1"...
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/reg/sequences/uvm_reg_hw_reset_seq.svh(147) @ 730000: uvm_test_top.env.vsqr@@vseq.rc.rst_seq [uvm_reg_hw_reset_seq] Verifying reset value of register regm.scr in map "regm.map_dlab1"...
+UVM_INFO uart_seqs.sv(184) @ 850000: uvm_test_top.env.vsqr@@vseq.rc [RAL] uvm_reg_bit_bash_seq
+UVM_INFO @ 850000: uvm_test_top.env.vsqr@@vseq.rc.bb_seq [STARTING_SEQ] 
+
+Starting bb_seq sequence...
+
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/reg/sequences/uvm_reg_bit_bash_seq.svh(135) @ 850000: uvm_test_top.env.vsqr@@vseq.rc.bb_seq.reg_single_bit_bash_seq [uvm_reg_bit_bash_seq] Verifying bits in register regm.ier in map "regm.map_dlab0"...
+UVM_WARNING uart_scoreboard.svh(308) @ 970000: uvm_test_top.env.scb [KNOWN_BUG_AMB03] RTS en el ciclo 0: el DUT saca 0 igual al bit de MCR, la especificación pide el complemento (error conocido; se reporta una sola vez)
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/reg/sequences/uvm_reg_bit_bash_seq.svh(135) @ 5030000: uvm_test_top.env.vsqr@@vseq.rc.bb_seq.reg_single_bit_bash_seq [uvm_reg_bit_bash_seq] Verifying bits in register regm.scr in map "regm.map_dlab0"...
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/reg/sequences/uvm_reg_bit_bash_seq.svh(135) @ 9090000: uvm_test_top.env.vsqr@@vseq.rc.bb_seq.reg_single_bit_bash_seq [uvm_reg_bit_bash_seq] Verifying bits in register regm.scr in map "regm.map_dlab1"...
+UVM_INFO uart_seqs.sv(191) @ 12750000: uvm_test_top.env.vsqr@@vseq.rc [RAL] LCR a mano (sin break)
+UVM_INFO uart_seqs.sv(201) @ 14330000: uvm_test_top.env.vsqr@@vseq.rc [RAL] DLL y DLM con DLAB = 1
+UVM_INFO uart_seqs.sv(236) @ 17870000: uvm_test_top.env.vsqr@@vseq.rc [RAL] MCR (lectura da 0)
+UVM_INFO uart_seqs.sv(248) @ 18270000: uvm_test_top.env.vsqr@@vseq.rc [RAL] DEBUG1 y DEBUG2
+UVM_INFO uart_seqs.sv(340) @ 18530000: uvm_test_top.env.vsqr@@vseq [VSEQ] Episodio 0: WLS=2 STB=1 PEN=1 EPS=1 DL=1 TL=2 IER=0x0b MCR=0x05 dir=DIR_RX caracteres=12 reset=0
+UVM_INFO uart_seqs.sv(340) @ 69450000: uvm_test_top.env.vsqr@@vseq [VSEQ] Episodio 1: WLS=3 STB=1 PEN=1 EPS=0 DL=1 TL=2 IER=0x0b MCR=0x0b dir=DIR_BOTH caracteres=13 reset=0
+UVM_INFO uart_cov.svh(195) @ 69450000: uvm_test_top.env.cov [COV_CURVE] episodio 1: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 139570000: uvm_test_top.env.cov [COV_CURVE] episodio 2: cobertura funcional acumulada   7.95 %
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/base/uvm_objection.svh(1276) @ 143010000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_ERROR uart_scoreboard.svh(288) @ 143010000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2484: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(288) @ 143010000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 5088: DUT 1, modelo 0
+UVM_INFO uart_cov.svh(221) @ 143010000: uvm_test_top.env.cov [COV] 
+Cobertura funcional de esta corrida:
+  cg_cfg     :  59.09 %
+  cg_traffic :  50.00 %
+  cg_fifo    :  77.78 %
+  cg_int     :  35.37 %
+  cg_modem   :   0.00 %
+  cg_wb      :  75.00 %
+  cg_rst     :   0.00 %
+  total   :  42.46 %
+UVM_INFO uart_scoreboard.svh(1039) @ 143010000: uvm_test_top.env.scb [SCB] 
+Resumen del scoreboard:
+  caracteres TX comparados : 13
+  caracteres RX comparados : 25
+  lecturas comparadas      : 144
+  ciclos de int_o          : 6510
+  omitidos por ambigüedad  : 3
+  ruido en loopback        : 0
+  cortados por un reset    : 0
+  lecturas de RBR vacía    : 0
+  overruns                 : 0
+  TX FIFO llena            : 0
+  errores conocidos        : 25
+    KNOWN_BUG_AMB03 : 25
+  errores                  : 2
+UVM_INFO uart_test.svh(73) @ 143010000: uvm_test_top [RESULT] *** FALLÓ LA PRUEBA: 2 errores ***
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/base/uvm_report_server.svh(901) @ 143010000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   27
+UVM_WARNING :   12
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[CBPREG]    11
+[COV]     1
+[COV_CURVE]     2
+[KNOBS]     1
+[KNOWN_BUG_AMB03]     1
+[RAL]     6
+[RESULT]     1
+[RNTST]     1
+[SCB]     1
+[SCB_IRQ]     2
+[STARTING_SEQ]     2
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[VSEQ]     2
+[uvm_reg_bit_bash_seq]     3
+[uvm_reg_hw_reset_seq]     5
+
+$finish called from file "/mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/base/uvm_root.svh", line 527.
+$finish at simulation time            143010000
+"uart_sva.sv", 113: tb_top.dut.u_uart_sva.c_tx_first, 7150 attempts, 42 match
+"uart_sva.sv", 121: tb_top.dut.u_uart_sva.c_tx_bit, 7150 attempts, 0 match
+"uart_sva.sv", 126: tb_top.dut.u_uart_sva.c_lb, 7150 attempts, 0 match
+"uart_sva.sv", 134: tb_top.dut.u_uart_sva.c_mdm_change, 7150 attempts, 2 match
+"uart_sva.sv", 148: tb_top.dut.u_uart_sva.c_int_first, 7150 attempts, 5 match
+"uart_sva.sv", 154: tb_top.dut.u_uart_sva.c_int_fall, 7150 attempts, 5 match
+"uart_sva.sv", 91: tb_top.dut.u_uart_sva.c_wb_master_hold, 7150 attempts, 244 match
+"uart_sva.sv", 96: tb_top.dut.u_uart_sva.c_wb_ack, 7150 attempts, 244 match
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 143010000 ps
+CPU Time:      1.470 seconds;       Data structure size:   0.7Mb
+Thu Nov 26 15:00:00 2026

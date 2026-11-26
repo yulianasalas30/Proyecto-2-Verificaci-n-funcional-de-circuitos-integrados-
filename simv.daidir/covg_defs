@@ -1,0 +1,901 @@
+global coverage_group 0 uart_pkg::uart_coverage::cg_cfg __coverage_uart_coverage.cg_cfg unused_uart_coverage_cg_cfg_loop_label uart_pkg 0 0 0 0 0  ( 0 
+)
+ 1 1
+ 137 /mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart_cov.svh
+ 22 0 0 0 1 0 0 0 0  1
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_15
+0
+0
+0
+64
+0
+ 0
+
+9
+0
+2
+0
+ 6 cp_wls 24 0 0 0 0 0 94 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn 94 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 2 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 4 1 1 0 0 1 1 5 bits5 25 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 bits6 26 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 bits7 27 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_2 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 bits8 28 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_3 0 0 0 0 0 0 0
+ 0
+
+ 6 cp_stb 30 0 0 0 0 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_4 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_4 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 2 1 1 0 0 1 1 3 uno 31 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_5 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 dos 32 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_6 0 0 0 0 0 0 0
+ 0
+
+ 6 cp_par 34 0 0 0 0 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_7 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_7 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 2 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 3 1 1 0 0 1 1 7 ninguna 35 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 2 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_0 0 0 0 0 0 0 0
+ 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 impar 36 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_2 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 par 37 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_3 0 0 0 0 0 0 0
+ 0
+
+ 5 cp_dl 39 0 0 0 0 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_8 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_8 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 16 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 4 1 1 0 0 1 1 3 uno 40 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_9 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 4 bajo 41 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_a 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_b 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 medio 42 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_c 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_d 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 4 alto 43 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_e 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_f 0 0 0 0 0
+ 0
+
+ 5 cp_tl 45 0 0 0 0 0 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_10 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_10 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 2 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 4 1 1 0 0 1 1 3 tl1 46 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 tl4 47 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 tl8 48 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_2 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 4 tl14 49 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_3 0 0 0 0 0 0 0
+ 0
+
+ 11 cp_ier_thre 51 0 0 0 0 0 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_11 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_11 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 10 cp_ier_rls 52 0 0 0 0 0 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_12 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_12 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 9 cp_ier_ms 53 0 0 0 0 0 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_13 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_13 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 7 cp_loop 54 0 0 0 0 0 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_14 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_cfg_fn_14 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 13 x_wls_stb_par 0 55 0 0 -1 0 0 0 0 3 0 1 2 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 8 x_dl_wls 0 56 0 0 -1 0 0 0 0 2 3 0 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+end_coverage_group
+global coverage_group 0 uart_pkg::uart_coverage::cg_traffic __coverage_uart_coverage.cg_traffic unused_uart_coverage_cg_traffic_loop_label uart_pkg 0 0 0 0 0  ( 0 
+)
+ 0 60 0 0 0 1 0 0 0 0  1
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_b
+0
+0
+0
+64
+0
+ 0
+
+3
+0
+1
+0
+ 6 cp_dir 62 0 0 0 0 0 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 7 32 1 20 uart_pkg::uart_dir_e 1 1 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 3 1 1 0 0 1 1 2 tx 63 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 2 rx 64 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 ambas 65 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_2 0 0 0 0 0 0 0
+ 0
+
+ 9 cp_nchars 67 0 0 0 0 0 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_3 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_3 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 23 32 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 3 1 1 0 0 1 1 3 uno 68 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_4 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 medio 69 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_5 0 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_6 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 6 muchos 70 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_7 0 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_8 0 0 0 0 0
+ 0
+
+ 7 cp_loop 72 0 0 0 0 0 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_9 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_9 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 10 x_dir_loop 0 73 0 0 -1 0 0 0 0 2 0 2 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 1 1 2 0 0 -1 0 0 1 1 12 loop_solo_tx 77 0 2 0 1 3 1 0 0 0 2 1 1 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_1 0 0 0 0 0 0 0
+ 1 1 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_2 0 0 0 0 0 0 0
+ 0 0 0 0 1 0 2 0 1 1 1 100 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_traffic_fn_a 0 0 0 0 0 0 0
+ 0 0 0 0 0 0 0 0 0 0 0
+
+end_coverage_group
+global coverage_group 0 uart_pkg::uart_coverage::cg_fifo __coverage_uart_coverage.cg_fifo unused_uart_coverage_cg_fifo_loop_label uart_pkg 0 0 0 0 0  ( 0 
+)
+ 0 82 0 0 0 1 0 0 0 0  1
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn_7
+0
+0
+0
+64
+0
+ 0
+
+2
+0
+1
+0
+ 7 cp_fifo 84 0 0 0 0 0 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 2 1 1 0 0 1 1 2 tx 85 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 2 rx 86 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn_1 0 0 0 0 0 0 0
+ 0
+
+ 8 cp_level 88 0 0 0 0 0 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn_2 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn_2 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 23 32 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 3 1 1 0 0 1 1 5 vacia 89 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 medio 90 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn_4 0 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn_5 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 llena 91 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_fifo_fn_6 0 0 0 0 0 0 0
+ 0
+
+ 12 x_fifo_level 0 93 0 0 -1 0 0 0 0 2 0 1 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+end_coverage_group
+global coverage_group 0 uart_pkg::uart_coverage::cg_int __coverage_uart_coverage.cg_int unused_uart_coverage_cg_int_loop_label uart_pkg 0 0 0 0 0  ( 0 
+)
+ 0 97 0 0 0 1 0 0 0 0  1
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_11
+0
+0
+0
+64
+0
+ 0
+
+4
+0
+2
+0
+ 5 cp_id 99 0 0 0 0 0 94 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn 94 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 4 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 5 1 1 0 0 1 1 3 rls 100 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 rda 101 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 2 ti 102 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_2 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 4 thre 103 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 2 ms 104 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_4 0 0 0 0 0 0 0
+ 0
+
+ 8 cp_npend 106 0 0 0 0 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_5 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_5 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 23 32 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 3 1 1 0 0 1 1 3 una 107 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_6 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 dos 108 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_7 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 10 tres_o_mas 109 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_8 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_9 0 0 0 0 0
+ 0
+
+ 5 cp_tl 111 0 0 0 0 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_a 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_a 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 2 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 4 1 1 0 0 1 1 3 tl1 112 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_b 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 tl4 113 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_c 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 tl8 114 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_d 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 4 tl14 115 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_e 0 0 0 0 0 0 0
+ 0
+
+ 8 cp_delay 117 0 0 0 0 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_f 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_f 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 23 32 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 2 1 1 0 0 1 1 6 rapida 118 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 97 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_10 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 5 lenta 119 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_int_fn_7 0 0 0 0 0 0 0
+ 0
+
+ 10 x_id_npend 0 121 0 0 -1 0 0 0 0 2 0 1 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 7 x_id_tl 0 122 0 0 -1 0 0 0 0 2 0 2 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 1 1 2 0 0 -1 0 0 1 1 10 ti_con_tl1 125 0 2 0 1 3 1 0 0 1 2 ti 0 0 0 0 0 1 0 2 1 3 tl1 0 0 0 0 0 0 0 0 0 0 0 0
+
+end_coverage_group
+global coverage_group 0 uart_pkg::uart_coverage::cg_modem __coverage_uart_coverage.cg_modem unused_uart_coverage_cg_modem_loop_label uart_pkg 0 0 0 0 0  ( 0 
+)
+ 0 130 0 0 0 1 0 0 0 0  1
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_8
+0
+0
+0
+64
+0
+ 0
+
+3
+0
+2
+0
+ 9 cp_signal 132 0 0 0 0 0 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 23 32 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 4 1 1 0 0 1 1 3 cts 133 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 dsr 134 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_1 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 2 ri 135 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_2 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 3 dcd 136 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_3 0 0 0 0 0 0 0
+ 0
+
+ 7 cp_edge 138 0 0 0 0 0 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_4 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_4 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 2 1 1 0 0 1 1 4 sube 139 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_5 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 4 baja 140 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_6 0 0 0 0 0 0 0
+ 0
+
+ 7 cp_loop 142 0 0 0 0 0 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_7 98 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_modem_fn_7 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 13 x_signal_edge 0 143 0 0 -1 0 0 0 0 2 0 1 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 13 x_signal_loop 0 144 0 0 -1 0 0 0 0 2 0 2 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+end_coverage_group
+global coverage_group 0 uart_pkg::uart_coverage::cg_wb __coverage_uart_coverage.cg_wb unused_uart_coverage_cg_wb_loop_label uart_pkg 0 0 0 0 0  ( 0 
+)
+ 0 148 0 0 0 1 0 0 0 0  1
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_c
+0
+0
+0
+64
+0
+ 0
+
+3
+0
+1
+0
+ 7 cp_addr 150 0 0 0 0 0 93 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn 93 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 5 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 4 1 1 1 0 1 1 4 reg_ 151 0 0 1 0 0 0 0 0 0 0 0 0 0 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_0 0 -1 0 0 -1 0 0 1 1 1 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_1 0 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_2 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 6 debug1 152 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 6 debug2 153 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_3 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 4 otra 154 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 2 1 1 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_4 0 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_5 0 0 0 0 0
+ 1 1 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_6 0 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_7 0 0 0 0 0
+ 0
+
+ 5 cp_rw 156 0 0 0 0 0 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_8 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_8 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 2 1 1 0 0 1 1 7 lectura 157 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_9 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 9 escritura 158 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_a 0 0 0 0 0 0 0
+ 0
+
+ 6 cp_sel 160 0 0 0 0 0 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_b 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_b 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 2 1 1 0 0 1 1 5 legal 161 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_9 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 6 ilegal 162 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 95 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_wb_fn_a 0 0 0 0 0 0 0
+ 0
+
+ 9 x_addr_rw 0 164 0 0 -1 0 0 0 0 2 0 1 -1 0 0 0
+ 0
+ 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+end_coverage_group
+global coverage_group 0 uart_pkg::uart_coverage::cg_rst __coverage_uart_coverage.cg_rst unused_uart_coverage_cg_rst_loop_label uart_pkg 0 0 0 0 0  ( 0 
+)
+ 0 168 0 0 0 1 0 0 0 0  1
+0
+0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_rst_fn_2
+0
+0
+0
+64
+0
+ 0
+
+1
+0
+0
+0
+ 8 cp_state 170 0 0 0 0 0 94 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_rst_fn 94 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_rst_fn 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 0 -1 2 1 0 0 1 0 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 0
+ 2 1 1 0 0 1 1 6 reposo 171 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_rst_fn_0 0 0 0 0 0 0 0
+ 0
+ 1 1 0 0 1 1 7 trafico 172 0 0 1 0 0 0 0 0 0 0 0 0 0 -1 0 0 -1 0 0 1 1 1 96 uart_pkg_uart_coverage_11_0::uart_pkg_uart_coverage_11_0_uart_pkg_uart_coverage_11_0_cg_rst_fn_1 0 0 0 0 0 0 0
+ 0
+
+end_coverage_group
