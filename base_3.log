@@ -1,0 +1,245 @@
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2_Full64; Runtime version R-2020.12-SP2_Full64;  Nov 26 15:20 2026
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+
+ VCS Coverage Metrics Release R-2020.12-SP2_Full64 Copyright (c) 1991-2020 by Synopsys Inc.
+(tb_top.dut) UART INFO: Data bus width is 32. Debug Interface present.
+
+(tb_top.dut) UART INFO: Doesn't have baudrate output
+
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rsv0
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rxclr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.txclr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rsv
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.tl
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.ip
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.id
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.rsv
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.fifoen
+UVM_INFO uart_cfg.svh(306) @ 0: reporter [KNOBS] 
+Knobs del ambiente (valor y origen):
+  +UART_SEQ_EPISODES        = 12                      defecto
+  +UART_NCHARS_MIN          = 1                       defecto
+  +UART_NCHARS_MAX          = 20                      defecto
+  +UART_SEQ_SLOW_CHARS_MAX  = 4                       defecto
+  +UART_LCR_WLS_W           = 25,25,25,25             defecto
+  +UART_LCR_STB_PCT         = 50                      defecto
+  +UART_LCR_PEN_PCT         = 50                      defecto
+  +UART_LCR_EPS_PCT         = 50                      defecto
+  +UART_DL_W                = 20,60,10,10             defecto
+  +UART_FCR_TL_W            = 25,25,25,25             defecto
+  +UART_IER_THRE_PCT        = 50                      defecto
+  +UART_IER_RLS_PCT         = 50                      defecto
+  +UART_IER_MS_PCT          = 50                      defecto
+  +UART_MCR_BIT_PCT         = 50                      defecto
+  +UART_MCR_LOOP_PCT        = 20                      defecto
+  +UART_DIR_WEIGHTS         = 20,20,60                defecto
+  +UART_SVC_DELAY_MIN       = 0                       defecto
+  +UART_SVC_DELAY_MAX       = 8                       defecto
+  +UART_RST_PCT             = 1                       defecto
+  +UART_WB_GAP_MAX          = 4                       defecto
+  +UART_WB_SEL_ILLEGAL_PCT  = 1                       defecto
+  +UART_SER_GAP_MAX         = 2                       defecto
+  +UART_SER_LOOP_NOISE_PCT  = 50                      defecto
+  +UART_MDM_TOGGLE_PCT      = 10                      defecto
+  +UART_SCB_WAIVE_BUGS      = 1                       defecto
+  +UART_PRINT_KNOBS         = 1                       defecto
+
+"uart_sva.sv", 139: tb_top.dut.u_uart_sva.a_mdm_reset: started at 130000ps failed at 130000ps
+	Offending '(rts_pad_o && dtr_pad_o)'
+Error: "uart_sva.sv", 139: tb_top.dut.u_uart_sva.a_mdm_reset: at time 130000 ps
+A-MDM-02 (AMB-03, error conocido del DUT): rts=0 dtr=0 al salir de reset
+UVM_WARNING uart_scoreboard.svh(308) @ 970000: uvm_test_top.env.scb [KNOWN_BUG_AMB03] RTS en el ciclo 0: el DUT saca 0 igual al bit de MCR, la especificación pide el complemento (error conocido; se reporta una sola vez)
+UVM_INFO uart_cov.svh(195) @ 49710000: uvm_test_top.env.cov [COV_CURVE] episodio 1: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 221930000: uvm_test_top.env.cov [COV_CURVE] episodio 2: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 696690000: uvm_test_top.env.cov [COV_CURVE] episodio 3: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 846050000: uvm_test_top.env.cov [COV_CURVE] episodio 4: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 927890000: uvm_test_top.env.cov [COV_CURVE] episodio 5: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 1164710000: uvm_test_top.env.cov [COV_CURVE] episodio 6: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 1534190000: uvm_test_top.env.cov [COV_CURVE] episodio 7: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 2361050000: uvm_test_top.env.cov [COV_CURVE] episodio 8: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 2420230000: uvm_test_top.env.cov [COV_CURVE] episodio 9: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 2465530000: uvm_test_top.env.cov [COV_CURVE] episodio 10: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 3142930000: uvm_test_top.env.cov [COV_CURVE] episodio 11: cobertura funcional acumulada   7.95 %
+UVM_INFO uart_cov.svh(195) @ 3567390000: uvm_test_top.env.cov [COV_CURVE] episodio 12: cobertura funcional acumulada   7.95 %
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 20333: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 27319: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=10100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=10100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=10100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=10100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=10100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=10100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=10100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=10100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 42503: DUT 1, modelo 0
+UVM_WARNING uart_scoreboard.svh(308) @ 3570830000: uvm_test_top.env.scb [KNOWN_BUG_AMB12] stx en el ciclo 42610: con la TX FIFO llena el DUT sacó 0x1f (dato nuevo sobre el más antiguo), el modelo esperaba 0x17 (error conocido; se reporta una sola vez)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 43535: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 43671: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=6 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=6 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=6 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=6 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=6 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=6 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=6 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=6 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=6 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=5 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 104933: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=11 LCR[4:0]=11101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00001 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=8 nbits=6 stb=1 pen=0 eps=0 y el DUT tiene DL=1 LCR[4:0]=00101 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 129668: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 131551: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 144466: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(288) @ 3570830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 174484: DUT 1, modelo 0
+UVM_INFO uart_cov.svh(221) @ 3570830000: uvm_test_top.env.cov [COV] 
+Cobertura funcional de esta corrida:
+  cg_cfg     :  81.06 %
+  cg_traffic :  91.67 %
+  cg_fifo    :  94.44 %
+  cg_int     :  66.78 %
+  cg_modem   :  42.50 %
+  cg_wb      :  90.91 %
+  cg_rst     :   0.00 %
+  total   :  66.77 %
+UVM_INFO uart_scoreboard.svh(1039) @ 3570830000: uvm_test_top.env.scb [SCB] 
+Resumen del scoreboard:
+  caracteres TX comparados : 120
+  caracteres RX comparados : 149
+  lecturas comparadas      : 503
+  ciclos de int_o          : 172270
+  omitidos por ambigüedad  : 35
+  ruido en loopback        : 17
+  cortados por un reset    : 0
+  lecturas de RBR vacía    : 0
+  overruns                 : 0
+  TX FIFO llena            : 8
+  errores conocidos        : 102
+    KNOWN_BUG_AMB03 : 99
+    KNOWN_BUG_AMB12 : 3
+  errores                  : 108
+UVM_INFO uart_test.svh(73) @ 3570830000: uvm_test_top [RESULT] *** FALLÓ LA PRUEBA: 108 errores ***
+$finish called from file "/mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/base/uvm_root.svh", line 527.
+$finish at simulation time           3570830000
+"uart_sva.sv", 113: tb_top.dut.u_uart_sva.c_tx_first, 178541 attempts, 270 match
+"uart_sva.sv", 121: tb_top.dut.u_uart_sva.c_tx_bit, 178541 attempts, 167 match
+"uart_sva.sv", 126: tb_top.dut.u_uart_sva.c_lb, 178541 attempts, 57605 match
+"uart_sva.sv", 134: tb_top.dut.u_uart_sva.c_mdm_change, 178541 attempts, 7 match
+"uart_sva.sv", 148: tb_top.dut.u_uart_sva.c_int_first, 178541 attempts, 22 match
+"uart_sva.sv", 154: tb_top.dut.u_uart_sva.c_int_fall, 178541 attempts, 22 match
+"uart_sva.sv", 91: tb_top.dut.u_uart_sva.c_wb_master_hold, 178541 attempts, 826 match
+"uart_sva.sv", 96: tb_top.dut.u_uart_sva.c_wb_ack, 178541 attempts, 826 match
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+
+ Coverage status: End of All Coverages ...
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 3570830000 ps
+CPU Time:      2.740 seconds;       Data structure size:   0.7Mb
+Thu Nov 26 15:20:45 2026

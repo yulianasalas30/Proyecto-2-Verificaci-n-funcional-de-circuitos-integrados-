@@ -1,0 +1,33 @@
+Dashboard
+
+Date: Thu Nov 26 15:21:06 2026
+
+User: SALAS_MORALES_YULIANA_VeriII26
+
+Version: R-2020.12-SP2
+Command line: urg -full64 -dir simv.vdb -format both -report urg_all
+Number of tests: 5
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
+ 83.74  97.20  87.10  83.65  58.97  92.38  95.00  71.91 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 85.72  97.20  87.10  83.65  58.97  92.38  95.00 tb_top 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 84.31  97.19  87.10  83.31  58.97  92.33  86.96 
+
+
+-------------------------------------------------------------------------------
+Total Groups Coverage Summary 
+SCORE  INST SCORE WEIGHT 
+ 71.91  71.91     1      
+

@@ -1,6 +1,6 @@
 // Synopsys, Inc.
 // User: SALAS_MORALES_YULIANA_VeriII26
-// Date: Thu Nov 26 14:59:37 2026
+// Date: Thu Nov 26 15:19:56 2026
 
 // ==================================================================================================
 // This config file prototype is produced from the last run using the complete list of extracted fsms.
