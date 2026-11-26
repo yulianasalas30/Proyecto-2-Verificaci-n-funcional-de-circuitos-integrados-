@@ -3,11 +3,11 @@
 //Segur orden de dependencias
 //--------------------------------
 `timescale 1ns/1ps
-
+ 
 package uart_pkg;
   import uvm_pkg::*;
   `include "uvm_macros.svh"
-
+ 
   `include "uart_cfg.svh"          // configuraciones, plusargs y uart_dir_e (Cris)
   `include "wb_agent.sv"           // agente Wishbone, wb_item (Yuliana)
   `include "ser_agent.svh"         // agente serie, ser_item (Cris)
@@ -16,11 +16,8 @@ package uart_pkg;
   `include "uart_scoreboard.svh"   // modelo de referencia y scoreboard
   `include "uart_cov.svh"          // covergroups, clase uart_coverage
   `include "uart_env.sv"           // ambiente y secuenciador virtual (Yuliana)
-
-  // uart_seqs.sv declara p_sequencer como uart_vsqr y el env define la clase
-  // uart_vsequencer: es la misma.
-  typedef uart_vsequencer uart_vsqr;
-
+ 
   `include "uart_seqs.sv"          // secuencias (Yuliana)
   `include "uart_test.svh"         // prueba
 endpackage : uart_pkg
+ 
