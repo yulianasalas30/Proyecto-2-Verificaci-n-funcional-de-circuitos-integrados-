@@ -25,7 +25,7 @@ ARGS=${ARGS:-""}
 HOLES=${HOLES:-1}
 JOBS=${JOBS:-4}
 SIM_TIMEOUT=${SIM_TIMEOUT:-1800}
-RTL_DIR=${RTL_DIR:-rtl}
+RTL_DIR=${RTL_DIR:-uart16550_proyecto_uvm/rtl}
 
 # Cobertura de código: línea, condición, FSM, toggle, rama y aserciones
 CM="line+cond+fsm+tgl+branch+assert"
