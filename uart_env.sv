@@ -4,8 +4,8 @@
 class uart_vsequencer extends uvm_sequencer;
   `uvm_component_utils(uart_vsequencer)
   wb_sequencer wb_sqr;
-  uart_ser_sequencer ser_sqr;
-  uart_modem_sequencer mdm_sqr;
+  ser_sequencer ser_sqr;
+  modem_sequencer mdm_sqr;
   uart_reg_block regm;
   uart_env_cfg cfg;
   uart_line_cfg line; //la misma que ve el scoreboard
@@ -41,8 +41,8 @@ class uart_env extends uvm_env;
 
   uart_env_cfg cfg;
   wb_agent wb_agt;
-  uart_ser_agent ser_agt;
-  uart_modem_agent mdm_agt;
+  ser_agent ser_agt;
+  modem_agent mdm_agt;
   uart_reg_block regm;
   uart_wb_adapter adapter;
   uart_reg_predictor predictor;
@@ -63,13 +63,13 @@ class uart_env extends uvm_env;
 //el * hace que tambien la vean los hijos (driver, monitor, secuenciador)
     uvm_config_db#(uart_wb_agent_cfg) ::set(this,"wb_agt*",  "cfg", cfg.wb);
     uvm_config_db#(uart_ser_agent_cfg) ::set(this,"ser_agt*", "cfg", cfg.ser);
-    uvm_config_db#(uart_modem_agent_cfg)::set(this, "mdm_agt*", "cfg", cfg.mdm);
+    uvm_config_db#(modem_agent_cfg)::set(this, "mdm_agt*", "cfg", cfg.mdm);
     uvm_config_db#(uart_env_cfg) ::set(this, "scb","cfg", cfg);
     uvm_config_db#(uart_env_cfg) ::set(this, "cov","cfg", cfg);
 
     wb_agt=wb_agent ::type_id::create("wb_agt",this);
-    ser_agt=uart_ser_agent ::type_id::create("ser_agt",this);
-    mdm_agt=uart_modem_agent ::type_id::create("mdm_agt",this);
+    ser_agt=ser_agent ::type_id::create("ser_agt",this);
+    mdm_agt=modem_agent ::type_id::create("mdm_agt",this);
     predictor=uart_reg_predictor ::type_id::create("predictor",this);
     ral_rst=uart_ral_rst ::type_id::create("ral_rst",this);
     scb=uart_scoreboard ::type_id::create("scb",this);
@@ -104,8 +104,9 @@ class uart_env extends uvm_env;
     //--------------------------scoreboard y cobertura----------------------
     wb_agt.mon.ap.connect(scb.wb_fifo.analysis_export);
     wb_agt.mon.evt_ap.connect(scb.evt_fifo.analysis_export);
-    ser_agt.mon.ap.connect(scb.ser_fifo.analysis_export);
-    mdm_agt.mon.ap.connect(scb.mdm_fifo.analysis_export);
+    ser_agt.ap_tx.connect(scb.ser_tx_fifo.analysis_export);   // caracteres de stx
+    ser_agt.ap_rx.connect(scb.ser_rx_fifo.analysis_export);   // caracteres de srx
+    mdm_agt.ap.connect(scb.mdm_fifo.analysis_export);
     scb.cov_ap.connect(cov.analysis_export);
 
     //------------------------secuenciador virtual-----------------

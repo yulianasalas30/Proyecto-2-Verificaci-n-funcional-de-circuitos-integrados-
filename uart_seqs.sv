@@ -109,11 +109,14 @@ class uart_base_vseq extends uvm_sequence;
 
   function bit [7:0] mcr_val();
     //loopback OUT2 OUT1 RTS DTR
-    return {3'b000, line.loop, line.mcr_bits};
+    return {3'b000, line.loop, line.out2, line.out1, line.rts, line.dtr};
   endfunction
 
   // --------------programar el DUT ------------------------------
   task program_dut();
+    // Los monitores y el driver serie decodifican con cfg.ser: se les pasa el
+    // formato antes de que el DUT lo use (el scoreboard lo compara con su modelo)
+    cfg.ser.set_format(line.nbits(), line.stb, line.pen, line.eps, line.dl, line.loop);
     wr(regm.lcr,lcr_val(1)); // DLAB= 1
     wr(regm.dlm,line.dl[15:8], regm.map_dlab1);
     wr(regm.dll,line.dl[7:0],  regm.map_dlab1);
@@ -294,7 +297,7 @@ class uart_main_vseq extends uart_base_vseq;
     rc= uart_ral_check_vseq::type_id::create("rc");
     rc.start(p_sequencer, this);
 
-    for (int i = 0; i < cfg.episodes; i++) run_episode(i);
+    for (int i = 0; i < cfg.stim.episodes; i++) run_episode(i);
     wait_cycles(100);
   endtask
 
@@ -326,26 +329,14 @@ class uart_main_vseq extends uart_base_vseq;
     uvm_event_pool::get_global("uart_episode_done").trigger();
   endtask
 
-  //aleatoriza linea y decide direccion, cantidad de caracteres y reset
+  //aleatoriza linea; la direccion, la cantidad de caracteres y el reset salen de
+  //las restricciones de uart_line_cfg (loopback solo TX, DL grande pocos caracteres)
   task pick_episode(int idx);
     if (!line.randomize()) `uvm_fatal("RAND", "no se pudo aleatorizar uart_line_cfg")
-
-    randcase
-      cfg.dir_w[0]: dir = DIR_TX;
-      cfg.dir_w[1]: dir = DIR_RX;
-      cfg.dir_w[2]: dir = DIR_BOTH;
-    endcase
-    if (line.loop) dir = DIR_TX;//en loopback no entra nada por srx
-
-    nchars = $urandom_range(cfg.nchars_max, cfg.nchars_min);
-    if (line.dl >= 256 && nchars > cfg.slow_chars_max)
-      nchars=cfg.slow_chars_max; //DL grande si no, no termina nunca
-    do_reset=($urandom_range(99) < cfg.rst_pct);
-    //el scoreboard y la cobertura leen esto de linea
-    line.dir    = dir;
-    line.nchars = nchars;
-    `uvm_info("VSEQ", $sformatf("Episodio %0d: %s | dir=%s nchars=%0d reset=%0b",
-                                idx, line.convert2string(), dir.name(), nchars, do_reset), UVM_LOW)
+    dir     = line.dir;
+    nchars  = line.nchars;
+    do_reset= line.do_reset;
+    `uvm_info("VSEQ", $sformatf("Episodio %0d: %s", idx, line.convert2string()), UVM_LOW)
   endtask
 
   // ---------------------tx------------------------------------------------
@@ -369,20 +360,11 @@ class uart_main_vseq extends uart_base_vseq;
       return;
     end
 
+    // El driver serie usa el formato de cfg.ser (set_format) y espera solo el dato
     repeat (nchars) begin
       ser_item it = ser_item::type_id::create("rx");
       start_item(it, -1, p_sequencer.ser_sqr);
-      if (line.loop) begin
-        // ruido: cualquier formato
-        if (!it.randomize() with { dir == SER_RX; gap <= local::cfg.ser.gap_max; })
-          `uvm_fatal("RAND", "no se pudo aleatorizar el ruido serie")
-      end else begin
-        if (!it.randomize() with { dir == SER_RX;
-                                   wls == local::line.wls; pen == local::line.pen;
-                                   eps == local::line.eps; stb == local::line.stb;
-                                   gap <= local::cfg.ser.gap_max; })
-          `uvm_fatal("RAND", "no se pudo aleatorizar el carácter RX")
-      end
+      if (!it.randomize()) `uvm_fatal("RAND", "no se pudo aleatorizar el carácter RX")
       finish_item(it);
     end
   endtask
@@ -408,8 +390,7 @@ class uart_main_vseq extends uart_base_vseq;
     modem_item it = modem_item::type_id::create("mdm");
     pines[pin] = ~pines[pin];
     start_item(it, -1, p_sequencer.mdm_sqr);
-    if (!it.randomize() with { kind == MDM_DRIVE;
-                               cts == local::pines[0]; dsr == local::pines[1];
+    if (!it.randomize() with { cts == local::pines[0]; dsr == local::pines[1];
                                ri  == local::pines[2]; dcd == local::pines[3]; })
       `uvm_fatal("RAND", "no se pudo aleatorizar modem_item")
     finish_item(it);
@@ -432,7 +413,7 @@ class uart_main_vseq extends uart_base_vseq;
     forever begin
       while (vif.mon_cb.irq !== 1'b1 && !stop_svc) @(vif.mon_cb);
       if (stop_svc) break;
-      wait_cycles($urandom_range(cfg.svc_delay_max, cfg.svc_delay_min) * char_cycles());
+      wait_cycles($urandom_range(cfg.stim.svc_delay_max, cfg.stim.svc_delay_min) * char_cycles());
       lock();
       service_once();
       unlock();
