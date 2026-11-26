@@ -23,8 +23,9 @@ class uart_base_vseq extends uvm_sequence;
     llave=new(1);
   endfunction
 
-  task lock();   llave.get(1); endtask
-  task unlock(); llave.put(1); endtask
+  
+  task tomar_bus();  llave.get(1); endtask
+  task soltar_bus(); llave.put(1); endtask
 
   // -------------------------tiempo---------------------------------
   task wait_cycles(longint unsigned n);
@@ -291,7 +292,7 @@ class uart_main_vseq extends uart_base_vseq;
   task body();
     uart_ral_check_vseq rc;
     init();
-    pines= 4'b0000;
+    pines= 4'b1111; //el driver de modem arranca con los cuatro pines en 1
     wait_cycles(10);// el driver WB da el reset inicial
 
     rc= uart_ral_check_vseq::type_id::create("rc");
@@ -305,9 +306,9 @@ class uart_main_vseq extends uart_base_vseq;
   task run_episode(int idx);
     pick_episode(idx);
 
-    lock();
+    tomar_bus();
     program_dut();
-    unlock();
+    soltar_bus();
 
     //El servicio corre aparte porque tiene que seguir atendiendo mientras se cierra el episodio
     stop_svc = 0;
@@ -339,13 +340,13 @@ class uart_main_vseq extends uart_base_vseq;
     `uvm_info("VSEQ", $sformatf("Episodio %0d: %s", idx, line.convert2string()), UVM_LOW)
   endtask
 
-  // ---------------------tx------------------------------------------------
+  //---------------------tx------------------------------------------------
   task tx_thread();
     if (dir == DIR_RX) return;
     repeat (nchars) begin
-      lock();
+      tomar_bus();
       wr(regm.thr, $urandom_range(255));
-      unlock();
+      soltar_bus();
     end
   endtask
 
@@ -396,16 +397,16 @@ class uart_main_vseq extends uart_base_vseq;
     finish_item(it);
   endtask
 
-  // -----------------------------reset------------------------------
+  //-----------------------------reset------------------------------
   //En un momento al azar dentro de lo que deberia durar el episodio
   task rst_thread();
     if (!do_reset) return;
     wait_cycles($urandom_range(nchars * char_cycles()));
-    lock();
+    tomar_bus();
     `uvm_info("VSEQ", "reset en medio del episodio", UVM_LOW)
     bus_reset();
     program_dut();
-    unlock();
+    soltar_bus();
   endtask
 
   //--------------------------------servicio---------------------------------
@@ -414,15 +415,15 @@ class uart_main_vseq extends uart_base_vseq;
       while (vif.mon_cb.irq !== 1'b1 && !stop_svc) @(vif.mon_cb);
       if (stop_svc) break;
       wait_cycles($urandom_range(cfg.stim.svc_delay_max, cfg.stim.svc_delay_min) * char_cycles());
-      lock();
+      tomar_bus();
       service_once();
-      unlock();
+      soltar_bus();
     end
   endtask
 
   //----------------------cierre----------------------------------
   //esperar que salga lo ultimo por TX y que llegue lo último por RX,
-  // vaciar la FIFO RX y revisar el espejo de los registros que se leen
+  //vaciar la FIFO RX y revisar el espejo de los registros que se leen
   task close_episode();
     bit [7:0] s;
     longint unsigned t0, lim;
@@ -430,7 +431,7 @@ class uart_main_vseq extends uart_base_vseq;
     t0= vif.mon_cb.cnt;
     lim= 20* char_cycles() + 1000;
     forever begin
-      lock(); rd(regm.lsr, s); unlock();
+      tomar_bus(); rd(regm.lsr, s); soltar_bus();
       if (s[6]) break;
       if (vif.mon_cb.cnt - t0 > lim) begin
         `uvm_error("VSEQ", $sformatf("TEMT nunca llegó a 1 (LSR=0x%02h)", s))
@@ -439,15 +440,15 @@ class uart_main_vseq extends uart_base_vseq;
       wait_cycles(char_cycles());
     end
 
-    // RX, el ultimo caracter ya lo termino de mandar el agente
+    //rx, el ultimo caracter ya lo termino de mandar el agente
     wait_cycles(char_cycles()+10);
-    lock();
+    tomar_bus();
     drain_rx(32);
-    rd(regm.iir, s);// limpia THRE si quedo pendiente
+    rd(regm.iir, s);//limpia THRE si quedo pendiente
     regm.lcr.mirror(st, UVM_CHECK, .parent(this));
     regm.ier.mirror(st, UVM_CHECK, .parent(this));
     regm.scr.mirror(st, UVM_CHECK, .parent(this));
-    unlock();
+    soltar_bus();
   endtask
 
 endclass
