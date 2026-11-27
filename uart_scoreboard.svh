@@ -30,111 +30,80 @@
 
 typedef enum {EV_WB, EV_CFG, EV_FIFO, EV_IIR, EV_MDM, EV_RST, EV_EPI} uart_evt_e;
 
-// Evento que el modelo publica para la cobertura funcional (uart_cov.svh).
+//evento para la cobertura (uart_cov.svh)
 class uart_evt extends uvm_object;
   `uvm_object_utils(uart_evt)
   uart_evt_e       kind;
-  // acceso al bus
   bit [4:0]        adr;
   bit              we, sel_ill;
-  // configuración vigente
   bit [1:0]        wls;
   bit              stb, pen, eps, loop;
   bit [15:0]       dl;
   bit [1:0]        tl_sel;
   bit [3:0]        ier;
-  // FIFO
   bit              is_tx;
-  int unsigned     level;          // nivel antes de la operación
-  // IIR
-  bit [3:0]        iid;            // código leído del DUT
-  int unsigned     npend;          // fuentes pendientes según el modelo
-  longint unsigned delay;          // ciclos desde que subió int_o
-  // módem
+  int unsigned     level;   //nivel antes de la operacion
+  bit [3:0]        iid;   //codigo leido del dut
+  int unsigned     npend;   //pendientes segun el modelo
+  longint unsigned delay;   //ciclos desde que subio int_o
   int unsigned     sig;            // 0 cts, 1 dsr, 2 ri, 3 dcd
   bit              rising;
-  // reset
-  bit              busy;           // el reset cayó con tráfico
-  // episodio
+  bit              busy;   //el reset cayo con trafico
   uart_dir_e       dir;
   int unsigned     nchars;
   function new(string name = "uart_evt"); super.new(name); endfunction
 endclass
 
-// Dato dentro de una FIFO del modelo.
+//dato de una fifo del modelo
 class uart_ent;
   bit [7:0] val;
-  bit       alt_v;                 // hay un valor alternativo (AMB-12)
+  bit       alt_v;   //valor alternativo (AMB-12)
   bit [7:0] alt;
   function new(bit [7:0] v);
     val = v; alt_v = 0; alt = 0;
   endfunction
 endclass
 
-// Carácter que el modelo espera ver salir por stx.
+//caracter que se espera ver en stx
 class uart_txexp;
   bit [7:0]        val;
   bit              alt_v;
   bit [7:0]        alt;
-  longint unsigned start_pred;     // bajada prevista del bit de inicio
-  longint unsigned end_pred;       // fin previsto de la trama
-  bit [4:0]        lcr_snap;       // formato con que se sacó de la FIFO
+  longint unsigned start_pred;   //donde deberia bajar el start
+  longint unsigned end_pred;   //fin previsto de la trama
+  bit [4:0]        lcr_snap;   //formato con que salio de la fifo
   bit [15:0]       dl_snap;
 endclass
 
 typedef uart_ent   ent_q_t[$];
 typedef modem_item mdm_q_t[$];
 
-// -----------------------------------------------------------------------------
 class uart_scoreboard extends uvm_component;
   `uvm_component_utils(uart_scoreboard)
 
-  // Los conecta uart_env: wb_agt.mon.ap -> wb_fifo, wb_agt.mon.evt_ap -> evt_fifo,
-  // ser_agt.ap_tx -> ser_tx_fifo, ser_agt.ap_rx -> ser_rx_fifo,
-  // mdm_agt.ap -> mdm_fifo, cov_ap -> cov.
-  uvm_tlm_analysis_fifo #(wb_item)      wb_fifo;      // accesos al bus (WB_BUS)
-  uvm_tlm_analysis_fifo #(wb_item)      evt_fifo;     // reset (WB_RESET) e int_o (WB_IRQ)
-  uvm_tlm_analysis_fifo #(ser_item)     ser_tx_fifo;  // caracteres vistos en stx
-  uvm_tlm_analysis_fifo #(ser_item)     ser_rx_fifo;  // caracteres vistos en srx
-  uvm_tlm_analysis_fifo #(modem_item)   mdm_fifo;     // pines de módem
+  //los conecta uart_env
+  uvm_tlm_analysis_fifo #(wb_item)      wb_fifo;   //accesos al bus
+  uvm_tlm_analysis_fifo #(wb_item)      evt_fifo;   //reset e int_o
+  uvm_tlm_analysis_fifo #(ser_item)     ser_tx_fifo;   //stx
+  uvm_tlm_analysis_fifo #(ser_item)     ser_rx_fifo;   //srx
+  uvm_tlm_analysis_fifo #(modem_item)   mdm_fifo;   //pines de modem
   uvm_analysis_port #(uart_evt)         cov_ap;
 
   uart_env_cfg   cfg;
   virtual wb_if  vif;
 
-  // ---------------------------------------------------------------- contratos
-  // De wb_item (wb_agent.sv) se usa: kind, we, sel, data, stamp, reg_addr(),
-  // byte_data() y sel_legal(). El reset llega como WB_RESET con data[0] = 1 y
-  // el int_o como WB_IRQ con data[0] = valor, ambos por evt_ap.
-  // El fin de episodio llega por el evento global "uart_episode_done" que
-  // dispara uart_main_vseq. El sentido y la cantidad de caracteres se cuentan
-  // aquí, así no dependen de que la secuencia cambie line antes de tiempo.
-  //
-  // De ser_item (ser_agent.svh) se usa: data[7:0] (con ceros en los bits que
-  // sobran de un carácter corto), parity_err, frame_err, start_edge (primer
-  // ciclo con el bit de inicio en 0) y end_edge (mitad del primer bit de
-  // parada). Un break llega como frame_err con data = 0. Los monitores
-  // decodifican con el formato de cfg.ser: la secuencia debe llamar a
-  // cfg.ser.set_format() al programar el DUT (on_tx_item lo comprueba).
-  // De modem_item (modem_agent.svh) se usa: cts, dsr, ri, dcd, rts, dtr y stamp.
-  // El monitor publica un item cada vez que cambia cualquiera de sus siete
-  // campos, int_o incluido; aquí solo se actúa sobre los cambios de pines.
-  // De uart_scb_cfg (uart_cfg.svh) solo se usa waive_bugs: vale para los cuatro
-  // errores conocidos (AMB-03, 04, 05 y 12).
 
-  // ------------------------------------------------ parámetros de calibración
-  // Se ajustan en la primera simulación; no son plusargs (uart_scb_cfg solo
-  // trae waive_bugs).
-  int unsigned lag            = 8;    // ciclos de retraso fijo del modelo
-  int unsigned lag_marks      = 40;   // marcas (16 x DL) de retraso, para que los monitores alcancen a publicar
-  int unsigned tol_marks      = 3;    // tolerancia del inicio de trama en stx, en marcas
-  int unsigned tx_start_marks = 1;    // marcas entre sacar el dato de la FIFO y el bit de inicio
-  int unsigned rx_lat         = 4;    // ciclos entre el centro del bit de parada y el empuje a la RX FIFO
-  int unsigned int_tol        = 4;    // ciclos de ambigüedad al comparar int_o
-  bit          int_check_en   = 1;    // comparar int_o contra el modelo
-  bit          check_fmt      = 1;    // comparar el formato de los monitores con el LCR y DL del modelo
 
-  // -------------------------------------------------- estado previsto del DUT
+  //calibracion, se ajusta en la primera corrida
+  int unsigned lag            = 8;   //retraso fijo, en ciclos
+  int unsigned lag_marks      = 40;   //retraso en marcas (16 x DL) para que los monitores alcancen a publicar
+  int unsigned tol_marks      = 3;   //tolerancia del inicio de trama en stx, en marcas
+  int unsigned tx_start_marks = 1;   //marcas entre sacar de la fifo y el start
+  int unsigned rx_lat         = 4;   //ciclos de la mitad del stop al push en la rx fifo
+  int unsigned int_tol        = 4;   //ambiguedad al comparar int_o
+  bit          int_check_en   = 1;   //comparar int_o contra el modelo
+  bit          check_fmt      = 1;   //comparar el formato del monitor con LCR y DL
+
   bit [7:0]   lcr = 8'h03;
   bit [3:0]   ier;
   bit [4:0]   mcr, mcr_prev;
@@ -143,51 +112,51 @@ class uart_scoreboard extends uvm_component;
   bit [15:0]  dl;
   bit         in_reset = 1;
 
-  ent_q_t     txq, rxq;                         // FIFOs (16 entradas)
-  uart_txexp  tx_exp[$];                        // lo que se espera ver en stx
-  uart_txexp  tx_cur;                           // carácter en el transmisor
+  ent_q_t     txq, rxq;   //fifos de 16
+  uart_txexp  tx_exp[$];   //lo que se espera en stx
+  uart_txexp  tx_cur;   //caracter que esta saliendo
   bit         tx_busy;
   bit         thre = 1, temt = 1, oe;
-  int unsigned tx_unc;                          // empujes dudosos con la TX FIFO llena
+  int unsigned tx_unc;   //pushes dudosos con la tx fifo llena
 
   longint unsigned thre_deadline, tx_idle_at, tx_pop_at, thr_wr_at;
   longint unsigned rx_push_at, toc_deadline;
   longint unsigned mdm_amb_until, int_amb_until, mcr_wr_at;
 
-  // Interrupciones: pendientes y su versión retrasada (detección de subida)
+  //interrupciones pendientes y su version retrasada (para ver la subida)
   bit rls_pnd, rda_pnd, thre_pnd, ms_pnd, ti_pnd;
   bit rls_d, rda_d, thre_d, ms_d, ti_d;
   bit f_clr_rls, f_clr_rda, f_clr_thre, f_clr_ms, f_clr_ti;
   bit int_exp, int_exp_prev, int_obs, int_obs_valid, int_mis;
   longint unsigned int_rise_at;
 
-  // Módem. pins[i]: 0 cts, 1 dsr, 2 ri, 3 dcd (valor del pin).
+  //modem, pins: 0 cts, 1 dsr, 2 ri, 3 dcd
   bit [3:0] pins, delta_rtl;
   bit       pin_seen[4];
   bit       teri_spec;
-  // Decisión AMB-05: la especificación dice "RI pasa de 0 a 1". Se interpreta
-  // sobre el bit RI de MSR (complemento del pin), o sea, el pin baja.
-  // PEND P-44 (grupo): confirmar a cuál flanco se refiere.
+  //AMB-05: RI de 0 a 1 se toma sobre el bit RI de MSR, o sea el pin baja
+  //PEND P-44 (grupo): confirmar el flanco
   localparam bit TERI_ON_PIN_RISE = 1'b0;
 
-  // Entradas indexadas por estampa
+  //items por estampa
   wb_item         bus_at[longint unsigned];
   bit             rst_at[longint unsigned];
   ser_item        tx_at[longint unsigned];
   ser_item        rx_at[longint unsigned];
   mdm_q_t         mdm_at[longint unsigned];
   bit             irq_at[longint unsigned];
-  bit             ep_at[longint unsigned];      // fin de episodio
-  int unsigned    ep_tx, ep_rx;                 // caracteres del episodio en curso
-  ent_q_t         rx_sched[longint unsigned];   // cargas futuras de la RX FIFO
+  bit             ep_at[longint unsigned];   //fin de episodio
+  int unsigned    ep_tx, ep_rx;   //caracteres del episodio
+  ent_q_t         rx_sched[longint unsigned];   //pushes futuros a la rx fifo
 
   longint unsigned next_c = 0, last_now = 0;
 
-  // Estadísticas
+  //contadores
   int unsigned n_reads, n_tx, n_rx, n_irq_checks, n_errors, n_amb, n_noise;
   int unsigned n_rbr_empty, n_overrun, n_tx_full, n_stage2, n_cut;
-  longint unsigned rst_assert_at;               // ciclo en que subió el último reset
+  longint unsigned rst_assert_at;   //ciclo del ultimo reset
   int unsigned n_known[string];
+  string       hist[$];                          //ultimos accesos al bus, para el mensaje de SCB_IRQ
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -206,7 +175,6 @@ class uart_scoreboard extends uvm_component;
     vif = cfg.wb.vif;
   endfunction
 
-  // ------------------------------------------------------------ recolección
   task run_phase(uvm_phase phase);
     fork
       collect_wb();
@@ -243,7 +211,7 @@ class uart_scoreboard extends uvm_component;
     end
   endtask
 
-  // El agente serie publica los caracteres de stx y de srx por puertos distintos.
+  //ser_agt publica stx y srx por puertos distintos
   task collect_ser_tx();
     ser_item x;
     forever begin
@@ -273,7 +241,7 @@ class uart_scoreboard extends uvm_component;
     end
   endtask
 
-  // La secuencia principal dispara este evento al cerrar cada episodio.
+  //la vseq dispara este evento al cerrar cada episodio
   task collect_ep();
     uvm_event ev = uvm_event_pool::get_global("uart_episode_done");
     forever begin
@@ -282,7 +250,6 @@ class uart_scoreboard extends uvm_component;
     end
   endtask
 
-  // ------------------------------------------------------------- utilidades
   function void err(string id, string msg);
     n_errors++;
     `uvm_error(id, msg)
@@ -298,8 +265,7 @@ class uart_scoreboard extends uvm_component;
     endcase
   endfunction
 
-  // Error conocido: aviso (una sola vez por ID) si el knob lo permite,
-  // error en cada ocurrencia si no.
+  //error conocido: aviso una sola vez si el knob lo permite, si no es error
   function void known(string id, string msg);
     n_known[id]++;
     if (waived(id)) begin
@@ -316,11 +282,13 @@ class uart_scoreboard extends uvm_component;
     return (dl == 0) ? 1 : dl;
   endfunction
 
+  //con DL > 2048 (el RAL escribe 0xAA55 en DLL/DLM) el modelo se quedaria esperando millones de ciclos
   function longint unsigned eff_lag();
-    return lag + lag_marks * dl_eff();
+    longint unsigned d = (dl == 0 || dl > 2048) ? 1 : dl;
+    return lag + lag_marks * d;
   endfunction
 
-  // Holgura de una ventana de ambigüedad: una marca más unos ciclos de lógica.
+  //ventana de ambiguedad: una marca mas unos ciclos
   function longint unsigned slack();
     return dl_eff() + 8;
   endfunction
@@ -345,30 +313,30 @@ class uart_scoreboard extends uvm_component;
     return tx_amb(c) || rx_amb(c) || ti_amb(c) || (c <= int_amb_until);
   endfunction
 
-  // Largo del carácter en medios bits: inicio + datos + paridad + parada
+  //largo del caracter en medios bits
   function int unsigned bits_x2();
     int unsigned wl  = 5 + lcr[1:0];
     int unsigned stp = lcr[2] ? ((wl == 5) ? 3 : 4) : 2;
     return 2 * (1 + wl + lcr[3]) + stp;
   endfunction
 
-  function longint unsigned frame_cyc();      // trama completa
+  function longint unsigned frame_cyc();   //trama completa
     return bits_x2() * 8 * dl_eff();
   endfunction
 
-  function longint unsigned toc_cyc();        // timeout: 4 tiempos de carácter
+  function longint unsigned toc_cyc();   //timeout, 4 caracteres
     return 32 * bits_x2() * dl_eff();
   endfunction
 
-  function longint unsigned thre_delay_cyc(); // THRE se retrasa un carácter menos el bit de parada (AMB-10)
+  function longint unsigned thre_delay_cyc();   //THRE se atrasa un caracter menos el stop (AMB-10)
     return 8 * (bits_x2() - 2) * dl_eff();
   endfunction
 
-  function longint unsigned pre_stop_cyc();   // desde el bit de inicio hasta la mitad de la parada
+  function longint unsigned pre_stop_cyc();   //del start a la mitad del stop
     return (((1 + 5 + lcr[1:0] + lcr[3]) * 16) + 8) * dl_eff();
   endfunction
 
-  function longint unsigned rest_cyc(bit [4:0] l, bit [15:0] d);  // de la mitad de la parada al fin de la trama
+  function longint unsigned rest_cyc(bit [4:0] l, bit [15:0] d);   //de la mitad del stop al fin de la trama
     int unsigned wl  = 5 + l[1:0];
     int unsigned stp = l[2] ? ((wl == 5) ? 3 : 4) : 2;
     return (stp - 1) * 8 * ((d == 0) ? 1 : d);
@@ -422,12 +390,11 @@ class uart_scoreboard extends uvm_component;
     mdm_amb_until = c + 4;
   endfunction
 
-  // ------------------------------------------------------------ valores previstos
   function bit [7:0] lsr_byte();
     return {oe, temt, thre, 3'b000, oe, (rxq.size() > 0)};
   endfunction
 
-  // Código de IIR de 4 bits y número de fuentes pendientes
+  //codigo de IIR y cuantas fuentes hay pendientes
   function bit [3:0] iir_code(output int unsigned npend);
     bit rda_lvl = ier[0] && (rxq.size() >= tl_val());
     npend = rls_pnd + rda_lvl + ti_pnd + thre_pnd + ms_pnd;
@@ -447,9 +414,7 @@ class uart_scoreboard extends uvm_component;
     return mcr[4] ? {mcr[3], mcr[2], mcr[0], mcr[1]} : ~pins;
   endfunction
 
-  // ------------------------------------------------------- comparaciones
-  // Compara el byte leído. Con sel que no sea de un solo bit el DUT devuelve 0
-  // en toda la palabra (AMB-06), aunque el registro sí hace su efecto.
+  //con sel que no es onehot el dut da 0 en toda la palabra (AMB-06)
   function void cmp_read(wb_item t, bit [7:0] exp, bit [7:0] msk, string nm);
     bit [7:0] got = t.byte_data();
     n_reads++;
@@ -472,7 +437,7 @@ class uart_scoreboard extends uvm_component;
     code    = iir_code(n);
     msr_rtl = {msr_hi_rtl(), delta_rtl};
     if (t.reg_addr() == 5'd8) begin
-      // Debug 1: LSR[7:0], IER[11:8], IIR[15:12], LCR[23:16], MSR[31:24]
+      //debug1: LSR, IER, IIR, LCR, MSR
       exp = {msr_rtl, lcr, code, ier, lsr_byte()};
       if (rx_amb(c))     msk[1:0] = 2'b00;
       if (rx_amb(c))     msk[7]   = 1'b0;
@@ -480,16 +445,15 @@ class uart_scoreboard extends uvm_component;
       if (irq_ambiguous(c)) msk[15:12] = 4'h0;
       if (c <= mdm_amb_until) msk[31:24] = 8'h00;
     end else begin
-      // Debug 2: TSTATE[2:0], TF_COUNT[7:3], RSTATE[11:8], RF_COUNT[16:12],
-      //          MCR[21:17], FCR[23:22]
+      //debug2: tstate, tf_count, rstate, rf_count, mcr, fcr
       exp = 32'h0;
       exp[7:3]   = txq.size();
       exp[16:12] = rxq.size();
       exp[21:17] = mcr;
       exp[23:22] = fcr_tl;
       msk = 32'h00FF_FFFF;
-      msk[2:0]   = 3'b000;       // estado del transmisor: no se modela
-      msk[11:8]  = 4'h0;         // estado del receptor: no se modela
+      msk[2:0]   = 3'b000;   //no se modela
+      msk[11:8]  = 4'h0;   //no se modela
       if (tx_amb(c)) msk[7:3]   = 5'h0;
       if (rx_amb(c)) msk[16:12] = 5'h0;
     end
@@ -499,9 +463,10 @@ class uart_scoreboard extends uvm_component;
                                  (t.reg_addr() == 5'd8) ? 1 : 2, c, t.data, exp, msk));
   endfunction
 
-  // -------------------------------------------------------------- bus
   function void do_bus(longint unsigned c, wb_item t);
     uart_evt e = new_evt(EV_WB);
+    hist.push_back($sformatf("%0d:%s a%0d 0x%02h", c, t.we ? "W" : "R", t.reg_addr(), t.byte_data()));
+    if (hist.size() > 8) void'(hist.pop_front());
     e.adr     = t.reg_addr();
     e.we      = t.we;
     e.sel_ill = !t.sel_legal();
@@ -512,7 +477,7 @@ class uart_scoreboard extends uvm_component;
 
   function void do_write(longint unsigned c, wb_item t);
     bit       dlab = lcr[7];
-    bit [7:0] d    = t.byte_data();   // con sel ilegal el RTL toma el carril [7:0]
+    bit [7:0] d    = t.byte_data();   //con sel ilegal el rtl toma el carril [7:0]
     case (t.reg_addr())
       5'd0: begin
         if (dlab) dl[7:0] = d;
@@ -524,15 +489,15 @@ class uart_scoreboard extends uvm_component;
       end
       5'd2: begin
         fcr_tl = d[7:6];
-        if (d[1]) begin rxq.delete(); oe = 0; end   // limpia la RX FIFO y el overrun
-        if (d[2]) txq.delete();                     // limpia la TX FIFO
+        if (d[1]) rxq.delete();   //limpia la rx fifo, el OE queda hasta que se lea LSR
+        if (d[2]) txq.delete();   //limpia la tx fifo
       end
       5'd3: lcr = d;
       5'd4: begin
         mcr_prev  = mcr;
         mcr       = d[4:0];
         mcr_wr_at = c;
-        // Fin de la programación del episodio: se muestrea cg_cfg
+        //fin de la programacion: se muestrea cg_cfg
         cov_ap.write(new_evt(EV_CFG));
       end
       5'd7: scr = d;
@@ -554,12 +519,11 @@ class uart_scoreboard extends uvm_component;
     if (txq.size() < 16) begin
       txq.push_back(e);
     end else if (near(c, tx_pop_at)) begin
-      // Justo se está sacando un dato: no se sabe si el DUT lo aceptó.
+      //se esta sacando un dato justo ahora, no se sabe si el dut lo acepto
       tx_unc++;
       n_amb++;
     end else begin
-      // FIFO llena: por especificación el dato nuevo se pierde. El RTL
-      // sobrescribe al más antiguo (AMB-12), se guarda como alternativo.
+      //fifo llena: por spec se pierde el dato nuevo, el rtl pisa al mas viejo (AMB-12)
       n_tx_full++;
       txq[0].alt_v = 1;
       txq[0].alt   = d;
@@ -569,7 +533,7 @@ class uart_scoreboard extends uvm_component;
   function void do_read(longint unsigned c, wb_item t);
     bit dlab  = lcr[7];
     bit legal = $onehot(t.sel);
-    // Debug 1 y 2: solo con sel = 1111
+    //debug1 y debug2 solo con sel = 1111
     if (t.sel == 4'b1111 && (t.reg_addr() == 5'd8 || t.reg_addr() == 5'd12)) begin
       check_debug(c, t);
       return;
@@ -585,10 +549,10 @@ class uart_scoreboard extends uvm_component;
       end
       5'd2: iir_read(c, t, legal);
       5'd3: cmp_read(t, lcr, 8'hFF, "LCR");
-      5'd4: cmp_read(t, 8'h00, 8'hFF, "MCR");            // AMB-02: leer la dirección 4 da 0
+      5'd4: cmp_read(t, 8'h00, 8'hFF, "MCR");   //AMB-02: leer MCR da 0
       5'd5: lsr_read(c, t, legal);
       5'd6: msr_read(c, t, legal);
-      5'd7: cmp_read(t, scr, 8'hFF, "SCR");              // AMB-01: scratch existe
+      5'd7: cmp_read(t, scr, 8'hFF, "SCR");   //AMB-01: scratch existe
       default: cmp_read(t, 8'h00, 8'hFF, "otra dirección");
     endcase
   endfunction
@@ -598,13 +562,13 @@ class uart_scoreboard extends uvm_component;
     int unsigned lvl = rxq.size();
     bit [7:0]    msk = wl_mask();
     if (lvl == 0) begin
-      // D-06: leer RBR con la FIFO vacía no se compara (X o dato viejo, AMB-13).
+      //D-06: RBR con la fifo vacia no se compara (AMB-13)
       n_rbr_empty++;
       `uvm_warning("RBR_EMPTY", $sformatf("lectura de RBR con la RX FIFO vacía en el ciclo %0d (no se compara)", c))
     end else begin
       e = rxq.pop_front();
       if (!legal) begin
-        cmp_read(t, 8'h00, 8'hFF, "RBR");     // el dato sale de la FIFO pero el DUT devuelve 0
+        cmp_read(t, 8'h00, 8'hFF, "RBR");   //sale de la fifo pero el dut da 0
       end else if (rx_amb(c) && lvl <= 1) begin
         n_amb++;
       end else begin
@@ -640,18 +604,18 @@ class uart_scoreboard extends uvm_component;
     end
     if (legal && irq_ambiguous(c)) n_amb++;
     else                           cmp_read(t, exp, 8'hFF, "IIR");
-    // AMB-09: con DLAB = 1 la lectura no tiene efectos
+    //AMB-09: con DLAB = 1 no tiene efectos
     if (!lcr[7] && code == 4'b0010) f_clr_thre = 1;
   endfunction
 
   function void lsr_read(longint unsigned c, wb_item t, bit legal);
     bit [7:0] exp = lsr_byte();
     bit [7:0] msk = 8'hFF;
-    if (rx_amb(c)) msk = msk & 8'h7C;          // DR, OE y EI pueden estar cambiando
-    if (tx_amb(c)) msk = msk & 8'h9F;          // THRE y TEMT pueden estar cambiando
+    if (rx_amb(c)) msk = msk & 8'h7C;   //DR, OE y EI pueden estar cambiando
+    if (tx_amb(c)) msk = msk & 8'h9F;   //THRE y TEMT pueden estar cambiando
     if (msk != 8'hFF) n_amb++;
     cmp_read(t, exp, msk, "LSR");
-    if (!lcr[7]) begin                         // AMB-09
+    if (!lcr[7]) begin   //AMB-09
       f_clr_rls = 1;
       oe        = 0;
     end
@@ -683,14 +647,13 @@ class uart_scoreboard extends uvm_component;
         end
       end
     end
-    if (!lcr[7]) begin                         // AMB-09
+    if (!lcr[7]) begin   //AMB-09
       delta_rtl = 0;
       teri_spec = 0;
       f_clr_ms  = 1;
     end
   endfunction
 
-  // ------------------------------------------------------------------- módem
   function bit mcr_pending(longint unsigned c, output bit [4:0] nxt);
     for (int k = 1; k <= 4; k++) begin
       if (bus_at.exists(c + k) && bus_at[c + k].we && bus_at[c + k].reg_addr() == 5'd4) begin
@@ -701,12 +664,12 @@ class uart_scoreboard extends uvm_component;
     return 0;
   endfunction
 
-  // El monitor publica los seis pines cada vez que cambia alguno.
+  //el monitor publica los pines cada vez que cambia alguno
   function void on_modem(longint unsigned c, modem_item m);
     bit [3:0] nv = {m.dcd, m.ri, m.dsr, m.cts};
     bit       old;
     for (int i = 0; i < 4; i++) begin
-      // El primer valor visto es el inicial y no es un cambio.
+      //el primer valor es el inicial, no cuenta como cambio
       if (!pin_seen[i]) begin
         pin_seen[i] = 1;
         pins[i]     = nv[i];
@@ -714,7 +677,7 @@ class uart_scoreboard extends uvm_component;
         old     = pins[i];
         pins[i] = nv[i];
         if (!in_reset) begin
-          delta_rtl[i] = 1;                       // el RTL marca cualquier cambio (AMB-05, AMB-08)
+          delta_rtl[i] = 1;   //el rtl marca cualquier cambio (AMB-05, AMB-08)
           if (i == 2 && (TERI_ON_PIN_RISE ? (!old && nv[i]) : (old && !nv[i])))
             teri_spec = 1;
           mdm_amb_until = c + 6;
@@ -726,8 +689,7 @@ class uart_scoreboard extends uvm_component;
     check_out_pin(c, "DTR", m.dtr, 0);
   endfunction
 
-  // RTS (MCR[1]) y DTR (MCR[0]) contra el último MCR escrito. Por
-  // especificación el pin es el complemento del bit (AMB-03).
+  //RTS y DTR contra el ultimo MCR; por spec el pin es el complemento (AMB-03)
   function void check_out_pin(longint unsigned c, string nm, bit val, int idx);
     bit [4:0] nxt;
     bit       has_nxt = mcr_pending(c, nxt);
@@ -751,12 +713,10 @@ class uart_scoreboard extends uvm_component;
     cov_ap.write(e);
   endfunction
 
-  // ----------------------------------------------------- caracteres seriales
   function void on_tx_item(longint unsigned c, ser_item x);
     uart_txexp r;
     bit [7:0]  msk = wl_mask();
-    // Carácter que empezó antes de un reset y terminó después: el monitor lo
-    // decodifica a medias, no es un carácter del DUT.
+    //empezo antes de un reset y termino despues: el monitor la decodifico a medias
     if (cut_by_reset(x)) begin
       n_cut++;
       return;
@@ -768,7 +728,7 @@ class uart_scoreboard extends uvm_component;
     if (x.parity_err || x.frame_err) n_stage2++;
     if (tx_exp.size() == 0) begin
       if (tx_unc > 0) begin
-        tx_unc--;                  // era un empuje dudoso y el DUT sí lo aceptó
+        tx_unc--;   //era un push dudoso y el dut si lo acepto
         n_amb++;
       end else begin
         err("SCB_TX", $sformatf("carácter 0x%02h en stx (ciclo %0d) sin dato en la TX FIFO", x.data, c));
@@ -791,18 +751,17 @@ class uart_scoreboard extends uvm_component;
         err("SCB_TXT", $sformatf("bit de inicio en stx en el ciclo %0d, el modelo lo esperaba en %0d (tolerancia %0d)",
                                  x.start_edge, r.start_pred, tol));
     end
-    // El monitor decodifica con cfg.ser; si no coincide con lo que el modelo
-    // cree que tiene el DUT, la secuencia no llamó a cfg.ser.set_format().
+    //si no coincide con lo que el modelo cree, falta cfg.ser.set_format()
     if (check_fmt &&
         (cfg.ser.dl !== int'(r.dl_snap) || cfg.ser.nbits !== 5 + int'(r.lcr_snap[1:0]) ||
          cfg.ser.stb !== r.lcr_snap[2] || cfg.ser.pen !== r.lcr_snap[3] || cfg.ser.eps !== r.lcr_snap[4]))
       err("SCB_FMT", $sformatf("el monitor serie usa DL=%0d nbits=%0d stb=%0b pen=%0b eps=%0b y el DUT tiene DL=%0d LCR[4:0]=%05b (falta cfg.ser.set_format)",
                                cfg.ser.dl, cfg.ser.nbits, cfg.ser.stb, cfg.ser.pen, cfg.ser.eps, r.dl_snap, r.lcr_snap));
-    // Se reajusta el fin de la trama con lo que realmente pasó (evita acumular deriva)
+    //se reajusta el fin de trama con lo real para no acumular deriva
     if (r == tx_cur) tx_idle_at = c + rest_cyc(r.lcr_snap, r.dl_snap);
   endfunction
 
-  // Un reset cayó dentro de la trama que describe el item.
+  //un reset cayo dentro de la trama
   function bit cut_by_reset(ser_item x);
     return (x.start_edge <= rst_assert_at) && (rst_assert_at <= x.end_edge);
   endfunction
@@ -810,14 +769,13 @@ class uart_scoreboard extends uvm_component;
   function void on_rx_item(longint unsigned c, ser_item x);
     uart_ent e;
     if (in_reset) return;
-    // Con DL = 0 (después de un reset, antes de reprogramar) el receptor no
-    // corre: el carácter se pierde. Lo mismo si un reset cortó la trama.
+    //con DL = 0 el receptor no corre (o un reset corto la trama): se pierde
     if (dl == 0 || cut_by_reset(x)) begin
       n_cut++;
       return;
     end
     if (mcr[4]) begin
-      n_noise++;                   // ruido en srx durante loopback (V-LB-01)
+      n_noise++;   //ruido en srx en loopback (V-LB-01)
       return;
     end
     if (x.parity_err || x.frame_err) begin
@@ -826,8 +784,7 @@ class uart_scoreboard extends uvm_component;
     end
     ep_rx++;
     e = new(x.data & wl_mask());
-    // El DUT empuja el carácter cerca de la mitad del bit de parada, más los
-    // 2 flops de sincronización (D-05).
+    //el dut empuja cerca de la mitad del stop mas 2 flops de sync (D-05)
     schedule_rx(c + rx_lat + 2, e);
   endfunction
 
@@ -844,8 +801,7 @@ class uart_scoreboard extends uvm_component;
     if (rxq.size() < 16) begin
       rxq.push_back(e);
     end else begin
-      // RX FIFO llena: por especificación la FIFO queda intacta y sube OE.
-      // El RTL sobrescribe al más antiguo (AMB-12), se guarda como alternativo.
+      //rx fifo llena: por spec queda intacta y sube OE, el rtl pisa al mas viejo (AMB-12)
       oe = 1;
       n_overrun++;
       rxq[0].alt_v = 1;
@@ -855,18 +811,17 @@ class uart_scoreboard extends uvm_component;
     toc_deadline = c + toc_cyc();
   endfunction
 
-  // ---------------------------------------------------- transmisor y tiempos
   function void tx_engine(longint unsigned c);
     uart_ent   e;
     uart_txexp r;
-    // 1. el carácter anterior ya terminó
+    //ya termino el caracter anterior
     if (tx_busy && c >= tx_idle_at) tx_busy = 0;
-    // 2. un carácter esperado que nunca apareció en stx
+    //esperado que nunca salio por stx
     if (tx_exp.size() > 0 && c > tx_exp[0].end_pred + longint'(tol_marks) * dl_eff() + 8) begin
       err("SCB_TX", $sformatf("el carácter 0x%02h previsto para el ciclo %0d nunca salió por stx", tx_exp[0].val, tx_exp[0].start_pred));
       void'(tx_exp.pop_front());
     end
-    // 3. sacar el siguiente de la TX FIFO (D-02)
+    //sacar el siguiente de la tx fifo (D-02)
     if (!tx_busy && txq.size() > 0 && dl != 0) begin
       e = txq.pop_front();
       r = new();
@@ -882,9 +837,8 @@ class uart_scoreboard extends uvm_component;
       tx_idle_at = r.end_pred;
       tx_pop_at  = c;
       if (mcr[4]) begin
-        uart_ent lb = new(r.val);   // new() no se puede pasar directo como argumento
-        // Loopback: stx queda en 1 y el carácter vuelve por el receptor, sin
-        // pasar por los 2 flops de sincronización.
+        uart_ent lb = new(r.val);   //vcs no deja new() como argumento
+        //loopback: stx queda en 1 y el caracter vuelve por el receptor, sin los 2 flops
         schedule_rx(r.start_pred + pre_stop_cyc() + rx_lat, lb);
       end else begin
         tx_exp.push_back(r);
@@ -898,15 +852,12 @@ class uart_scoreboard extends uvm_component;
     if (!temt && txq.size() == 0 && !tx_busy && c >= thre_deadline)     temt = 1;
   endfunction
 
-  // -------------------------------------------------------------- interrupciones
-  // Mismas reglas que el RTL (uart_regs.v): una fuente queda pendiente cuando
-  // su condición sube, y se limpia por la acción de software que dice la
-  // especificación (4.3).
+  //mismas reglas que uart_regs.v: queda pendiente cuando sube la condicion y se limpia por software (spec 4.3)
   function void update_ints(longint unsigned c);
     bit rls_i  = ier[2] && oe;
     bit rda_i  = ier[0] && (rxq.size() >= tl_val());
     bit thre_i = ier[1] && thre;
-    bit ms_i   = ier[3] && (|delta_rtl);          // el RTL usa su propio MSR[3:0]
+    bit ms_i   = ier[3] && (|delta_rtl);   //el rtl usa su propio MSR[3:0]
     bit ti_i   = ier[0] && (rxq.size() > 0) && (c >= toc_deadline);
 
     rls_pnd  = f_clr_rls  ? 1'b0 : (rls_i  && !rls_d)  ? 1'b1 : (rls_pnd  && ier[2]);
@@ -919,6 +870,26 @@ class uart_scoreboard extends uvm_component;
     int_exp = rls_pnd | rda_pnd | ti_pnd | thre_pnd | ms_pnd;
   endfunction
 
+  //estado del dut por hdl y del modelo, solo se usa cuando falla SCB_IRQ
+  function string dbg_dut();
+    uvm_hdl_data_t v;
+    string s = "";
+    string nm[$] = '{"rls_int_pnd", "rda_int_pnd", "ti_int_pnd", "thre_int_pnd", "ms_int_pnd",
+                     "ier", "iir", "lsr", "msr", "rf_count", "tf_count", "counter_t"};
+    foreach (nm[k]) begin
+      if (uvm_hdl_read({"tb_top.dut.regs.", nm[k]}, v)) s = {s, $sformatf(" %s=%0h", nm[k], v)};
+      else                                              s = {s, $sformatf(" %s=?", nm[k])};
+    end
+    return s;
+  endfunction
+
+  function string dbg_model();
+    string h = "";
+    foreach (hist[k]) h = {h, " [", hist[k], "]"};
+    return $sformatf("\n  modelo: rls=%0b rda=%0b ti=%0b thre=%0b ms=%0b ier=%0h oe=%0b thre_reg=%0b rxq=%0d txq=%0d tl=%0d delta=%0h toc_deadline=%0d\n  dut:%s\n  ultimos accesos:%s",
+                     rls_pnd, rda_pnd, ti_pnd, thre_pnd, ms_pnd, ier, oe, thre, rxq.size(), txq.size(), tl_val(), delta_rtl, toc_deadline, dbg_dut(), h);
+  endfunction
+
   function void check_int(longint unsigned c);
     if (int_exp !== int_exp_prev) begin
       int_amb_until = c + int_tol;
@@ -929,21 +900,19 @@ class uart_scoreboard extends uvm_component;
     if (c <= int_amb_until || irq_ambiguous(c)) return;
     n_irq_checks++;
     if (int_obs !== int_exp) begin
-      if (!int_mis)       // un solo mensaje por desacuerdo
-        err("SCB_IRQ", $sformatf("int_o en el ciclo %0d: DUT %0b, modelo %0b", c, int_obs, int_exp));
+      if (!int_mis)   //un solo mensaje por desacuerdo
+        err("SCB_IRQ", $sformatf("int_o en el ciclo %0d: DUT %0b, modelo %0b%s", c, int_obs, int_exp, dbg_model()));
       int_mis = 1;
     end else begin
       int_mis = 0;
     end
   endfunction
 
-  // ------------------------------------------------------- un ciclo de reloj
   function void step(longint unsigned c);
     wb_item t = bus_at.exists(c) ? bus_at[c] : null;
     f_clr_rls = 0; f_clr_rda = 0; f_clr_thre = 0; f_clr_ms = 0; f_clr_ti = 0;
 
-    // Reset asíncrono, activo en alto. Se procesa antes que el módem para que
-    // RTS y DTR se comparen contra el MCR ya en su valor de reset.
+    //reset asincrono activo en alto; antes del modem para comparar RTS y DTR contra el MCR ya en reset
     if (rst_at.exists(c)) begin
       if (rst_at[c]) begin
         rst_assert_at = c;
@@ -959,7 +928,7 @@ class uart_scoreboard extends uvm_component;
     end
     if (in_reset) apply_reset(c);
 
-    // Los pines de módem y int_o se siguen incluso durante el reset
+    //modem e int_o se siguen aunque haya reset
     if (mdm_at.exists(c))
       for (int k = 0; k < mdm_at[c].size(); k++) on_modem(c, mdm_at[c][k]);
     if (irq_at.exists(c)) begin
@@ -971,24 +940,22 @@ class uart_scoreboard extends uvm_component;
       return;
     end
 
-    // Cargas programadas de la RX FIFO
+    //pushes programados a la rx fifo
     if (rx_sched.exists(c))
       for (int k = 0; k < rx_sched[c].size(); k++) rx_push(c, rx_sched[c][k]);
 
-    // Caracteres vistos en la línea serie
+    //caracteres de la linea serie
     if (tx_at.exists(c)) on_tx_item(c, tx_at[c]);
     if (rx_at.exists(c)) on_rx_item(c, rx_at[c]);
 
-    // Acceso al bus
     if (t != null) do_bus(c, t);
 
-    // Transmisor, temporizadores e interrupciones
     tx_engine(c);
     timers(c);
     update_ints(c);
     check_int(c);
 
-    // Fin de episodio (cg_traffic)
+    //fin de episodio (cg_traffic)
     if (ep_at.exists(c)) begin
       uart_evt e = new_evt(EV_EPI);
       e.dir    = (ep_tx > 0 && ep_rx > 0) ? DIR_BOTH : (ep_rx > 0) ? DIR_RX : DIR_TX;
@@ -1011,7 +978,6 @@ class uart_scoreboard extends uvm_component;
     if (rx_sched.exists(c)) rx_sched.delete(c);
   endfunction
 
-  // ------------------------------------------------------------------- cierre
   function void check_phase(uvm_phase phase);
     while (next_c <= last_now) begin
       step(next_c);
