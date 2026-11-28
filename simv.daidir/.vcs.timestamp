@@ -353,7 +353,7 @@ uart16550_proyecto_uvm/rtl/uart_debug_if.v
 tb_top.sv
 47
 which_declare=declare -f
-XDG_SESSION_ID=128
+XDG_SESSION_ID=141
 XDG_RUNTIME_DIR=/run/user/1510
 XDG_DATA_DIRS=/home/SALAS_MORALES_YULIANA_VeriII26/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -371,9 +371,9 @@ UVM_HOME=/mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2
 UNAME=/bin/uname
 TOOL_HOME=/mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/linux64
 SYNOPSYS_HOME=/mnt/vol_NFS_rh003/tools
-SSH_TTY=/dev/pts/27
-SSH_CONNECTION=172.21.7.108 57153 172.21.8.7 22
-SSH_CLIENT=172.21.7.108 57153 22
+SSH_TTY=/dev/pts/10
+SSH_CONNECTION=172.21.7.108 61362 172.21.8.7 22
+SSH_CLIENT=172.21.7.108 61362 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_SIM_DEFAULT_GUI=verdi
 SNPSLMD_QUEUE=TRUE
@@ -405,7 +405,7 @@ BASH_FUNC__module_raw%%=() {  unset _mlshdbg;_ if [ "${MODULES_SILENT_SHELL_DEBU
 1795725243 uart_seqs.sv
 1795724487 uart_env.sv
 1795724487 uart_cov.svh
-1795726728 uart_scoreboard.svh
+1795829799 uart_scoreboard.svh
 1795724487 uart_ral.sv
 1795724485 modem_agent.svh
 1795724485 ser_agent.svh
@@ -578,7 +578,7 @@ BASH_FUNC__module_raw%%=() {  unset _mlshdbg;_ if [ "${MODULES_SILENT_SHELL_DEBU
 1631316519 /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/uvm.sv
 1631316078 /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/include/cm_vcsd.tab
 1631317894 /mnt/vol_NFS_rh003/tools/verdi/R-2020.12-SP2/share/PLI/VCS/LINUX64/verdi.tab
-1795727985 cm_hier.cfg
+1795829835 cm_hier.cfg
 1631316234 /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/linux64/lib/vcsdp_lite.tab
 5
 1631316520 /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/dpi/uvm_dpi.cc
@@ -586,5 +586,5 @@ BASH_FUNC__module_raw%%=() {  unset _mlshdbg;_ if [ "${MODULES_SILENT_SHELL_DEBU
 1631316244 /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/linux64/lib/liberrorinf.so
 1631316235 /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/linux64/lib/libsnpsmalloc.so
 1631316245 /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/linux64/lib/libvfs.so
-1795728014 simv.daidir
+1795829865 simv.daidir
 -1 partitionlib
