@@ -8,8 +8,8 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP
 Total tests in report: 5
 -------------------------------------------------------------------------------
 Data from the following tests was used to generate this report
-simv/base_2 
 simv/base_1 
+simv/base_2 
 simv/base_3 
 simv/base_5 
 simv/base_4 

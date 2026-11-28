@@ -1,53 +1,50 @@
 === Compilación ===
       1 Warning-[TLRCE] Too large repetition count expression
-(compilación: 31 s)
+(compilación: 32 s)
 === Prueba base: 5 semillas ===
-base               semilla 2    FALLA sva=0   tx=60    rx=90    lecturas=376    omitidos=18    cov=57.10
-UVM_ERROR uart_scoreboard.svh(255) @ 220350000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=0 eps=1 y el DUT tiene DL=1 LCR[4:0]=11100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220350000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=0 eps=1 y el DUT tiene DL=1 LCR[4:0]=11100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220350000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=0 eps=1 y el DUT tiene DL=1 LCR[4:0]=11100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220350000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=0 eps=1 y el DUT tiene DL=1 LCR[4:0]=11100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220350000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1532: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 220350000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=0 eps=1 y el DUT tiene DL=1 LCR[4:0]=11100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220350000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=0 eps=1 y el DUT tiene DL=1 LCR[4:0]=11100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220350000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=0 eps=1 y el DUT tiene DL=1 LCR[4:0]=11100 (falta cfg.ser.set_format)
 base               semilla 1    FALLA sva=0   tx=52    rx=129   lecturas=458    omitidos=11    cov=60.31
-UVM_ERROR uart_scoreboard.svh(255) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 10044: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 750270000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 37265: DUT 0, modelo 1
-UVM_ERROR uart_scoreboard.svh(255) @ 843130000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 41908: DUT 0x0d, modelo 0x17
-UVM_ERROR uart_scoreboard.svh(255) @ 857930000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 42648: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 981690000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48836: DUT 0x21, modelo 0x01 (máscara 0xff)
-UVM_ERROR uart_scoreboard.svh(255) @ 981850000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48844: DUT 0x21, modelo 0x01 (máscara 0xff)
-UVM_ERROR uart_scoreboard.svh(255) @ 982070000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48855: DUT 0x21, modelo 0x01 (máscara 0xff)
-UVM_ERROR uart_scoreboard.svh(255) @ 982270000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48865: DUT 0x21, modelo 0x01 (máscara 0x7c)
+UVM_ERROR uart_scoreboard.svh(260) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 10044: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 750270000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 37265: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(260) @ 843130000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 41908: DUT 0x0d, modelo 0x17
+UVM_ERROR uart_scoreboard.svh(260) @ 857930000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 42648: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 981690000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48836: DUT 0x21, modelo 0x01 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(260) @ 981850000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48844: DUT 0x21, modelo 0x01 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(260) @ 982070000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48855: DUT 0x21, modelo 0x01 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(260) @ 982270000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48865: DUT 0x21, modelo 0x01 (máscara 0x7c)
+base               semilla 2    FALLA sva=0   tx=60    rx=90    lecturas=376    omitidos=18    cov=57.10
+UVM_ERROR uart_scoreboard.svh(260) @ 220350000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1532: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 220350000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2292: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 1224650000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 55744: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 1224750000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 55749: DUT 0xc2, modelo 0xc1 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(260) @ 1230250000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 56024: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(260) @ 2272610000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 108142: DUT 0xc1, modelo 0xc2 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(260) @ 4118570000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 201751: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 4118570000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 202231: DUT 1, modelo 0
 base               semilla 3    FALLA sva=0   tx=120   rx=149   lecturas=503    omitidos=35    cov=66.77
-UVM_ERROR uart_scoreboard.svh(255) @ 414030000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 20333: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 553750000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 27319: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 851030000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 42503: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 871670000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 43535: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 874390000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 43671: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 2107630000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 104933: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 2602330000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 129668: DUT 0, modelo 1
-UVM_ERROR uart_scoreboard.svh(255) @ 2639990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 131551: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 414030000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 20333: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 553750000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 27319: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 851030000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 42503: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 871670000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 43535: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 874390000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 43671: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 2107630000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 104933: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 2602330000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 129668: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(260) @ 2639990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 131551: DUT 1, modelo 0
 base               semilla 5    FALLA sva=0   tx=94    rx=79    lecturas=368    omitidos=12    cov=64.84
-UVM_ERROR uart_scoreboard.svh(255) @ 220330000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=9 nbits=5 stb=0 pen=1 eps=1 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220330000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=9 nbits=5 stb=0 pen=1 eps=1 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220330000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=9 nbits=5 stb=0 pen=1 eps=1 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220330000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=9 nbits=5 stb=0 pen=1 eps=1 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220330000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=9 nbits=5 stb=0 pen=1 eps=1 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220330000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=9 nbits=5 stb=0 pen=1 eps=1 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220330000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=9 nbits=5 stb=0 pen=1 eps=1 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 220330000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=9 nbits=5 stb=0 pen=1 eps=1 y el DUT tiene DL=1 LCR[4:0]=01100 (falta cfg.ser.set_format)
+UVM_ERROR uart_scoreboard.svh(260) @ 245130000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 11888: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(260) @ 406750000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 19969: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 629110000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 31127: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 2939430000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 142403: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(260) @ 5130350000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 253192: DUT 1, modelo 0
 base               semilla 4    FALLA sva=0   tx=49    rx=91    lecturas=384    omitidos=13    cov=58.38
-UVM_ERROR uart_scoreboard.svh(255) @ 2008670000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 100145: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 2143670000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 106895: DUT 0, modelo 1
-UVM_ERROR uart_scoreboard.svh(255) @ 2169130000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 108168: DUT 0x71, modelo 0xf1
-UVM_ERROR uart_scoreboard.svh(255) @ 22775010000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1090142: DUT 1, modelo 0
-UVM_ERROR uart_scoreboard.svh(255) @ 38279210000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=1 eps=0 y el DUT tiene DL=16 LCR[4:0]=01101 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 38279210000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=1 eps=0 y el DUT tiene DL=16 LCR[4:0]=01101 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 38279210000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=1 eps=0 y el DUT tiene DL=16 LCR[4:0]=01101 (falta cfg.ser.set_format)
-UVM_ERROR uart_scoreboard.svh(255) @ 38279210000: uvm_test_top.env.scb [SCB_FMT] el monitor serie usa DL=12 nbits=8 stb=0 pen=1 eps=0 y el DUT tiene DL=16 LCR[4:0]=01101 (falta cfg.ser.set_format)
-(simulaciones: 88 s)
+UVM_ERROR uart_scoreboard.svh(260) @ 2008670000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 100145: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 2143670000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 106895: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(260) @ 2169130000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 108168: DUT 0x71, modelo 0xf1
+UVM_ERROR uart_scoreboard.svh(260) @ 22775010000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1090142: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 56051990000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 2779647: DUT 0x09, modelo 0x1b
+UVM_ERROR uart_scoreboard.svh(260) @ 56051990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2779723: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 56051990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2787297: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(260) @ 56051990000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 2787674: DUT 0x21, modelo 0x01 (máscara 0xff)
+(simulaciones: 87 s)
 === Resultado: 0 de 5 simulaciones pasan ===
 --- Errores conocidos del DUT (ID: ocurrencias en los logs) ---
      10 KNOWN_BUG_AMB03
@@ -317,5 +314,5 @@ Uncovered bins
 cp_id cp_tl              COUNT AT LEAST NUMBER 
 [ms]  [tl14]             0     1        1      
 [ms]  [tl1]              0     1        1      
-(t = 90 s)
+(t = 89 s)
 Reporte HTML: urg_all/dashboard.html
