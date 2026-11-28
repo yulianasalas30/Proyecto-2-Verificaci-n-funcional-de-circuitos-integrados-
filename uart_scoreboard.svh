@@ -142,6 +142,10 @@ class uart_scoreboard extends uvm_component;
   wb_item         bus_at[longint unsigned];
   bit             rst_at[longint unsigned];
   ser_item        tx_at[longint unsigned];
+  //formato con que el monitor decodifico cada caracter de stx, guardado cuando llego:
+  //el modelo lo procesa mas tarde (lag) y para entonces cfg.ser ya pudo cambiar
+  typedef struct { int unsigned dl, nbits; bit stb, pen, eps; } ser_fmt_t;
+  ser_fmt_t       tx_fmt_at[longint unsigned];
   ser_item        rx_at[longint unsigned];
   mdm_q_t         mdm_at[longint unsigned];
   bit             irq_at[longint unsigned];
@@ -219,6 +223,7 @@ class uart_scoreboard extends uvm_component;
       if (tx_at.exists(x.end_edge))
         err("SCB_TX", $sformatf("dos caracteres de stx terminan en el mismo ciclo %0d", x.end_edge));
       tx_at[x.end_edge] = x;
+      tx_fmt_at[x.end_edge] = '{cfg.ser.dl, cfg.ser.nbits, cfg.ser.stb, cfg.ser.pen, cfg.ser.eps};
     end
   endtask
 
@@ -752,11 +757,14 @@ class uart_scoreboard extends uvm_component;
                                  x.start_edge, r.start_pred, tol));
     end
     //si no coincide con lo que el modelo cree, falta cfg.ser.set_format()
-    if (check_fmt &&
-        (cfg.ser.dl !== int'(r.dl_snap) || cfg.ser.nbits !== 5 + int'(r.lcr_snap[1:0]) ||
-         cfg.ser.stb !== r.lcr_snap[2] || cfg.ser.pen !== r.lcr_snap[3] || cfg.ser.eps !== r.lcr_snap[4]))
-      err("SCB_FMT", $sformatf("el monitor serie usa DL=%0d nbits=%0d stb=%0b pen=%0b eps=%0b y el DUT tiene DL=%0d LCR[4:0]=%05b (falta cfg.ser.set_format)",
-                               cfg.ser.dl, cfg.ser.nbits, cfg.ser.stb, cfg.ser.pen, cfg.ser.eps, r.dl_snap, r.lcr_snap));
+    //se compara con el formato que tenia el monitor cuando decodifico, no con el de ahora
+    if (check_fmt && tx_fmt_at.exists(x.end_edge)) begin
+      ser_fmt_t f = tx_fmt_at[x.end_edge];
+      if (f.dl !== int'(r.dl_snap) || f.nbits !== 5 + int'(r.lcr_snap[1:0]) ||
+          f.stb !== r.lcr_snap[2] || f.pen !== r.lcr_snap[3] || f.eps !== r.lcr_snap[4])
+        err("SCB_FMT", $sformatf("el monitor serie decodificó con DL=%0d nbits=%0d stb=%0b pen=%0b eps=%0b y el DUT tenía DL=%0d LCR[4:0]=%05b (falta cfg.ser.set_format)",
+                                 f.dl, f.nbits, f.stb, f.pen, f.eps, r.dl_snap, r.lcr_snap));
+    end
     //se reajusta el fin de trama con lo real para no acumular deriva
     if (r == tx_cur) tx_idle_at = c + rest_cyc(r.lcr_snap, r.dl_snap);
   endfunction
@@ -877,7 +885,7 @@ class uart_scoreboard extends uvm_component;
     string nm[$] = '{"rls_int_pnd", "rda_int_pnd", "ti_int_pnd", "thre_int_pnd", "ms_int_pnd",
                      "ier", "iir", "lsr", "msr", "rf_count", "tf_count", "counter_t"};
     foreach (nm[k]) begin
-      if (uvm_hdl_read({"tb_top.dut.regs.", nm[k]}, v)) s = {s, $sformatf(" %s=%0h", nm[k], v)};
+      if (uvm_hdl_read({"tb_top.dut.regs.", nm[k]}, v)) s = {s, $sformatf(" %s=%0h", nm[k], v[31:0])};   //solo 32 bits, el resto son x
       else                                              s = {s, $sformatf(" %s=?", nm[k])};
     end
     return s;
@@ -971,6 +979,7 @@ class uart_scoreboard extends uvm_component;
     if (bus_at.exists(c))  bus_at.delete(c);
     if (rst_at.exists(c))  rst_at.delete(c);
     if (tx_at.exists(c))   tx_at.delete(c);
+    if (tx_fmt_at.exists(c)) tx_fmt_at.delete(c);
     if (rx_at.exists(c))   rx_at.delete(c);
     if (mdm_at.exists(c))  mdm_at.delete(c);
     if (irq_at.exists(c))  irq_at.delete(c);
