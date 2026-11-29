@@ -1,7 +1,6 @@
-//-------------------
+
 //uart_pkg.sv
-//Segur orden de dependencias
-//--------------------------------
+
 `timescale 1ns/1ps
  
 package uart_pkg;

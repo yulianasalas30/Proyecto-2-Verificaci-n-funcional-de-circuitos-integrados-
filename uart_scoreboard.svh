@@ -26,7 +26,7 @@
 // eventos del DUT ocurren entre 0 y DL + unos ciclos después del instante
 // nominal del modelo. En esa ventana no se comparan los bits afectados y se
 // cuenta como "omitido por ambigüedad".
-// ------------------------------
+// ------
 
 typedef enum {EV_WB, EV_CFG, EV_FIFO, EV_IIR, EV_MDM, EV_RST, EV_EPI} uart_evt_e;
 

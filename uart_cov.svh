@@ -3,14 +3,14 @@
 class uart_coverage extends uvm_subscriber #(uart_evt);
   `uvm_component_utils(uart_coverage)
 
-  // Duración de un carácter en ciclos de reloj con la configuración del evento:
+  // Duración de un carácter en ciclos de reloj:
   // inicio + datos + paridad + parada, a 16 × DL ciclos por bit.
   function longint unsigned char_cyc(uart_evt e);
     int unsigned bits = 1 + (5 + e.wls) + e.pen + (e.stb ? 2 : 1);
     return longint'(bits) * 16 * longint'(e.dl == 0 ? 1 : e.dl);
   endfunction
 
-  // Clase de retraso de atención de una interrupción: 0 rápida, 1 intermedia, 2 lenta.
+  // clase de retraso de atención de una interrupción: 0 rápida, 1 intermedia, 2 lenta.
   function int unsigned delay_cls(uart_evt e);
     longint unsigned cc = char_cyc(e);
     if (e.delay < cc)      return 0;
@@ -18,7 +18,7 @@ class uart_coverage extends uvm_subscriber #(uart_evt);
     return 1;
   endfunction
 
-  // Configuración del episodio (se muestrea al terminar de programar el MCR).
+  // configuración del episodio .
   covergroup cg_cfg with function sample(uart_evt e);
     option.per_instance = 1;
     cp_wls: coverpoint e.wls {
@@ -56,7 +56,7 @@ class uart_coverage extends uvm_subscriber #(uart_evt);
     x_dl_wls:      cross cp_dl, cp_wls;
   endgroup
 
-  // Tráfico de cada episodio (se muestrea al terminar el episodio).
+  // Tráfico de cada episodio (al terminar el episodio).
   covergroup cg_traffic with function sample(uart_evt e);
     option.per_instance = 1;
     cp_dir: coverpoint e.dir {
@@ -78,7 +78,7 @@ class uart_coverage extends uvm_subscriber #(uart_evt);
     }
   endgroup
 
-  // Nivel de cada FIFO en el momento de la operación (nivel antes de ella).
+  // Nivel de cada FIFO en el momento de la operación .
   covergroup cg_fifo with function sample(uart_evt e);
     option.per_instance = 1;
     cp_fifo: coverpoint e.is_tx {
@@ -120,8 +120,7 @@ class uart_coverage extends uvm_subscriber #(uart_evt);
     }
     x_id_npend: cross cp_id, cp_npend;
     x_id_tl: cross cp_id, cp_tl {
-      // Con nivel de disparo 1 el RDA salta con el primer carácter, así que
-      // el timeout no puede darse.
+      // Con nivel de disparo 1 el RDA salta con el primer carácter
       ignore_bins ti_con_tl1 = binsof(cp_id.ti) && binsof(cp_tl.tl1);
     }
   endgroup
@@ -184,8 +183,8 @@ class uart_coverage extends uvm_subscriber #(uart_evt);
     cg_rst     = new();
   endfunction
 
-  // Curva de saturación: cobertura acumulada al final de cada episodio de la
-  // prueba base (la secuencia virtual dispara el evento "uart_episode_done").
+  // curva de saturación: cobertura acumulada al final de cada episodio de la
+  // prueba base 
   task run_phase(uvm_phase phase);
     uvm_event ev = uvm_event_pool::get_global("uart_episode_done");
     int unsigned n = 0;
