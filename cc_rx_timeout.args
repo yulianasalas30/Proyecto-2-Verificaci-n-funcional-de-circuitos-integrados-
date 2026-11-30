@@ -1,0 +1,6 @@
+# caso de esquina 17 - interrupcion de timeout con pocos caracteres y con nivel de disparo 4, 8 o 14 y atencion lenta
++UART_DIR_WEIGHTS=0,1,0
++UART_FCR_TL_W=0,1,1,1
++UART_NCHARS_MAX=3
++UART_SVC_DELAY_MIN=10
++UART_SVC_DELAY_MAX=20

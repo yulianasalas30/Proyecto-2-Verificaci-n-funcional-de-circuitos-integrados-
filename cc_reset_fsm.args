@@ -1,0 +1,8 @@
+# caso de esquina 16 - muchos resets con trafico TX y RX para cubrir las transiciones de FSM hacia idle
+# se coloca DL=1 y paridad siempre activa para que el reset caiga en mas estados
++UART_RST_PCT=100
++UART_SEQ_EPISODES=100
++UART_DL_W=1,0,0,0
++UART_LCR_PEN_PCT=100
++UART_DIR_WEIGHTS=0,0,1
++UART_NCHARS_MIN=10

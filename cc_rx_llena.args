@@ -1,0 +1,7 @@
+# caso dee squina 9 - FIFO de RX llena
+# este caso solo manda tráfico por RX con 20 o más caracteres seguidos por srx y el software tarda 20 a 30 en leer
++UART_DIR_WEIGHTS=0,1,0
++UART_NCHARS_MIN=20
++UART_SER_GAP_MAX=0
++UART_SVC_DELAY_MIN=20
++UART_SVC_DELAY_MAX=30
