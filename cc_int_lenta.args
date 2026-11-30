@@ -1,0 +1,6 @@
+# caso de esquina 6 -  Interrupción atendida tarde
+# este caso hace que el software tarde entre 10 y 20 para atender la interrupcion
+# los datos se quedan esperando en la FIFO RX y puede saltar la interrupción de timeout
+# SVC_DELAY_MIN y MAX son el retraso mínimo y máximo del software
++UART_SVC_DELAY_MIN=10
++UART_SVC_DELAY_MAX=20

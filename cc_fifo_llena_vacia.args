@@ -1,0 +1,7 @@
+# caso de esquina 11 - este sirve para ñlenar y vaciar la FIFO al mismo tiempo
+# manda trafico TX y RX juntos como 20 o más caracteres sin pausas en el bus ni en la línea serie
+# DIR_WEIGHTS=0,0,1 significa que hay tráfico en TX y RX juntos
++UART_DIR_WEIGHTS=0,0,1
++UART_NCHARS_MIN=20
++UART_WB_GAP_MAX=0
++UART_SER_GAP_MAX=0

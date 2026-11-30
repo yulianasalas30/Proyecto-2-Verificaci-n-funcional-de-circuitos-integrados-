@@ -1,0 +1,6 @@
+# caso de esquina 10 - aca estan las FIFOs vacia
+# este caso manda un solo carácter por iteración y el software lo toma sin retraso
+# entonces las FIFOs casi siempre están vacias
++UART_NCHARS_MIN=1
++UART_NCHARS_MAX=1
++UART_SVC_DELAY_MAX=0

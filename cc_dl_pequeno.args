@@ -1,0 +1,3 @@
+# Caso de esquina 3 - es el divisor de baudios más pequeño con DL = 1
+# este caso obliga a que el divisor siempre caiga en el primer rango o sea DL = 1
++UART_DL_W=1,0,0,0

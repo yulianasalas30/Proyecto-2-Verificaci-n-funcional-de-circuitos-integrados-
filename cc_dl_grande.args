@@ -1,0 +1,4 @@
+# Caso de esquina 4 -  es el divisor de baudios grande
+# este caso obliga a que el divisor siempre caiga en el rango alto de 256 a 2048
+# y sirve para  llenar el bin cg_cfg.cp_dl
++UART_DL_W=0,0,0,1
