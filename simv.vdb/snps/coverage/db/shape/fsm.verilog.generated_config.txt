@@ -1,6 +1,6 @@
 // Synopsys, Inc.
 // User: LEZCANO_CRISTHIAN_VeriII26
-// Date: Mon Nov 30 15:21:37 2026
+// Date: Mon Nov 30 15:30:59 2026
 
 // ==================================================================================================
 // This config file prototype is produced from the last run using the complete list of extracted fsms.

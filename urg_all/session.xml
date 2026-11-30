@@ -1,6 +1,6 @@
-<session version="1.1" release="R-2020.12-SP2" timestp="2026-11-30 21:25:04 GMT">
+<session version="1.1" release="R-2020.12-SP2" timestp="2026-11-30 21:50:45 GMT">
   <info>
-    <attr name="datetime" value="Mon Nov 30 15:25:07 2026
+    <attr name="datetime" value="Mon Nov 30 15:51:09 2026
 "/>
     <attr name="command" value="urg -full64 -dir simv.vdb -format both -report urg_all"/>
     <attr name="top_instance" value="tb_top"/>
@@ -20,11 +20,11 @@
   <scope type="top" name="top">
     <metric name="Line" value="564/572" />
     <metric name="Cond" value="229/248" />
-    <metric name="Toggle" value="2230/2490" />
-    <metric name="FSM" value="36/39" />
+    <metric name="Toggle" value="2234/2490" />
+    <metric name="FSM" value="37/39" />
     <metric name="Branch" value="308/328" />
     <metric name="Assert" value="19/20" />
-    <metric name="Group" value="97.4983%" />
+    <metric name="Group" value="98.2251%" />
   </scope>
   <scope type="instance" name="top">
   </scope>
@@ -33,7 +33,7 @@
       <metric name="Group" value="90.9091%" />
     </scope>
     <scope type="group" name="uart_pkg::uart_coverage::cg_int">
-      <metric name="Group" value="91.5789%" />
+      <metric name="Group" value="96.6667%" />
     </scope>
     <scope type="group" name="uart_pkg::uart_coverage::cg_modem">
       <metric name="Group" value="100%" />

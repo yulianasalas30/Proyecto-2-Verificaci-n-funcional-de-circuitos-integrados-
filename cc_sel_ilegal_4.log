@@ -1,0 +1,225 @@
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2_Full64; Runtime version R-2020.12-SP2_Full64;  Nov 30 15:49 2026
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+
+ VCS Coverage Metrics Release R-2020.12-SP2_Full64 Copyright (c) 1991-2020 by Synopsys Inc.
+(tb_top.dut) UART INFO: Data bus width is 32. Debug Interface present.
+
+(tb_top.dut) UART INFO: Doesn't have baudrate output
+
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rsv0
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rxclr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.txclr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rsv
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.tl
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.ip
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.id
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.rsv
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.fifoen
+UVM_INFO uart_cfg.svh(306) @ 0: reporter [KNOBS] 
+Knobs del ambiente (valor y origen):
+  +UART_SEQ_EPISODES        = 12                      defecto
+  +UART_NCHARS_MIN          = 1                       defecto
+  +UART_NCHARS_MAX          = 20                      defecto
+  +UART_SEQ_SLOW_CHARS_MAX  = 4                       defecto
+  +UART_LCR_WLS_W           = 25,25,25,25             defecto
+  +UART_LCR_STB_PCT         = 50                      defecto
+  +UART_LCR_PEN_PCT         = 50                      defecto
+  +UART_LCR_EPS_PCT         = 50                      defecto
+  +UART_DL_W                = 20,60,10,10             defecto
+  +UART_FCR_TL_W            = 25,25,25,25             defecto
+  +UART_IER_THRE_PCT        = 50                      defecto
+  +UART_IER_RLS_PCT         = 50                      defecto
+  +UART_IER_MS_PCT          = 50                      defecto
+  +UART_MCR_BIT_PCT         = 50                      defecto
+  +UART_MCR_LOOP_PCT        = 20                      defecto
+  +UART_DIR_WEIGHTS         = 20,20,60                defecto
+  +UART_SVC_DELAY_MIN       = 0                       defecto
+  +UART_SVC_DELAY_MAX       = 8                       defecto
+  +UART_RST_PCT             = 1                       defecto
+  +UART_WB_GAP_MAX          = 4                       defecto
+  +UART_WB_SEL_ILLEGAL_PCT  = 50                      plusarg
+  +UART_SER_GAP_MAX         = 2                       defecto
+  +UART_SER_LOOP_NOISE_PCT  = 50                      defecto
+  +UART_MDM_TOGGLE_PCT      = 10                      defecto
+  +UART_SCB_WAIVE_BUGS      = 1                       defecto
+  +UART_PRINT_KNOBS         = 1                       defecto
+
+"uart_sva.sv", 139: tb_top.dut.u_uart_sva.a_mdm_reset: started at 130000ps failed at 130000ps
+	Offending '(rts_pad_o && dtr_pad_o)'
+Error: "uart_sva.sv", 139: tb_top.dut.u_uart_sva.a_mdm_reset: at time 130000 ps
+A-MDM-02 (AMB-03, error conocido del DUT): rts=0 dtr=0 al salir de reset
+UVM_WARNING uart_scoreboard.svh(249) @ 970000: uvm_test_top.env.scb [KNOWN_BUG_AMB03] RTS en el ciclo 0: el DUT saca 0 igual al bit de MCR, la especificación pide el complemento (error conocido; se reporta una sola vez)
+UVM_WARNING uart_scoreboard.svh(542) @ 15290000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 716 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 15810000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 742 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 222010000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 954 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 222010000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 1070 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 222010000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 1097 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 222010000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 1109 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 222010000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 1120 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 222010000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 1155 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 222010000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 1186 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 222010000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 1205 (no se compara)
+UVM_WARNING uart_scoreboard.svh(249) @ 222010000: uvm_test_top.env.scb [KNOWN_BUG_AMB12] stx en el ciclo 6648: con la TX FIFO llena el DUT sacó 0xbe (dato nuevo sobre el más antiguo), el modelo esperaba 0x27 (error conocido; se reporta una sola vez)
+UVM_WARNING uart_scoreboard.svh(542) @ 1332290000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 65966 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 1332450000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 65974 (no se compara)
+UVM_INFO uart_cov.svh(194) @ 1422550000: uvm_test_top.env.cov [COV_CURVE] episodio 1: cobertura funcional acumulada  34.39 %
+UVM_WARNING uart_scoreboard.svh(542) @ 1435430000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 71123 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 1436130000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 71192 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 1436130000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 71232 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 1436130000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 71243 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 1518250000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 75664 (no se compara)
+UVM_INFO uart_cov.svh(194) @ 1625850000: uvm_test_top.env.cov [COV_CURVE] episodio 2: cobertura funcional acumulada  50.96 %
+UVM_WARNING uart_scoreboard.svh(542) @ 1632450000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 81334 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 1633050000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 81364 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 1633510000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 81387 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 1635890000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 81506 (no se compara)
+UVM_ERROR uart_scoreboard.svh(230) @ 1805990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 90011: DUT 0, modelo 1
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=1 ier=f oe=0 thre_reg=0 rxq=6 txq=10 tl=14 delta=e toc_deadline=94933
+  dut: rls_int_pnd=0 rda_int_pnd=0 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=f iir=1 lsr=1 msr=30 rf_count=6 tf_count=9 counter_t=295
+  ultimos accesos: [81506:R a0 0x00] [81513:W a0 0x6d] [81519:R a4 0x00] [81525:W a0 0x2e] [81530:R a4 0x00] [81537:W a0 0x86] [90001:R a2 0xc0] [90005:R a0 0x00]
+UVM_ERROR uart_scoreboard.svh(230) @ 2002250000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 99824: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=f oe=0 thre_reg=0 rxq=13 txq=2 tl=14 delta=0 toc_deadline=103596
+  dut: rls_int_pnd=0 rda_int_pnd=1 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=f iir=4 lsr=1 msr=30 rf_count=e tf_count=1 counter_t=296
+  ultimos accesos: [81513:W a0 0x6d] [81519:R a4 0x00] [81525:W a0 0x2e] [81530:R a4 0x00] [81537:W a0 0x86] [90001:R a2 0xc0] [90005:R a0 0x00] [90012:R a6 0x3e]
+UVM_INFO uart_cov.svh(194) @ 2169110000: uvm_test_top.env.cov [COV_CURVE] episodio 3: cobertura funcional acumulada  60.97 %
+UVM_WARNING uart_scoreboard.svh(542) @ 3119730000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 108498 (no se compara)
+UVM_INFO uart_cov.svh(194) @ 13947470000: uvm_test_top.env.cov [COV_CURVE] episodio 4: cobertura funcional acumulada  64.38 %
+UVM_ERROR uart_scoreboard.svh(230) @ 22745070000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1088645: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=3 oe=0 thre_reg=0 rxq=1 txq=1 tl=14 delta=0 toc_deadline=1679174
+  dut: rls_int_pnd=0 rda_int_pnd=0 ti_int_pnd=0 thre_int_pnd=1 ms_int_pnd=0 ier=3 iir=2 lsr=21 msr=f0 rf_count=2 tf_count=0 counter_t=27f
+  ultimos accesos: [697435:W a1 0x03] [697439:R a4 0x00] [697447:W a4 0x0d] [697454:W a0 0x98] [697458:R a4 0x00] [697462:W a0 0xf8] [697466:R a4 0x00] [697470:W a0 0xc3]
+UVM_WARNING uart_scoreboard.svh(542) @ 32418510000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 1572317 (no se compara)
+UVM_INFO uart_cov.svh(194) @ 41165130000: uvm_test_top.env.cov [COV_CURVE] episodio 5: cobertura funcional acumulada  67.14 %
+UVM_INFO uart_cov.svh(194) @ 41454230000: uvm_test_top.env.cov [COV_CURVE] episodio 6: cobertura funcional acumulada  67.14 %
+UVM_WARNING uart_scoreboard.svh(542) @ 42137210000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2058252 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42137550000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2058312 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42137550000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2058335 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42137550000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2058343 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42137550000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2072716 (no se compara)
+UVM_INFO uart_cov.svh(194) @ 42278810000: uvm_test_top.env.cov [COV_CURVE] episodio 7: cobertura funcional acumulada  69.69 %
+UVM_WARNING uart_scoreboard.svh(542) @ 42289230000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2113982 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42289230000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2113997 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42289230000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2114040 (no se compara)
+UVM_ERROR uart_scoreboard.svh(230) @ 42289990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2114451: DUT 0, modelo 1
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=1 ier=9 oe=0 thre_reg=1 rxq=3 txq=0 tl=4 delta=2 toc_deadline=2114849
+  dut: rls_int_pnd=0 rda_int_pnd=0 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=9 iir=1 lsr=61 msr=f0 rf_count=3 tf_count=0 counter_t=15c
+  ultimos accesos: [2114018:W a4 0x03] [2114024:W a0 0x2e] [2114032:W a0 0xb7] [2114040:R a0 0x00] [2114044:W a0 0x69] [2114408:R a4 0x00] [2114416:R a5 0x61] [2114447:R a2 0xc0]
+UVM_WARNING uart_scoreboard.svh(249) @ 42290010000: uvm_test_top.env.scb [KNOWN_BUG_AMB04] MSR[7:4] en el ciclo 2114452: el DUT da 0xf (pines sin complementar), la especificación dice 0x0 (error conocido; se reporta una sola vez)
+UVM_INFO uart_cov.svh(194) @ 42292410000: uvm_test_top.env.cov [COV_CURVE] episodio 8: cobertura funcional acumulada  70.22 %
+UVM_WARNING uart_scoreboard.svh(542) @ 42341490000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2116826 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42341610000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2116832 (no se compara)
+UVM_INFO uart_cov.svh(194) @ 42484910000: uvm_test_top.env.cov [COV_CURVE] episodio 9: cobertura funcional acumulada  72.39 %
+UVM_WARNING uart_scoreboard.svh(542) @ 42490430000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2124315 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42490430000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2124327 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42490430000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2124414 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42490430000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2124436 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42513410000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2125622 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 42516930000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2125798 (no se compara)
+UVM_INFO uart_cov.svh(194) @ 42543610000: uvm_test_top.env.cov [COV_CURVE] episodio 10: cobertura funcional acumulada  72.48 %
+UVM_WARNING uart_scoreboard.svh(542) @ 43462370000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2127230 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 43462610000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2127242 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 43462990000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2127261 (no se compara)
+UVM_INFO uart_cov.svh(194) @ 59062490000: uvm_test_top.env.cov [COV_CURVE] episodio 11: cobertura funcional acumulada  72.53 %
+UVM_WARNING uart_scoreboard.svh(542) @ 59430550000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2925639 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 59980730000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2953223 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 59980730000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2953298 (no se compara)
+UVM_WARNING uart_scoreboard.svh(542) @ 59980730000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2953308 (no se compara)
+UVM_ERROR uart_scoreboard.svh(230) @ 59980730000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 2972238: DUT 0x1a, modelo 0x03
+UVM_ERROR uart_scoreboard.svh(230) @ 59980730000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2979881: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=f oe=0 thre_reg=0 rxq=3 txq=3 tl=4 delta=0 toc_deadline=2985782
+  dut: rls_int_pnd=0 rda_int_pnd=0 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=f iir=1 lsr=60 msr=20 rf_count=0 tf_count=0 counter_t=1df
+  ultimos accesos: [2972310:R a0 0x11] [2972314:R a4 0x00] [2972319:R a5 0x01] [2972326:R a0 0x10] [2972331:R a5 0x01] [2972336:R a0 0x05] [2972340:R a0 0x00] [2972345:R a5 0x00]
+UVM_ERROR uart_scoreboard.svh(230) @ 59980730000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2981811: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=f oe=0 thre_reg=0 rxq=3 txq=2 tl=4 delta=0 toc_deadline=2989486
+  dut: rls_int_pnd=0 rda_int_pnd=0 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=f iir=1 lsr=60 msr=20 rf_count=0 tf_count=0 counter_t=1df
+  ultimos accesos: [2972314:R a4 0x00] [2972319:R a5 0x01] [2972326:R a0 0x10] [2972331:R a5 0x01] [2972336:R a0 0x05] [2972340:R a0 0x00] [2972345:R a5 0x00] [2981806:R a0 0x00]
+UVM_ERROR uart_scoreboard.svh(230) @ 59980730000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 2981813: DUT 0xc4, modelo 0xc1 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 59980730000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 2981862: DUT 0x01, modelo 0x00 (máscara 0xff)
+UVM_WARNING uart_scoreboard.svh(542) @ 59980730000: uvm_test_top.env.scb [RBR_EMPTY] lectura de RBR con la RX FIFO vacía en el ciclo 2981868 (no se compara)
+UVM_ERROR uart_scoreboard.svh(230) @ 59980730000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2983935: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=f oe=0 thre_reg=0 rxq=2 txq=1 tl=4 delta=0 toc_deadline=2991590
+  dut: rls_int_pnd=0 rda_int_pnd=0 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=f iir=1 lsr=60 msr=20 rf_count=0 tf_count=0 counter_t=1df
+  ultimos accesos: [2981831:R a4 0x00] [2981839:R a0 0x02] [2981844:R a5 0x01] [2981852:R a4 0x00] [2981856:R a0 0x1c] [2981862:R a5 0x01] [2981868:R a0 0x18] [2981874:R a5 0x00]
+UVM_ERROR uart_scoreboard.svh(230) @ 59980730000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 2993271: DUT 0x0e, modelo 0x18
+UVM_ERROR uart_scoreboard.svh(230) @ 59980730000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 2993290: DUT 0x02, modelo 0x0e
+UVM_ERROR uart_scoreboard.svh(230) @ 59980730000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 2993296: DUT 0x60, modelo 0x61 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 60032870000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 3000995: DUT 0, modelo 1
+  modelo: rls=0 rda=0 ti=1 thre=0 ms=0 ier=f oe=0 thre_reg=1 rxq=1 txq=0 tl=4 delta=0 toc_deadline=3000970
+  dut: rls_int_pnd=0 rda_int_pnd=0 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=f iir=1 lsr=60 msr=20 rf_count=0 tf_count=0 counter_t=1df
+  ultimos accesos: [2993284:R a4 0x00] [2993290:R a0 0x02] [2993296:R a5 0x60] [2993304:R a4 0x00] [2993312:R a2 0xc1] [2993317:R a3 0x04] [2993321:R a1 0x0f] [2993327:R a7 0x4d]
+UVM_INFO uart_cov.svh(194) @ 60062890000: uvm_test_top.env.cov [COV_CURVE] episodio 12: cobertura funcional acumulada  72.65 %
+UVM_ERROR uart_scoreboard.svh(230) @ 60066330000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 3003144: DUT 0xc1, modelo 0xcc (máscara 0xff)
+UVM_INFO uart_cov.svh(220) @ 60066330000: uvm_test_top.env.cov [COV] 
+Cobertura funcional de esta corrida:
+  cg_cfg     :  83.90 %
+  cg_traffic :  91.67 %
+  cg_fifo    :  94.44 %
+  cg_int     :  67.66 %
+  cg_modem   :  80.00 %
+  cg_wb      :  90.91 %
+  cg_rst     :   0.00 %
+  total   :  72.65 %
+UVM_INFO uart_scoreboard.svh(984) @ 60066330000: uvm_test_top.env.scb [SCB] 
+Resumen del scoreboard:
+  caracteres TX comparados : 49
+  caracteres RX comparados : 91
+  lecturas comparadas      : 470
+  ciclos de int_o          : 2979771
+  omitidos por ambigüedad  : 6
+  ruido en loopback        : 36
+  cortados por un reset    : 0
+  lecturas de RBR vacía    : 47
+  overruns                 : 0
+  TX FIFO llena            : 5
+  errores conocidos        : 109
+    KNOWN_BUG_AMB03 : 107
+    KNOWN_BUG_AMB04 : 1
+    KNOWN_BUG_AMB12 : 1
+  errores                  : 15
+UVM_INFO uart_test.svh(61) @ 60066330000: uvm_test_top [RESULT] *** FALLÓ LA PRUEBA: 15 errores ***
+$finish called from file "/mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/base/uvm_root.svh", line 527.
+$finish at simulation time          60066330000
+"uart_sva.sv", 113: tb_top.dut.u_uart_sva.c_tx_first, 3003316 attempts, 121 match
+"uart_sva.sv", 121: tb_top.dut.u_uart_sva.c_tx_bit, 3003316 attempts, 72 match
+"uart_sva.sv", 126: tb_top.dut.u_uart_sva.c_lb, 3003316 attempts, 77283 match
+"uart_sva.sv", 134: tb_top.dut.u_uart_sva.c_mdm_change, 3003316 attempts, 12 match
+"uart_sva.sv", 148: tb_top.dut.u_uart_sva.c_int_first, 3003316 attempts, 19 match
+"uart_sva.sv", 154: tb_top.dut.u_uart_sva.c_int_fall, 3003316 attempts, 19 match
+"uart_sva.sv", 91: tb_top.dut.u_uart_sva.c_wb_master_hold, 3003316 attempts, 765 match
+"uart_sva.sv", 96: tb_top.dut.u_uart_sva.c_wb_ack, 3003316 attempts, 765 match
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+
+ Coverage status: End of All Coverages ...
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 60066330000 ps
+CPU Time:     25.330 seconds;       Data structure size:   0.7Mb
+Mon Nov 30 15:49:50 2026

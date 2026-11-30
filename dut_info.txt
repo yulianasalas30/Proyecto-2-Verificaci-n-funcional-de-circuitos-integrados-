@@ -29,7 +29,7 @@ Total            3     1         33.33   1                 33.33
 Assertion Details
 
 Name                                                  Attempts Real Successes Failures Incomplete 
-\uvm_component_name_check_visitor::visit .unnamed$$_0 3294     3294           0        0          
+\uvm_component_name_check_visitor::visit .unnamed$$_0 34770    34770          0        0          
 \uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1        0        0              0        0          
 \uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1       0        0              0        0          
 
@@ -1158,10 +1158,151 @@ no children
 -------------------------------------------------------------------------------
 Since this is the module's only instance, the coverage report is the same as for the module.
 ===============================================================================
+Module : uart_debug_if
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.40 100.00 --      74.19 --     100.00 --     
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_debug_if.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME           
+ 91.40 100.00 --      74.19 --     100.00 --     tb_top.dut.dbg 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : uart_debug_if
+
+             Line No.   Total   Covered  Percent
+TOTAL                        4        4   100.00
+ALWAYS            117        4        4   100.00
+
+116                     			or rf_count or rstate or tf_count or tstate or wb_adr_i)
+117        1/1          	case (wb_adr_i)
+118                     		                      // 8 + 8 + 4 + 4 + 8
+119        1/1          		5'b01000: wb_dat32_o = {msr,lcr,iir,ier,lsr};
+120                     		               // 5 + 2 + 5 + 4 + 5 + 3
+121        1/1          		5'b01100: wb_dat32_o = {8'b0, fcr,mcr, rf_count, rstate, tf_count, tstate};
+122        1/1          		default: wb_dat32_o = 0;
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : uart_debug_if
+                Total Covered Percent 
+Totals          13    9       69.23   
+Total Bits      186   138     74.19   
+Total Bits 0->1 93    69      74.19   
+Total Bits 1->0 93    69      74.19   
+
+                              
+Ports          13  9   69.23  
+Port Bits      186 138 74.19  
+Port Bits 0->1 93  69  74.19  
+Port Bits 1->0 93  69  74.19  
+
+Port Details
+                  Toggle Toggle 1->0 Toggle 0->1 Direction 
+wb_adr_i[3:0]     Yes    Yes         Yes         INPUT     
+wb_adr_i[4]       No     No          No          INPUT     
+wb_dat32_o[4:0]   No     No          No          OUTPUT    
+wb_dat32_o[6:5]   Yes    Yes         Yes         OUTPUT    
+wb_dat32_o[11:7]  No     No          No          OUTPUT    
+wb_dat32_o[12]    Yes    Yes         Yes         OUTPUT    
+wb_dat32_o[15:13] No     No          No          OUTPUT    
+wb_dat32_o[17:16] Yes    Yes         Yes         OUTPUT    
+wb_dat32_o[21:18] No     No          No          OUTPUT    
+wb_dat32_o[23:22] Yes    Yes         Yes         OUTPUT    
+wb_dat32_o[27:24] No     No          No          OUTPUT    
+wb_dat32_o[31:28] Yes    Yes         Yes         OUTPUT    
+ier[3:0]          Yes    Yes         Yes         INPUT     
+iir[3:0]          Yes    Yes         Yes         INPUT     
+fcr[1:0]          Yes    Yes         Yes         INPUT     
+mcr[4:0]          Yes    Yes         Yes         INPUT     
+lcr[5:0]          Yes    Yes         Yes         INPUT     
+lcr[6]            No     No          No          INPUT     
+lcr[7]            Yes    Yes         Yes         INPUT     
+msr[7:0]          Yes    Yes         Yes         INPUT     
+lsr[3:0]          Yes    Yes         Yes         INPUT     
+lsr[4]            No     No          No          INPUT     
+lsr[7:5]          Yes    Yes         Yes         INPUT     
+rf_count[4:0]     Yes    Yes         Yes         INPUT     
+tf_count[4:0]     Yes    Yes         Yes         INPUT     
+tstate[2:0]       Yes    Yes         Yes         INPUT     
+rstate[3:0]       Yes    Yes         Yes         INPUT     
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : uart_debug_if
+         Line No. Total Covered Percent 
+Branches          3     3       100.00  
+CASE     117      3     3       100.00  
+
+
+117        	case (wb_adr_i)
+           	-1-  
+118        		                      // 8 + 8 + 4 + 4 + 8
+119        		5'b01000: wb_dat32_o = {msr,lcr,iir,ier,lsr};
+           		==>
+120        		               // 5 + 2 + 5 + 4 + 5 + 3
+121        		5'b01100: wb_dat32_o = {8'b0, fcr,mcr, rf_count, rstate, tf_count, tstate};
+           		==>
+122        		default: wb_dat32_o = 0;
+           		==>
+
+Branches:
+
+-1-       Status  
+5'b01000  Covered 
+5'b01100  Covered 
+default   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.dbg
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.40 100.00 --      74.19 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.40 100.00 --      74.19 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
+ 91.40 100.00 --      74.19 --     100.00 --     uart_debug_if 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 93.72 100.00 --      87.44 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
 Module : uart_rfifo
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 90.94 100.00 --      72.82 --     100.00 --     
+ 91.59 100.00 --      74.76 --     100.00 --     
 
 Source File(s) : 
 
@@ -1170,7 +1311,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                             
- 90.94 100.00 --      72.82 --     100.00 --     tb_top.dut.regs.receiver.fifo_rx 
+ 91.59 100.00 --      74.76 --     100.00 --     tb_top.dut.regs.receiver.fifo_rx 
 
 
 
@@ -1270,9 +1411,9 @@ ALWAYS            279        6        6   100.00
 Toggle Coverage for Module : uart_rfifo
                 Total Covered Percent 
 Totals          31    13      41.94   
-Total Bits      206   150     72.82   
-Total Bits 0->1 103   75      72.82   
-Total Bits 1->0 103   75      72.82   
+Total Bits      206   154     74.76   
+Total Bits 0->1 103   77      74.76   
+Total Bits 1->0 103   77      74.76   
 
                             
 Ports          11 9  81.82  
@@ -1282,9 +1423,9 @@ Port Bits 1->0 35 33 94.29
 
                                
 Signals          20  4  20.00  
-Signal Bits      136 84 61.76  
-Signal Bits 0->1 68  42 61.76  
-Signal Bits 1->0 68  42 61.76  
+Signal Bits      136 88 64.71  
+Signal Bits 0->1 68  44 64.71  
+Signal Bits 1->0 68  44 64.71  
 
 Port Details
                Toggle Toggle 1->0 Toggle 0->1 Direction 
@@ -1326,11 +1467,9 @@ word6[1:0]      Yes    Yes         Yes
 word6[2]        No     No          No          
 word7[1:0]      Yes    Yes         Yes         
 word7[2]        No     No          No          
-word8[0]        No     No          No          
-word8[1]        Yes    Yes         Yes         
+word8[1:0]      Yes    Yes         Yes         
 word8[2]        No     No          No          
-word9[0]        No     No          No          
-word9[1]        Yes    Yes         Yes         
+word9[1:0]      Yes    Yes         Yes         
 word9[2]        No     No          No          
 word10[1:0]     Yes    Yes         Yes         
 word10[2]       No     No          No          
@@ -1478,25 +1617,25 @@ Module Instance : tb_top.dut.regs.receiver.fifo_rx
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 90.94 100.00 --      72.82 --     100.00 --     
+ 91.59 100.00 --      74.76 --     100.00 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 92.76 100.00 --      78.29 --     100.00 --     
+ 93.28 100.00 --      79.84 --     100.00 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
- 90.94 100.00 --      72.82 --     100.00 --     uart_rfifo 
+ 91.59 100.00 --      74.76 --     100.00 --     uart_rfifo 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
- 93.53  96.40 100.00  88.70  95.65  86.89 --     receiver 
+ 94.40  96.40 100.00  88.70 100.00  86.89 --     receiver 
 
 
 Subtrees :
@@ -1509,142 +1648,152 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 -------------------------------------------------------------------------------
 Since this is the module's only instance, the coverage report is the same as for the module.
 ===============================================================================
-Module : uart_debug_if
+Module : uart_top
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 91.40 100.00 --      74.19 --     100.00 --     
+ 93.72 100.00 --      87.44 --     --     --     
 
 Source File(s) : 
 
-/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_debug_if.v
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_top.v
 
 Module self-instances :
 
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME           
- 91.40 100.00 --      74.19 --     100.00 --     tb_top.dut.dbg 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+ 93.72 100.00 --      87.44 --     --     --     tb_top.dut 
 
 
 
 -------------------------------------------------------------------------------
-Line Coverage for Module : uart_debug_if
+Line Coverage for Module : uart_top
 
              Line No.   Total   Covered  Percent
-TOTAL                        4        4   100.00
-ALWAYS            117        4        4   100.00
+TOTAL                        2        2   100.00
+INITIAL           329        2        2   100.00
 
-116                     			or rf_count or rstate or tf_count or tstate or wb_adr_i)
-117        1/1          	case (wb_adr_i)
-118                     		                      // 8 + 8 + 4 + 4 + 8
-119        1/1          		5'b01000: wb_dat32_o = {msr,lcr,iir,ier,lsr};
-120                     		               // 5 + 2 + 5 + 4 + 5 + 3
-121        1/1          		5'b01100: wb_dat32_o = {8'b0, fcr,mcr, rf_count, rstate, tf_count, tstate};
-122        1/1          		default: wb_dat32_o = 0;
+328                     	`else
+329        1/1          		$display("(%m) UART INFO: Data bus width is 32. Debug Interface present.\n");
+330                     	`endif
+331                     	`ifdef UART_HAS_BAUDRATE_OUTPUT
+332                     		$display("(%m) UART INFO: Has baudrate output\n");
+333                     	`else
+334        1/1          		$display("(%m) UART INFO: Doesn't have baudrate output\n");
 
 -------------------------------------------------------------------------------
-Toggle Coverage for Module : uart_debug_if
+Toggle Coverage for Module : uart_top
                 Total Covered Percent 
-Totals          13    9       69.23   
-Total Bits      186   138     74.19   
-Total Bits 0->1 93    69      74.19   
-Total Bits 1->0 93    69      74.19   
+Totals          36    31      86.11   
+Total Bits      398   348     87.44   
+Total Bits 0->1 199   174     87.44   
+Total Bits 1->0 199   174     87.44   
 
                               
-Ports          13  9   69.23  
-Port Bits      186 138 74.19  
-Port Bits 0->1 93  69  74.19  
-Port Bits 1->0 93  69  74.19  
+Ports          19  18  94.74  
+Port Bits      176 174 98.86  
+Port Bits 0->1 88  87  98.86  
+Port Bits 1->0 88  87  98.86  
+
+                                
+Signals          17  13  76.47  
+Signal Bits      222 174 78.38  
+Signal Bits 0->1 111 87  78.38  
+Signal Bits 1->0 111 87  78.38  
 
 Port Details
-                  Toggle Toggle 1->0 Toggle 0->1 Direction 
-wb_adr_i[3:0]     Yes    Yes         Yes         INPUT     
-wb_adr_i[4]       No     No          No          INPUT     
-wb_dat32_o[4:0]   No     No          No          OUTPUT    
-wb_dat32_o[6:5]   Yes    Yes         Yes         OUTPUT    
-wb_dat32_o[11:7]  No     No          No          OUTPUT    
-wb_dat32_o[12]    Yes    Yes         Yes         OUTPUT    
-wb_dat32_o[15:13] No     No          No          OUTPUT    
-wb_dat32_o[17:16] Yes    Yes         Yes         OUTPUT    
-wb_dat32_o[21:18] No     No          No          OUTPUT    
-wb_dat32_o[23:22] Yes    Yes         Yes         OUTPUT    
-wb_dat32_o[27:24] No     No          No          OUTPUT    
-wb_dat32_o[31:28] Yes    Yes         Yes         OUTPUT    
-ier[3:0]          Yes    Yes         Yes         INPUT     
-iir[3:0]          Yes    Yes         Yes         INPUT     
-fcr[1:0]          Yes    Yes         Yes         INPUT     
-mcr[4:0]          Yes    Yes         Yes         INPUT     
-lcr[5:0]          Yes    Yes         Yes         INPUT     
-lcr[6]            No     No          No          INPUT     
-lcr[7]            Yes    Yes         Yes         INPUT     
-msr[7:0]          Yes    Yes         Yes         INPUT     
-lsr[3:0]          Yes    Yes         Yes         INPUT     
-lsr[4]            No     No          No          INPUT     
-lsr[7:5]          Yes    Yes         Yes         INPUT     
-rf_count[4:0]     Yes    Yes         Yes         INPUT     
-tf_count[4:0]     Yes    Yes         Yes         INPUT     
-tstate[2:0]       Yes    Yes         Yes         INPUT     
-rstate[3:0]       Yes    Yes         Yes         INPUT     
+               Toggle Toggle 1->0 Toggle 0->1 Direction 
+wb_clk_i       Yes    Yes         Yes         INPUT     
+wb_rst_i       Yes    Yes         Yes         INPUT     
+wb_adr_i[3:0]  Yes    Yes         Yes         INPUT     
+wb_adr_i[4]    No     No          No          INPUT     
+wb_dat_i[31:0] Yes    Yes         Yes         INPUT     
+wb_dat_o[31:0] Yes    Yes         Yes         OUTPUT    
+wb_we_i        Yes    Yes         Yes         INPUT     
+wb_stb_i       Yes    Yes         Yes         INPUT     
+wb_cyc_i       Yes    Yes         Yes         INPUT     
+wb_sel_i[3:0]  Yes    Yes         Yes         INPUT     
+wb_ack_o       Yes    Yes         Yes         OUTPUT    
+int_o          Yes    Yes         Yes         OUTPUT    
+srx_pad_i      Yes    Yes         Yes         INPUT     
+stx_pad_o      Yes    Yes         Yes         OUTPUT    
+rts_pad_o      Yes    Yes         Yes         OUTPUT    
+cts_pad_i      Yes    Yes         Yes         INPUT     
+dtr_pad_o      Yes    Yes         Yes         OUTPUT    
+dsr_pad_i      Yes    Yes         Yes         INPUT     
+ri_pad_i       Yes    Yes         Yes         INPUT     
+dcd_pad_i      Yes    Yes         Yes         INPUT     
 
-
--------------------------------------------------------------------------------
-Branch Coverage for Module : uart_debug_if
-         Line No. Total Covered Percent 
-Branches          3     3       100.00  
-CASE     117      3     3       100.00  
-
-
-117        	case (wb_adr_i)
-           	-1-  
-118        		                      // 8 + 8 + 4 + 4 + 8
-119        		5'b01000: wb_dat32_o = {msr,lcr,iir,ier,lsr};
-           		==>
-120        		               // 5 + 2 + 5 + 4 + 5 + 3
-121        		5'b01100: wb_dat32_o = {8'b0, fcr,mcr, rf_count, rstate, tf_count, tstate};
-           		==>
-122        		default: wb_dat32_o = 0;
-           		==>
-
-Branches:
-
--1-       Status  
-5'b01000  Covered 
-5'b01100  Covered 
-default   Covered 
+Signal Details
+                  Toggle Toggle 1->0 Toggle 0->1 
+wb_dat8_i[7:0]    Yes    Yes         Yes         
+wb_dat8_o[7:0]    Yes    Yes         Yes         
+wb_dat32_o[4:0]   No     No          No          
+wb_dat32_o[6:5]   Yes    Yes         Yes         
+wb_dat32_o[11:7]  No     No          No          
+wb_dat32_o[12]    Yes    Yes         Yes         
+wb_dat32_o[15:13] No     No          No          
+wb_dat32_o[17:16] Yes    Yes         Yes         
+wb_dat32_o[21:18] No     No          No          
+wb_dat32_o[23:22] Yes    Yes         Yes         
+wb_dat32_o[27:24] No     No          No          
+wb_dat32_o[31:28] Yes    Yes         Yes         
+wb_adr_int[3:0]   Yes    Yes         Yes         
+wb_adr_int[4]     No     No          No          
+we_o              Yes    Yes         Yes         
+re_o              Yes    Yes         Yes         
+ier[3:0]          Yes    Yes         Yes         
+iir[3:0]          Yes    Yes         Yes         
+fcr[1:0]          Yes    Yes         Yes         
+mcr[4:0]          Yes    Yes         Yes         
+lcr[5:0]          Yes    Yes         Yes         
+lcr[6]            No     No          No          
+lcr[7]            Yes    Yes         Yes         
+msr[7:0]          Yes    Yes         Yes         
+lsr[3:0]          Yes    Yes         Yes         
+lsr[4]            No     No          No          
+lsr[7:5]          Yes    Yes         Yes         
+rf_count[4:0]     Yes    Yes         Yes         
+tf_count[4:0]     Yes    Yes         Yes         
+tstate[2:0]       Yes    Yes         Yes         
+rstate[3:0]       Yes    Yes         Yes         
 
 
 -------------------------------------------------------------------------------
 ===============================================================================
-Module Instance : tb_top.dut.dbg
+Module Instance : tb_top.dut
 ===============================================================================
 
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 91.40 100.00 --      74.19 --     100.00 --     
+ 93.72 100.00 --      87.44 --     --     --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 91.40 100.00 --      74.19 --     100.00 --     
+ 94.07  98.60  92.34  89.72  94.87  93.90  95.00 
 
 
 Module : 
 
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
- 91.40 100.00 --      74.19 --     100.00 --     uart_debug_if 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 93.72 100.00 --      87.44 --     --     --     uart_top 
 
 
 Parent : 
 
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 93.72 100.00 --      87.44 --     --     --     dut  
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+--     --     --     --     --     --     --     tb_top 
 
 
 Subtrees :
 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME         
+ 91.40 100.00 --      74.19 --     100.00 --     dbg          
+ 95.15  98.34  92.24  91.85 100.00  93.31 --     regs         
+ 97.17 100.00  93.10  97.73 --     100.00  95.00 u_uart_sva   
+ 85.76 100.00 --      86.89  60.00  96.15 --     wb_interface 
 
-no children
-----------------
 
 
 -------------------------------------------------------------------------------
@@ -1653,7 +1802,7 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : uart_receiver
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 93.53  96.40 100.00  88.70  95.65  86.89 --     
+ 94.40  96.40 100.00  88.70 100.00  86.89 --     
 
 Source File(s) : 
 
@@ -1662,7 +1811,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                     
- 93.53  96.40 100.00  88.70  95.65  86.89 --     tb_top.dut.regs.receiver 
+ 94.40  96.40 100.00  88.70 100.00  86.89 --     tb_top.dut.regs.receiver 
 
 
 
@@ -1998,7 +2147,7 @@ FSM Coverage for Module : uart_receiver
 Summary for FSM :: rstate
             Total Covered Percent                         
 States      11    11      100.00  (Not included in score) 
-Transitions 23    22      95.65                           
+Transitions 23    23      100.00                          
 Sequences   0     0                                       
 
 State, Transition and Sequence Details for FSM :: rstate
@@ -2016,30 +2165,30 @@ sr_rec_start    301      Covered
 sr_rec_stop     348      Covered 
 sr_wait1        379      Covered 
 
-transitions                      Line No. Covered     
-sr_ca_lc_parity->sr_check_parity 369      Covered     
-sr_ca_lc_parity->sr_idle         279      Not Covered 
-sr_check_parity->sr_idle         279      Covered     
-sr_check_parity->sr_wait1        379      Covered     
-sr_end_bit->sr_idle              279      Covered     
-sr_end_bit->sr_rec_bit           353      Covered     
-sr_end_bit->sr_rec_parity        345      Covered     
-sr_end_bit->sr_rec_stop          348      Covered     
-sr_idle->sr_rec_start            301      Covered     
-sr_push->sr_idle                 279      Covered     
-sr_push->sr_rec_start            413      Covered     
-sr_rec_bit->sr_end_bit           332      Covered     
-sr_rec_bit->sr_idle              279      Covered     
-sr_rec_parity->sr_ca_lc_parity   362      Covered     
-sr_rec_parity->sr_idle           279      Covered     
-sr_rec_prepare->sr_idle          279      Covered     
-sr_rec_prepare->sr_rec_bit       322      Covered     
-sr_rec_start->sr_idle            279      Covered     
-sr_rec_start->sr_rec_prepare     310      Covered     
-sr_rec_stop->sr_idle             279      Covered     
-sr_rec_stop->sr_push             392      Covered     
-sr_wait1->sr_idle                279      Covered     
-sr_wait1->sr_rec_stop            383      Covered     
+transitions                      Line No. Covered 
+sr_ca_lc_parity->sr_check_parity 369      Covered 
+sr_ca_lc_parity->sr_idle         279      Covered 
+sr_check_parity->sr_idle         279      Covered 
+sr_check_parity->sr_wait1        379      Covered 
+sr_end_bit->sr_idle              279      Covered 
+sr_end_bit->sr_rec_bit           353      Covered 
+sr_end_bit->sr_rec_parity        345      Covered 
+sr_end_bit->sr_rec_stop          348      Covered 
+sr_idle->sr_rec_start            301      Covered 
+sr_push->sr_idle                 279      Covered 
+sr_push->sr_rec_start            413      Covered 
+sr_rec_bit->sr_end_bit           332      Covered 
+sr_rec_bit->sr_idle              279      Covered 
+sr_rec_parity->sr_ca_lc_parity   362      Covered 
+sr_rec_parity->sr_idle           279      Covered 
+sr_rec_prepare->sr_idle          279      Covered 
+sr_rec_prepare->sr_rec_bit       322      Covered 
+sr_rec_start->sr_idle            279      Covered 
+sr_rec_start->sr_rec_prepare     310      Covered 
+sr_rec_stop->sr_idle             279      Covered 
+sr_rec_stop->sr_push             392      Covered 
+sr_wait1->sr_idle                279      Covered 
+sr_wait1->sr_rec_stop            383      Covered 
 
 
 -------------------------------------------------------------------------------
@@ -2427,19 +2576,19 @@ Module Instance : tb_top.dut.regs.receiver
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 93.53  96.40 100.00  88.70  95.65  86.89 --     
+ 94.40  96.40 100.00  88.70 100.00  86.89 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 93.17  97.67 100.00  83.20  95.65  89.33 --     
+ 94.20  97.67 100.00  84.02 100.00  89.33 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
- 93.53  96.40 100.00  88.70  95.65  86.89 --     uart_receiver 
+ 94.40  96.40 100.00  88.70 100.00  86.89 --     uart_receiver 
 
 
 Parent : 
@@ -2451,158 +2600,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
- 92.76 100.00 --      78.29 --     100.00 --     fifo_rx 
-
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
-Module : uart_top
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 93.72 100.00 --      87.44 --     --     --     
-
-Source File(s) : 
-
-/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_top.v
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
- 93.72 100.00 --      87.44 --     --     --     tb_top.dut 
-
-
-
--------------------------------------------------------------------------------
-Line Coverage for Module : uart_top
-
-             Line No.   Total   Covered  Percent
-TOTAL                        2        2   100.00
-INITIAL           329        2        2   100.00
-
-328                     	`else
-329        1/1          		$display("(%m) UART INFO: Data bus width is 32. Debug Interface present.\n");
-330                     	`endif
-331                     	`ifdef UART_HAS_BAUDRATE_OUTPUT
-332                     		$display("(%m) UART INFO: Has baudrate output\n");
-333                     	`else
-334        1/1          		$display("(%m) UART INFO: Doesn't have baudrate output\n");
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : uart_top
-                Total Covered Percent 
-Totals          36    31      86.11   
-Total Bits      398   348     87.44   
-Total Bits 0->1 199   174     87.44   
-Total Bits 1->0 199   174     87.44   
-
-                              
-Ports          19  18  94.74  
-Port Bits      176 174 98.86  
-Port Bits 0->1 88  87  98.86  
-Port Bits 1->0 88  87  98.86  
-
-                                
-Signals          17  13  76.47  
-Signal Bits      222 174 78.38  
-Signal Bits 0->1 111 87  78.38  
-Signal Bits 1->0 111 87  78.38  
-
-Port Details
-               Toggle Toggle 1->0 Toggle 0->1 Direction 
-wb_clk_i       Yes    Yes         Yes         INPUT     
-wb_rst_i       Yes    Yes         Yes         INPUT     
-wb_adr_i[3:0]  Yes    Yes         Yes         INPUT     
-wb_adr_i[4]    No     No          No          INPUT     
-wb_dat_i[31:0] Yes    Yes         Yes         INPUT     
-wb_dat_o[31:0] Yes    Yes         Yes         OUTPUT    
-wb_we_i        Yes    Yes         Yes         INPUT     
-wb_stb_i       Yes    Yes         Yes         INPUT     
-wb_cyc_i       Yes    Yes         Yes         INPUT     
-wb_sel_i[3:0]  Yes    Yes         Yes         INPUT     
-wb_ack_o       Yes    Yes         Yes         OUTPUT    
-int_o          Yes    Yes         Yes         OUTPUT    
-srx_pad_i      Yes    Yes         Yes         INPUT     
-stx_pad_o      Yes    Yes         Yes         OUTPUT    
-rts_pad_o      Yes    Yes         Yes         OUTPUT    
-cts_pad_i      Yes    Yes         Yes         INPUT     
-dtr_pad_o      Yes    Yes         Yes         OUTPUT    
-dsr_pad_i      Yes    Yes         Yes         INPUT     
-ri_pad_i       Yes    Yes         Yes         INPUT     
-dcd_pad_i      Yes    Yes         Yes         INPUT     
-
-Signal Details
-                  Toggle Toggle 1->0 Toggle 0->1 
-wb_dat8_i[7:0]    Yes    Yes         Yes         
-wb_dat8_o[7:0]    Yes    Yes         Yes         
-wb_dat32_o[4:0]   No     No          No          
-wb_dat32_o[6:5]   Yes    Yes         Yes         
-wb_dat32_o[11:7]  No     No          No          
-wb_dat32_o[12]    Yes    Yes         Yes         
-wb_dat32_o[15:13] No     No          No          
-wb_dat32_o[17:16] Yes    Yes         Yes         
-wb_dat32_o[21:18] No     No          No          
-wb_dat32_o[23:22] Yes    Yes         Yes         
-wb_dat32_o[27:24] No     No          No          
-wb_dat32_o[31:28] Yes    Yes         Yes         
-wb_adr_int[3:0]   Yes    Yes         Yes         
-wb_adr_int[4]     No     No          No          
-we_o              Yes    Yes         Yes         
-re_o              Yes    Yes         Yes         
-ier[3:0]          Yes    Yes         Yes         
-iir[3:0]          Yes    Yes         Yes         
-fcr[1:0]          Yes    Yes         Yes         
-mcr[4:0]          Yes    Yes         Yes         
-lcr[5:0]          Yes    Yes         Yes         
-lcr[6]            No     No          No          
-lcr[7]            Yes    Yes         Yes         
-msr[7:0]          Yes    Yes         Yes         
-lsr[3:0]          Yes    Yes         Yes         
-lsr[4]            No     No          No          
-lsr[7:5]          Yes    Yes         Yes         
-rf_count[4:0]     Yes    Yes         Yes         
-tf_count[4:0]     Yes    Yes         Yes         
-tstate[2:0]       Yes    Yes         Yes         
-rstate[3:0]       Yes    Yes         Yes         
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : tb_top.dut
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 93.72 100.00 --      87.44 --     --     --     
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 93.62  98.60  92.34  89.56  92.31  93.90  95.00 
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
- 93.72 100.00 --      87.44 --     --     --     uart_top 
-
-
-Parent : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
---     --     --     --     --     --     --     tb_top 
-
-
-Subtrees :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME         
- 91.40 100.00 --      74.19 --     100.00 --     dbg          
- 94.50  98.34  92.24  91.54  97.06  93.31 --     regs         
- 97.17 100.00  93.10  97.73 --     100.00  95.00 u_uart_sva   
- 85.76 100.00 --      86.89  60.00  96.15 --     wb_interface 
+ 93.28 100.00 --      79.84 --     100.00 --     fifo_rx 
 
 
 
@@ -4996,7 +4994,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 94.50  98.34  92.24  91.54  97.06  93.31 --     
+ 95.15  98.34  92.24  91.85 100.00  93.31 --     
 
 
 Module : 
@@ -5015,7 +5013,7 @@ Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME              
  75.66  88.89 --      71.43 --      66.67 --     i_uart_sync_flops 
- 93.17  97.67 100.00  83.20  95.65  89.33 --     receiver          
+ 94.20  97.67 100.00  84.02 100.00  89.33 --     receiver          
  86.21  97.00  50.00  99.25 100.00  84.78 --     transmitter       
 
 
@@ -5334,34 +5332,34 @@ Total            20    20        100.00  19                95.00
 
 Assertion Details
 
-Name             Attempts Real Successes Failures Incomplete 
-a_int_fall       80927478 933            0        0          
-a_int_reset      80927478 5387           0        0          
-a_lb_stx         80927478 10562056       0        0          
-a_mdm_change     80927478 380            0        0          
-a_mdm_reset      80927478 0              139      0          
-a_no_x           80927478 80926843       0        0          
-a_rd_no_x        80927478 14877          0        0          
-a_tx_bit         80927478 6051           0        0          
-a_tx_idle        80927478 15231417       0        0          
-a_wb_ack         80927478 73449          0        0          
-a_wb_master_hold 80927478 48966          0        0          
-m_wb_no_x        80927478 73449          0        0          
+Name             Attempts  Real Successes Failures Incomplete 
+a_int_fall       515520974 7024           0        0          
+a_int_reset      515520974 33604          0        0          
+a_lb_stx         515520974 79863767       0        0          
+a_mdm_change     515520974 3668           0        0          
+a_mdm_reset      515520974 0              868      0          
+a_no_x           515520974 515516915      0        0          
+a_rd_no_x        515520974 129295         10       0          
+a_tx_bit         515520974 60928          0        0          
+a_tx_idle        515520974 46898270       0        0          
+a_wb_ack         515520974 646641         0        0          
+a_wb_master_hold 515520974 431094         0        0          
+m_wb_no_x        515520974 646641         0        0          
 
 
 -------------------------------------------------------------------------------
 
 Cover Directives for Properties: Details
 
-Name             Attempts Matches  Incomplete 
-c_int_fall       80927478 933      0          
-c_int_first      80927478 977      0          
-c_lb             80927478 10557087 0          
-c_mdm_change     80927478 380      0          
-c_tx_bit         80927478 3175     0          
-c_tx_first       80927478 6098     0          
-c_wb_ack         80927478 24483    0          
-c_wb_master_hold 80927478 24483    0          
+Name             Attempts  Matches  Incomplete 
+c_int_fall       515520974 7024     0          
+c_int_first      515520974 7251     0          
+c_lb             515520974 79619774 0          
+c_mdm_change     515520974 3668     0          
+c_tx_bit         515520974 38389    0          
+c_tx_first       515520974 61188    0          
+c_wb_ack         515520974 215547   0          
+c_wb_master_hold 515520974 215547   0          
 
 
 -------------------------------------------------------------------------------
@@ -5841,7 +5839,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
- 90.94 100.00 --      72.82 --     100.00 --     fifo_rx 
+ 91.59 100.00 --      74.76 --     100.00 --     fifo_rx 
 
 
 Subtrees :
@@ -5939,7 +5937,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 93.62  98.60  92.34  89.56  92.31  93.90  95.00 
+ 94.07  98.60  92.34  89.72  94.87  93.90  95.00 
 
 
 Module : 
@@ -5957,7 +5955,7 @@ none
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 93.62  98.60  92.34  89.56  92.31  93.90  95.00 dut  
+ 94.07  98.60  92.34  89.72  94.87  93.90  95.00 dut  
 
 
 

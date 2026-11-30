@@ -20,7 +20,7 @@ Summary for Assertions
 Total Number         15  100.00
 Uncovered             3   20.00
 Success              12   80.00
-Failure               1    6.67
+Failure               2   13.33
 Incomplete            0    0.00
 Without Attempts      2   13.33
 
@@ -37,29 +37,30 @@ Matches           8  100.00
 Detail Report for Assertions
 
 Assertions Uncovered:
-                       ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-tb_top.dut.u_uart_sva.a_mdm_reset                              0        0 80927478              0      139          0
-uvm_pkg.\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1         0        0        0              0        0          0
-uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0        0              0        0          0
+                       ASSERTIONS                       CATEGORY SEVERITY  ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+tb_top.dut.u_uart_sva.a_mdm_reset                              0        0 515520974              0      868          0
+uvm_pkg.\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1         0        0         0              0        0          0
+uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0         0              0        0          0
 
 Assertions Success:
-                          ASSERTIONS                          CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-tb_top.dut.u_uart_sva.a_int_fall                                     0        0 80927478            933        0          0
-tb_top.dut.u_uart_sva.a_int_reset                                    0        0 80927478           5387        0          0
-tb_top.dut.u_uart_sva.a_lb_stx                                       0        0 80927478       10562056        0          0
-tb_top.dut.u_uart_sva.a_mdm_change                                   0        0 80927478            380        0          0
-tb_top.dut.u_uart_sva.a_no_x                                         0        0 80927478       80926843        0          0
-tb_top.dut.u_uart_sva.a_rd_no_x                                      0        0 80927478          14877        0          0
-tb_top.dut.u_uart_sva.a_tx_bit                                       0        0 80927478           6051        0          0
-tb_top.dut.u_uart_sva.a_tx_idle                                      0        0 80927478       15231417        0          0
-tb_top.dut.u_uart_sva.a_wb_ack                                       0        0 80927478          73449        0          0
-tb_top.dut.u_uart_sva.a_wb_master_hold                               0        0 80927478          48966        0          0
-tb_top.dut.u_uart_sva.m_wb_no_x                                      0        0 80927478          73449        0          0
-uvm_pkg.\uvm_component_name_check_visitor::visit .unnamed$$_0        0        0     3294           3294        0          0
+                          ASSERTIONS                          CATEGORY SEVERITY  ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+tb_top.dut.u_uart_sva.a_int_fall                                     0        0 515520974           7024        0          0
+tb_top.dut.u_uart_sva.a_int_reset                                    0        0 515520974          33604        0          0
+tb_top.dut.u_uart_sva.a_lb_stx                                       0        0 515520974       79863767        0          0
+tb_top.dut.u_uart_sva.a_mdm_change                                   0        0 515520974           3668        0          0
+tb_top.dut.u_uart_sva.a_no_x                                         0        0 515520974      515516915        0          0
+tb_top.dut.u_uart_sva.a_rd_no_x                                      0        0 515520974         129295       10          0
+tb_top.dut.u_uart_sva.a_tx_bit                                       0        0 515520974          60928        0          0
+tb_top.dut.u_uart_sva.a_tx_idle                                      0        0 515520974       46898270        0          0
+tb_top.dut.u_uart_sva.a_wb_ack                                       0        0 515520974         646641        0          0
+tb_top.dut.u_uart_sva.a_wb_master_hold                               0        0 515520974         431094        0          0
+tb_top.dut.u_uart_sva.m_wb_no_x                                      0        0 515520974         646641        0          0
+uvm_pkg.\uvm_component_name_check_visitor::visit .unnamed$$_0        0        0     34770          34770        0          0
 
 Assertions Failure:
-            ASSERTIONS            CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-tb_top.dut.u_uart_sva.a_mdm_reset        0        0 80927478              0      139          0
+            ASSERTIONS            CATEGORY SEVERITY  ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+tb_top.dut.u_uart_sva.a_mdm_reset        0        0 515520974              0      868          0
+tb_top.dut.u_uart_sva.a_rd_no_x          0        0 515520974         129295       10          0
 
 Assertions Without Attempts:
                        ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
@@ -71,14 +72,14 @@ uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0       
 Detail Report for Cover Properties
 
 Cover Properties Matches:
-           COVER PROPERTIES            CATEGORY SEVERITY ATTEMPTS  MATCHES INCOMPLETE
-tb_top.dut.u_uart_sva.c_int_fall              0        0 80927478      933          0
-tb_top.dut.u_uart_sva.c_int_first             0        0 80927478      977          0
-tb_top.dut.u_uart_sva.c_lb                    0        0 80927478 10557087          0
-tb_top.dut.u_uart_sva.c_mdm_change            0        0 80927478      380          0
-tb_top.dut.u_uart_sva.c_tx_bit                0        0 80927478     3175          0
-tb_top.dut.u_uart_sva.c_tx_first              0        0 80927478     6098          0
-tb_top.dut.u_uart_sva.c_wb_ack                0        0 80927478    24483          0
-tb_top.dut.u_uart_sva.c_wb_master_hold        0        0 80927478    24483          0
+           COVER PROPERTIES            CATEGORY SEVERITY  ATTEMPTS  MATCHES INCOMPLETE
+tb_top.dut.u_uart_sva.c_int_fall              0        0 515520974     7024          0
+tb_top.dut.u_uart_sva.c_int_first             0        0 515520974     7251          0
+tb_top.dut.u_uart_sva.c_lb                    0        0 515520974 79619774          0
+tb_top.dut.u_uart_sva.c_mdm_change            0        0 515520974     3668          0
+tb_top.dut.u_uart_sva.c_tx_bit                0        0 515520974    38389          0
+tb_top.dut.u_uart_sva.c_tx_first              0        0 515520974    61188          0
+tb_top.dut.u_uart_sva.c_wb_ack                0        0 515520974   215547          0
+tb_top.dut.u_uart_sva.c_wb_master_hold        0        0 515520974   215547          0
 
 

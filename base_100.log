@@ -1,0 +1,173 @@
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version R-2020.12-SP2_Full64; Runtime version R-2020.12-SP2_Full64;  Nov 30 15:37 2026
+UVM_INFO /mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+
+ VCS Coverage Metrics Release R-2020.12-SP2_Full64 Copyright (c) 1991-2020 by Synopsys Inc.
+(tb_top.dut) UART INFO: Data bus width is 32. Debug Interface present.
+
+(tb_top.dut) UART INFO: Doesn't have baudrate output
+
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rsv0
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rxclr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.txclr
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.rsv
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_write_only_cbs is already registered with object regm.fcr.tl
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.ip
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.id
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.rsv
+UVM_WARNING @ 0: reporter [CBPREG] Callback object uvm_reg_read_only_cbs is already registered with object regm.iir.fifoen
+UVM_INFO uart_cfg.svh(306) @ 0: reporter [KNOBS] 
+Knobs del ambiente (valor y origen):
+  +UART_SEQ_EPISODES        = 12                      defecto
+  +UART_NCHARS_MIN          = 1                       defecto
+  +UART_NCHARS_MAX          = 20                      defecto
+  +UART_SEQ_SLOW_CHARS_MAX  = 4                       defecto
+  +UART_LCR_WLS_W           = 25,25,25,25             defecto
+  +UART_LCR_STB_PCT         = 50                      defecto
+  +UART_LCR_PEN_PCT         = 50                      defecto
+  +UART_LCR_EPS_PCT         = 50                      defecto
+  +UART_DL_W                = 20,60,10,10             defecto
+  +UART_FCR_TL_W            = 25,25,25,25             defecto
+  +UART_IER_THRE_PCT        = 50                      defecto
+  +UART_IER_RLS_PCT         = 50                      defecto
+  +UART_IER_MS_PCT          = 50                      defecto
+  +UART_MCR_BIT_PCT         = 50                      defecto
+  +UART_MCR_LOOP_PCT        = 20                      defecto
+  +UART_DIR_WEIGHTS         = 20,20,60                defecto
+  +UART_SVC_DELAY_MIN       = 0                       defecto
+  +UART_SVC_DELAY_MAX       = 8                       defecto
+  +UART_RST_PCT             = 1                       defecto
+  +UART_WB_GAP_MAX          = 4                       defecto
+  +UART_WB_SEL_ILLEGAL_PCT  = 1                       defecto
+  +UART_SER_GAP_MAX         = 2                       defecto
+  +UART_SER_LOOP_NOISE_PCT  = 50                      defecto
+  +UART_MDM_TOGGLE_PCT      = 10                      defecto
+  +UART_SCB_WAIVE_BUGS      = 1                       defecto
+  +UART_PRINT_KNOBS         = 1                       defecto
+
+"uart_sva.sv", 139: tb_top.dut.u_uart_sva.a_mdm_reset: started at 130000ps failed at 130000ps
+	Offending '(rts_pad_o && dtr_pad_o)'
+Error: "uart_sva.sv", 139: tb_top.dut.u_uart_sva.a_mdm_reset: at time 130000 ps
+A-MDM-02 (AMB-03, error conocido del DUT): rts=0 dtr=0 al salir de reset
+UVM_WARNING uart_scoreboard.svh(249) @ 970000: uvm_test_top.env.scb [KNOWN_BUG_AMB03] RTS en el ciclo 0: el DUT saca 0 igual al bit de MCR, la especificación pide el complemento (error conocido; se reporta una sola vez)
+UVM_INFO uart_cov.svh(194) @ 233510000: uvm_test_top.env.cov [COV_CURVE] episodio 1: cobertura funcional acumulada  24.27 %
+UVM_ERROR uart_scoreboard.svh(230) @ 281830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 14043: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=d oe=0 thre_reg=1 rxq=13 txq=0 tl=14 delta=0 toc_deadline=14444
+  dut: rls_int_pnd=0 rda_int_pnd=1 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=d iir=4 lsr=61 msr=f0 rf_count=e tf_count=0 counter_t=20e
+  ultimos accesos: [11763:W a0 0xeb] [11770:W a0 0x95] [11776:W a0 0x43] [11784:W a0 0x3a] [11788:W a0 0xf5] [11795:W a0 0xe1] [11802:W a0 0xec] [11808:W a0 0xac]
+UVM_INFO uart_cov.svh(194) @ 288190000: uvm_test_top.env.cov [COV_CURVE] episodio 2: cobertura funcional acumulada  37.76 %
+UVM_ERROR uart_scoreboard.svh(230) @ 302830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 15093: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=d oe=0 thre_reg=0 rxq=3 txq=8 tl=4 delta=0 toc_deadline=15470
+  dut: rls_int_pnd=0 rda_int_pnd=1 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=d iir=4 lsr=1 msr=f0 rf_count=4 tf_count=8 counter_t=1ee
+  ultimos accesos: [14502:W a0 0x21] [14509:W a0 0xa6] [14515:W a0 0xfa] [14519:W a0 0x44] [14523:W a0 0x80] [14531:W a0 0xa3] [14536:W a0 0xa2] [14544:W a0 0xee]
+UVM_ERROR uart_scoreboard.svh(230) @ 329550000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 16429: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=d oe=0 thre_reg=1 rxq=3 txq=0 tl=4 delta=0 toc_deadline=16806
+  dut: rls_int_pnd=0 rda_int_pnd=1 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=d iir=4 lsr=61 msr=f0 rf_count=4 tf_count=0 counter_t=1ee
+  ultimos accesos: [15847:R a0 0x14] [15853:R a5 0x01] [15861:R a0 0x13] [15865:R a5 0x01] [15869:R a0 0x0f] [15876:R a5 0x01] [15881:R a0 0x1a] [15889:R a5 0x00]
+UVM_INFO uart_cov.svh(194) @ 334170000: uvm_test_top.env.cov [COV_CURVE] episodio 3: cobertura funcional acumulada  43.86 %
+UVM_INFO uart_cov.svh(194) @ 1005590000: uvm_test_top.env.cov [COV_CURVE] episodio 4: cobertura funcional acumulada  45.37 %
+UVM_ERROR uart_scoreboard.svh(230) @ 1014110000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 50460: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=9 oe=0 thre_reg=0 rxq=0 txq=2 tl=1 delta=0 toc_deadline=51100
+  dut: rls_int_pnd=0 rda_int_pnd=1 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=9 iir=4 lsr=21 msr=f0 rf_count=2 tf_count=0 counter_t=249
+  ultimos accesos: [50297:W a0 0x01] [50303:W a3 0x0d] [50307:W a2 0x06] [50311:W a1 0x09] [50318:W a4 0x08] [50324:W a0 0xef] [50332:W a0 0xe2] [50337:W a0 0xb2]
+UVM_INFO uart_cov.svh(194) @ 1031710000: uvm_test_top.env.cov [COV_CURVE] episodio 5: cobertura funcional acumulada  49.61 %
+UVM_ERROR uart_scoreboard.svh(230) @ 3167590000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 136251: DUT 0, modelo 1
+  modelo: rls=0 rda=1 ti=0 thre=0 ms=0 ier=3 oe=0 thre_reg=0 rxq=1 txq=1 tl=1 delta=0 toc_deadline=489609
+  dut: rls_int_pnd=0 rda_int_pnd=1 ti_int_pnd=0 thre_int_pnd=1 ms_int_pnd=0 ier=3 iir=4 lsr=21 msr=f0 rf_count=1 tf_count=0 counter_t=258
+  ultimos accesos: [51599:W a1 0x02] [51607:W a0 0x29] [51612:W a3 0x06] [51618:W a2 0x06] [51622:W a1 0x03] [51626:W a4 0x0f] [51631:W a0 0xe8] [51637:W a0 0xc0]
+UVM_INFO uart_cov.svh(194) @ 11650250000: uvm_test_top.env.cov [COV_CURVE] episodio 6: cobertura funcional acumulada  51.48 %
+UVM_INFO uart_cov.svh(194) @ 11676330000: uvm_test_top.env.cov [COV_CURVE] episodio 7: cobertura funcional acumulada  51.48 %
+UVM_INFO uart_cov.svh(194) @ 11744330000: uvm_test_top.env.cov [COV_CURVE] episodio 8: cobertura funcional acumulada  51.48 %
+UVM_ERROR uart_scoreboard.svh(230) @ 12093090000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 584551: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=b oe=0 thre_reg=1 rxq=3 txq=0 tl=4 delta=0 toc_deadline=585032
+  dut: rls_int_pnd=0 rda_int_pnd=1 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=1 iir=4 lsr=1 msr=f0 rf_count=1 tf_count=1 counter_t=1ff
+  ultimos accesos: [583822:W a3 0x9a] [583827:W a1 0x00] [583834:W a0 0x01] [583842:W a3 0x1a] [583850:W a2 0x46] [583857:W a1 0x0b] [583865:W a4 0x01] [584193:R a2 0xc2]
+UVM_ERROR uart_scoreboard.svh(230) @ 12093090000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 586263: DUT 1, modelo 0
+  modelo: rls=0 rda=0 ti=0 thre=0 ms=0 ier=b oe=0 thre_reg=1 rxq=3 txq=0 tl=4 delta=0 toc_deadline=586744
+  dut: rls_int_pnd=0 rda_int_pnd=1 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=1 iir=4 lsr=1 msr=f0 rf_count=1 tf_count=1 counter_t=1ff
+  ultimos accesos: [585564:R a0 0x7c] [585570:R a5 0x61] [585578:R a0 0x08] [585584:R a5 0x61] [585592:R a0 0x23] [585598:R a5 0x61] [585602:R a0 0x63] [585606:R a5 0x60]
+UVM_INFO uart_cov.svh(194) @ 12309370000: uvm_test_top.env.cov [COV_CURVE] episodio 9: cobertura funcional acumulada  51.92 %
+UVM_INFO uart_cov.svh(194) @ 12337170000: uvm_test_top.env.cov [COV_CURVE] episodio 10: cobertura funcional acumulada  51.98 %
+UVM_WARNING uart_scoreboard.svh(249) @ 12351170000: uvm_test_top.env.scb [KNOWN_BUG_AMB12] stx en el ciclo 617470: con la TX FIFO llena el DUT sacó 0x76 (dato nuevo sobre el más antiguo), el modelo esperaba 0x0e (error conocido; se reporta una sola vez)
+UVM_INFO uart_cov.svh(194) @ 12488510000: uvm_test_top.env.cov [COV_CURVE] episodio 11: cobertura funcional acumulada  55.31 %
+UVM_ERROR uart_scoreboard.svh(230) @ 12534950000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 626179: DUT 0, modelo 1
+  modelo: rls=0 rda=1 ti=0 thre=0 ms=0 ier=f oe=0 thre_reg=0 rxq=1 txq=2 tl=1 delta=0 toc_deadline=634220
+  dut: rls_int_pnd=0 rda_int_pnd=1 ti_int_pnd=0 thre_int_pnd=0 ms_int_pnd=0 ier=f iir=4 lsr=1 msr=f0 rf_count=1 tf_count=1 counter_t=217
+  ultimos accesos: [624441:W a0 0x0e] [624448:W a3 0x05] [624456:W a2 0x06] [624462:W a1 0x0f] [624469:W a4 0x03] [624476:W a0 0x46] [624480:W a0 0x81] [624486:W a0 0x24]
+UVM_ERROR uart_scoreboard.svh(230) @ 12579750000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 628419: DUT 0, modelo 1
+  modelo: rls=0 rda=1 ti=0 thre=0 ms=0 ier=f oe=0 thre_reg=0 rxq=1 txq=1 tl=1 delta=0 toc_deadline=636460
+  dut: rls_int_pnd=0 rda_int_pnd=1 ti_int_pnd=0 thre_int_pnd=1 ms_int_pnd=0 ier=f iir=4 lsr=21 msr=f0 rf_count=1 tf_count=0 counter_t=217
+  ultimos accesos: [624469:W a4 0x03] [624476:W a0 0x46] [624480:W a0 0x81] [624486:W a0 0x24] [628204:R a2 0xc4] [628208:R a5 0x01] [628213:R a0 0x30] [628220:R a5 0x00]
+UVM_INFO uart_cov.svh(194) @ 12689490000: uvm_test_top.env.cov [COV_CURVE] episodio 12: cobertura funcional acumulada  55.39 %
+UVM_INFO uart_cov.svh(220) @ 12692930000: uvm_test_top.env.cov [COV] 
+Cobertura funcional de esta corrida:
+  cg_cfg     :  82.39 %
+  cg_traffic :  72.92 %
+  cg_fifo    :  94.44 %
+  cg_int     :  50.50 %
+  cg_modem   :   0.00 %
+  cg_wb      :  87.50 %
+  cg_rst     :   0.00 %
+  total   :  55.39 %
+UVM_INFO uart_scoreboard.svh(984) @ 12692930000: uvm_test_top.env.scb [SCB] 
+Resumen del scoreboard:
+  caracteres TX comparados : 77
+  caracteres RX comparados : 111
+  lecturas comparadas      : 410
+  ciclos de int_o          : 627802
+  omitidos por ambigüedad  : 9
+  ruido en loopback        : 0
+  cortados por un reset    : 0
+  lecturas de RBR vacía    : 0
+  overruns                 : 0
+  TX FIFO llena            : 2
+  errores conocidos        : 87
+    KNOWN_BUG_AMB03 : 86
+    KNOWN_BUG_AMB12 : 1
+  errores                  : 9
+UVM_INFO uart_test.svh(61) @ 12692930000: uvm_test_top [RESULT] *** FALLÓ LA PRUEBA: 9 errores ***
+$finish called from file "/mnt/vol_NFS_rh003/tools/vcs/R-2020.12-SP2/etc/uvm-1.2/src/base/uvm_root.svh", line 527.
+$finish at simulation time          12692930000
+"uart_sva.sv", 113: tb_top.dut.u_uart_sva.c_tx_first, 634646 attempts, 197 match
+"uart_sva.sv", 121: tb_top.dut.u_uart_sva.c_tx_bit, 634646 attempts, 105 match
+"uart_sva.sv", 126: tb_top.dut.u_uart_sva.c_lb, 634646 attempts, 0 match
+"uart_sva.sv", 134: tb_top.dut.u_uart_sva.c_mdm_change, 634646 attempts, 12 match
+"uart_sva.sv", 148: tb_top.dut.u_uart_sva.c_int_first, 634646 attempts, 20 match
+"uart_sva.sv", 154: tb_top.dut.u_uart_sva.c_int_fall, 634646 attempts, 20 match
+"uart_sva.sv", 91: tb_top.dut.u_uart_sva.c_wb_master_hold, 634646 attempts, 646 match
+"uart_sva.sv", 96: tb_top.dut.u_uart_sva.c_wb_ack, 634646 attempts, 646 match
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+
+ Coverage status: End of All Coverages ...
+
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 12692930000 ps
+CPU Time:      6.560 seconds;       Data structure size:   0.7Mb
+Mon Nov 30 15:37:17 2026
