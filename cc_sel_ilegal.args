@@ -1,0 +1,3 @@
+# caso de esquina 13 - wb_sel_i ilegal
+# este caso hace que la mitad de los accesos Wishbone usen un sel inválido de 0000 o con varios bits en 1
++UART_WB_SEL_ILLEGAL_PCT=50

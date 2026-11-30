@@ -1,0 +1,3 @@
+# caso de esquina 1 - solo TX que es del bus Wishbone hacia la línea serie
+# este caso hace que la prueba solo escriba bytes en THR y mira que salgan por stx aca no se envía nada por srx
++UART_DIR_WEIGHTS=1,0,0

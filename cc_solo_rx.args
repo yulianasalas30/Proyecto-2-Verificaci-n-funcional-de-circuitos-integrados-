@@ -1,0 +1,3 @@
+# caso de esquina 2 - Solo RX que es de la línea serie hacia el bus Wishbone
+# lo que hace es que el agente serie manda caracteres por srx y el software los lee de RBR y aca no se escribe nada en THR
++UART_DIR_WEIGHTS=0,1,0

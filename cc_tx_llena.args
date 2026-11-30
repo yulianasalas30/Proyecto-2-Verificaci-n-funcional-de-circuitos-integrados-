@@ -1,0 +1,7 @@
+# caso de esquina 8 - FIFO de TX llena
+# manda solo trafico TX con 20 a 30 caracteres escritos en THR uno seguido de otro sin pausas
+# la FIFO de TX tiene 16 lugares y el UART saca los bits muy despacio asi que se llena
++UART_DIR_WEIGHTS=1,0,0
++UART_NCHARS_MIN=20
++UART_NCHARS_MAX=30
++UART_WB_GAP_MAX=0
