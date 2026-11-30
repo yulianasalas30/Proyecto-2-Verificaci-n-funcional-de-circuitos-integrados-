@@ -29,7 +29,7 @@ Total            3     1         33.33   1                 33.33
 Assertion Details
 
 Name                                                  Attempts Real Successes Failures Incomplete 
-\uvm_component_name_check_visitor::visit .unnamed$$_0 610      610            0        0          
+\uvm_component_name_check_visitor::visit .unnamed$$_0 3294     3294           0        0          
 \uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1        0        0              0        0          
 \uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1       0        0              0        0          
 
@@ -38,16 +38,16 @@ Name                                                  Attempts Real Successes Fa
 Module : uart_sync_flops
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 73.28  88.89 --      64.29 --      66.67 --     
+ 75.66  88.89 --      71.43 --      66.67 --     
 
 Source File(s) : 
 
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_sync_flops.v
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_sync_flops.v
 
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                              
- 73.28  88.89 --      64.29 --      66.67 --     tb_top.dut.regs.i_uart_sync_flops 
+ 75.66  88.89 --      71.43 --      66.67 --     tb_top.dut.regs.i_uart_sync_flops 
 
 
 
@@ -80,15 +80,15 @@ ALWAYS            114        6        5    83.33
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : uart_sync_flops
                 Total Covered Percent 
-Totals          7     4       57.14   
-Total Bits      14    9       64.29   
-Total Bits 0->1 7     4       57.14   
+Totals          7     5       71.43   
+Total Bits      14    10      71.43   
+Total Bits 0->1 7     5       71.43   
 Total Bits 1->0 7     5       71.43   
 
                            
-Ports          6  3 50.00  
-Port Bits      12 7 58.33  
-Port Bits 0->1 6  3 50.00  
+Ports          6  4 66.67  
+Port Bits      12 8 66.67  
+Port Bits 0->1 6  4 66.67  
 Port Bits 1->0 6  4 66.67  
 
                             
@@ -99,7 +99,7 @@ Signal Bits 1->0 1 1 100.00
 
 Port Details
                 Toggle Toggle 1->0 Toggle 0->1 Direction 
-rst_i           No     Yes         No          INPUT     
+rst_i           Yes    Yes         Yes         INPUT     
 clk_i           Yes    Yes         Yes         INPUT     
 stage1_rst_i    No     No          No          INPUT     
 stage1_clk_en_i No     No          No          INPUT     
@@ -166,25 +166,25 @@ Module Instance : tb_top.dut.regs.i_uart_sync_flops
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 73.28  88.89 --      64.29 --      66.67 --     
+ 75.66  88.89 --      71.43 --      66.67 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 73.28  88.89 --      64.29 --      66.67 --     
+ 75.66  88.89 --      71.43 --      66.67 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
- 73.28  88.89 --      64.29 --      66.67 --     uart_sync_flops 
+ 75.66  88.89 --      71.43 --      66.67 --     uart_sync_flops 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 92.46  99.01  86.19  87.20 --      97.45 --     regs 
+ 96.79 100.00  92.38  96.06 --      98.73 --     regs 
 
 
 Subtrees :
@@ -200,16 +200,16 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : uart_transmitter
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 77.72  95.95  50.00  97.76  63.64  81.25 --     
+ 85.14  95.95  50.00  98.51 100.00  81.25 --     
 
 Source File(s) : 
 
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_transmitter.v
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_transmitter.v
 
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                        
- 77.72  95.95  50.00  97.76  63.64  81.25 --     tb_top.dut.regs.transmitter 
+ 85.14  95.95  50.00  98.51 100.00  81.25 --     tb_top.dut.regs.transmitter 
 
 
 
@@ -379,15 +379,15 @@ Event               0        0
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : uart_transmitter
                 Total Covered Percent 
-Totals          21    19      90.48   
-Total Bits      134   131     97.76   
-Total Bits 0->1 67    65      97.01   
+Totals          21    20      95.24   
+Total Bits      134   132     98.51   
+Total Bits 0->1 67    66      98.51   
 Total Bits 1->0 67    66      98.51   
 
                             
-Ports          11 9  81.82  
-Port Bits      62 59 95.16  
-Port Bits 0->1 31 29 93.55  
+Ports          11 10 90.91  
+Port Bits      62 60 96.77  
+Port Bits 0->1 31 30 96.77  
 Port Bits 1->0 31 30 96.77  
 
                               
@@ -399,7 +399,7 @@ Signal Bits 1->0 36 36 100.00
 Port Details
               Toggle Toggle 1->0 Toggle 0->1 Direction 
 clk           Yes    Yes         Yes         INPUT     
-wb_rst_i      No     Yes         No          INPUT     
+wb_rst_i      Yes    Yes         Yes         INPUT     
 lcr[5:0]      Yes    Yes         Yes         INPUT     
 lcr[6]        No     No          No          INPUT     
 lcr[7]        Yes    Yes         Yes         INPUT     
@@ -431,7 +431,7 @@ FSM Coverage for Module : uart_transmitter
 Summary for FSM :: tstate
             Total Covered Percent                         
 States      6     6       100.00  (Not included in score) 
-Transitions 11    7       63.64                           
+Transitions 11    11      100.00                          
 Sequences   0     0                                       
 
 State, Transition and Sequence Details for FSM :: tstate
@@ -444,18 +444,18 @@ s_send_parity 300      Covered
 s_send_start  259      Covered 
 s_send_stop   290      Covered 
 
-transitions                Line No. Covered     
-s_idle->s_pop_byte         236      Covered     
-s_pop_byte->s_idle         214      Not Covered 
-s_pop_byte->s_send_start   259      Covered     
-s_send_byte->s_idle        214      Not Covered 
-s_send_byte->s_send_parity 300      Covered     
-s_send_byte->s_send_stop   290      Covered     
-s_send_parity->s_idle      214      Not Covered 
-s_send_parity->s_send_stop 315      Covered     
-s_send_start->s_idle       214      Not Covered 
-s_send_start->s_send_byte  269      Covered     
-s_send_stop->s_idle        214      Covered     
+transitions                Line No. Covered 
+s_idle->s_pop_byte         236      Covered 
+s_pop_byte->s_idle         214      Covered 
+s_pop_byte->s_send_start   259      Covered 
+s_send_byte->s_idle        214      Covered 
+s_send_byte->s_send_parity 300      Covered 
+s_send_byte->s_send_stop   290      Covered 
+s_send_parity->s_idle      214      Covered 
+s_send_parity->s_send_stop 315      Covered 
+s_send_start->s_idle       214      Covered 
+s_send_start->s_send_byte  269      Covered 
+s_send_stop->s_idle        214      Covered 
 
 
 -------------------------------------------------------------------------------
@@ -706,1172 +706,31 @@ Module Instance : tb_top.dut.regs.transmitter
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 77.72  95.95  50.00  97.76  63.64  81.25 --     
+ 85.14  95.95  50.00  98.51 100.00  81.25 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 78.78  97.00  50.00  98.50  63.64  84.78 --     
+ 86.21  97.00  50.00  99.25 100.00  84.78 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
- 77.72  95.95  50.00  97.76  63.64  81.25 --     uart_transmitter 
+ 85.14  95.95  50.00  98.51 100.00  81.25 --     uart_transmitter 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 92.46  99.01  86.19  87.20 --      97.45 --     regs 
+ 96.79 100.00  92.38  96.06 --      98.73 --     regs 
 
 
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
- 97.37 100.00 --      99.24 --      92.86 --     fifo_tx 
-
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
-Module : uart_rfifo
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 82.04 100.00 --      46.12 --     100.00 --     
-
-Source File(s) : 
-
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_rfifo.v
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                             
- 82.04 100.00 --      46.12 --     100.00 --     tb_top.dut.regs.receiver.fifo_rx 
-
-
-
--------------------------------------------------------------------------------
-Line Coverage for Module : uart_rfifo
-
-             Line No.   Total   Covered  Percent
-TOTAL                       59       59   100.00
-ALWAYS            208       53       53   100.00
-ALWAYS            279        6        6   100.00
-
-207                     begin
-208        1/1          	if (wb_rst_i)
-209                     	begin
-210        1/1          		top		<= #1 0;
-211        1/1          		bottom		<= #1 1'b0;
-212        1/1          		count		<= #1 0;
-213        1/1          		fifo[0] <= #1 0;
-214        1/1          		fifo[1] <= #1 0;
-215        1/1          		fifo[2] <= #1 0;
-216        1/1          		fifo[3] <= #1 0;
-217        1/1          		fifo[4] <= #1 0;
-218        1/1          		fifo[5] <= #1 0;
-219        1/1          		fifo[6] <= #1 0;
-220        1/1          		fifo[7] <= #1 0;
-221        1/1          		fifo[8] <= #1 0;
-222        1/1          		fifo[9] <= #1 0;
-223        1/1          		fifo[10] <= #1 0;
-224        1/1          		fifo[11] <= #1 0;
-225        1/1          		fifo[12] <= #1 0;
-226        1/1          		fifo[13] <= #1 0;
-227        1/1          		fifo[14] <= #1 0;
-228        1/1          		fifo[15] <= #1 0;
-229                     	end
-230                     	else
-231        1/1          	if (fifo_reset) begin
-232        1/1          		top		<= #1 0;
-233        1/1          		bottom		<= #1 1'b0;
-234        1/1          		count		<= #1 0;
-235        1/1          		fifo[0] <= #1 0;
-236        1/1          		fifo[1] <= #1 0;
-237        1/1          		fifo[2] <= #1 0;
-238        1/1          		fifo[3] <= #1 0;
-239        1/1          		fifo[4] <= #1 0;
-240        1/1          		fifo[5] <= #1 0;
-241        1/1          		fifo[6] <= #1 0;
-242        1/1          		fifo[7] <= #1 0;
-243        1/1          		fifo[8] <= #1 0;
-244        1/1          		fifo[9] <= #1 0;
-245        1/1          		fifo[10] <= #1 0;
-246        1/1          		fifo[11] <= #1 0;
-247        1/1          		fifo[12] <= #1 0;
-248        1/1          		fifo[13] <= #1 0;
-249        1/1          		fifo[14] <= #1 0;
-250        1/1          		fifo[15] <= #1 0;
-251                     	end
-252                       else
-253                     	begin
-254        1/1          		case ({push, pop})
-255        1/1          		2'b10 : if (count<fifo_depth)  // overrun condition
-256                     			begin
-257        1/1          				top       <= #1 top_plus_1;
-258        1/1          				fifo[top] <= #1 data_in[2:0];
-259        1/1          				count     <= #1 count + 1'b1;
-260                     			end
-                        MISSING_ELSE
-261        1/1          		2'b01 : if(count>0)
-262                     			begin
-263        1/1                  fifo[bottom] <= #1 0;
-264        1/1          				bottom   <= #1 bottom + 1'b1;
-265        1/1          				count	 <= #1 count - 1'b1;
-266                     			end
-                        MISSING_ELSE
-267                     		2'b11 : begin
-268        1/1          				bottom   <= #1 bottom + 1'b1;
-269        1/1          				top       <= #1 top_plus_1;
-270        1/1          				fifo[top] <= #1 data_in[2:0];
-271                     		        end
-272        1/1              default: ;
-273                     		endcase
-274                     	end
-275                     end   // always
-276                     
-277                     always @(posedge clk or posedge wb_rst_i) // synchronous FIFO
-278                     begin
-279        1/1            if (wb_rst_i)
-280        1/1              overrun   <= #1 1'b0;
-281                       else
-282        1/1            if(fifo_reset | reset_status) 
-283        1/1              overrun   <= #1 1'b0;
-284                       else
-285        1/1            if(push & ~pop & (count==fifo_depth))
-286        1/1              overrun   <= #1 1'b1;
-                        MISSING_ELSE
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : uart_rfifo
-                Total Covered Percent 
-Totals          31    11      35.48   
-Total Bits      206   95      46.12   
-Total Bits 0->1 103   47      45.63   
-Total Bits 1->0 103   48      46.60   
-
-                            
-Ports          11 7  63.64  
-Port Bits      70 55 78.57  
-Port Bits 0->1 35 27 77.14  
-Port Bits 1->0 35 28 80.00  
-
-                               
-Signals          20  4  20.00  
-Signal Bits      136 40 29.41  
-Signal Bits 0->1 68  20 29.41  
-Signal Bits 1->0 68  20 29.41  
-
-Port Details
-               Toggle Toggle 1->0 Toggle 0->1 Direction 
-clk            Yes    Yes         Yes         INPUT     
-wb_rst_i       No     Yes         No          INPUT     
-push           Yes    Yes         Yes         INPUT     
-pop            Yes    Yes         Yes         INPUT     
-data_in[2:0]   No     No          No          INPUT     
-data_in[10:3]  Yes    Yes         Yes         INPUT     
-fifo_reset     Yes    Yes         Yes         INPUT     
-reset_status   Yes    Yes         Yes         INPUT     
-data_out[2:0]  No     No          No          OUTPUT    
-data_out[10:3] Yes    Yes         Yes         OUTPUT    
-overrun        Yes    Yes         Yes         OUTPUT    
-count[4:0]     Yes    Yes         Yes         OUTPUT    
-error_bit      No     No          No          OUTPUT    
-
-Signal Details
-                Toggle Toggle 1->0 Toggle 0->1 
-data8_out[7:0]  Yes    Yes         Yes         
-top[3:0]        Yes    Yes         Yes         
-bottom[3:0]     Yes    Yes         Yes         
-top_plus_1[3:0] Yes    Yes         Yes         
-word0[2:0]      No     No          No          
-word1[2:0]      No     No          No          
-word2[2:0]      No     No          No          
-word3[2:0]      No     No          No          
-word4[2:0]      No     No          No          
-word5[2:0]      No     No          No          
-word6[2:0]      No     No          No          
-word7[2:0]      No     No          No          
-word8[2:0]      No     No          No          
-word9[2:0]      No     No          No          
-word10[2:0]     No     No          No          
-word11[2:0]     No     No          No          
-word12[2:0]     No     No          No          
-word13[2:0]     No     No          No          
-word14[2:0]     No     No          No          
-word15[2:0]     No     No          No          
-
-
--------------------------------------------------------------------------------
-Branch Coverage for Module : uart_rfifo
-         Line No. Total Covered Percent 
-Branches          12    12      100.00  
-IF       208      8     8       100.00  
-IF       279      4     4       100.00  
-
-
-208        	if (wb_rst_i)
-           	-1-  
-209        	begin
-210        		top		<= #1 0;
-           		==>
-211        		bottom		<= #1 1'b0;
-212        		count		<= #1 0;
-213        		fifo[0] <= #1 0;
-214        		fifo[1] <= #1 0;
-215        		fifo[2] <= #1 0;
-216        		fifo[3] <= #1 0;
-217        		fifo[4] <= #1 0;
-218        		fifo[5] <= #1 0;
-219        		fifo[6] <= #1 0;
-220        		fifo[7] <= #1 0;
-221        		fifo[8] <= #1 0;
-222        		fifo[9] <= #1 0;
-223        		fifo[10] <= #1 0;
-224        		fifo[11] <= #1 0;
-225        		fifo[12] <= #1 0;
-226        		fifo[13] <= #1 0;
-227        		fifo[14] <= #1 0;
-228        		fifo[15] <= #1 0;
-229        	end
-230        	else
-231        	if (fifo_reset) begin
-           	-2-     
-232        		top		<= #1 0;
-           		==>
-233        		bottom		<= #1 1'b0;
-234        		count		<= #1 0;
-235        		fifo[0] <= #1 0;
-236        		fifo[1] <= #1 0;
-237        		fifo[2] <= #1 0;
-238        		fifo[3] <= #1 0;
-239        		fifo[4] <= #1 0;
-240        		fifo[5] <= #1 0;
-241        		fifo[6] <= #1 0;
-242        		fifo[7] <= #1 0;
-243        		fifo[8] <= #1 0;
-244        		fifo[9] <= #1 0;
-245        		fifo[10] <= #1 0;
-246        		fifo[11] <= #1 0;
-247        		fifo[12] <= #1 0;
-248        		fifo[13] <= #1 0;
-249        		fifo[14] <= #1 0;
-250        		fifo[15] <= #1 0;
-251        	end
-252          else
-253        	begin
-254        		case ({push, pop})
-           		-3-  
-255        		2'b10 : if (count<fifo_depth)  // overrun condition
-           		        -4-           
-256        			begin
-257        				top       <= #1 top_plus_1;
-           				==>
-258        				fifo[top] <= #1 data_in[2:0];
-259        				count     <= #1 count + 1'b1;
-260        			end
-           			MISSING_ELSE
-           			==>
-261        		2'b01 : if(count>0)
-           		        -5-  
-262        			begin
-263                fifo[bottom] <= #1 0;
-                   ==>
-264        				bottom   <= #1 bottom + 1'b1;
-265        				count	 <= #1 count - 1'b1;
-266        			end
-           			MISSING_ELSE
-           			==>
-267        		2'b11 : begin
-268        				bottom   <= #1 bottom + 1'b1;
-           				==>
-269        				top       <= #1 top_plus_1;
-270        				fifo[top] <= #1 data_in[2:0];
-271        		        end
-272            default: ;
-               ==>
-
-Branches:
-
--1- -2- -3-     -4- -5- Status  
-1   -   -       -   -   Covered 
-0   1   -       -   -   Covered 
-0   0   2'b10   1   -   Covered 
-0   0   2'b10   0   -   Covered 
-0   0   2'b01   -   1   Covered 
-0   0   2'b01   -   0   Covered 
-0   0   2'b11   -   -   Covered 
-0   0   default -   -   Covered 
-
-
-279          if (wb_rst_i)
-             -1-  
-280            overrun   <= #1 1'b0;
-               ==>
-281          else
-282          if(fifo_reset | reset_status) 
-             -2-    
-283            overrun   <= #1 1'b0;
-               ==>
-284          else
-285          if(push & ~pop & (count==fifo_depth))
-             -3-                          
-286            overrun   <= #1 1'b1;
-               ==>
-               MISSING_ELSE
-               ==>
-
-Branches:
-
--1- -2- -3- Status  
-1   -   -   Covered 
-0   1   -   Covered 
-0   0   1   Covered 
-0   0   0   Covered 
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : tb_top.dut.regs.receiver.fifo_rx
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 82.04 100.00 --      46.12 --     100.00 --     
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 85.66 100.00 --      56.98 --     100.00 --     
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
- 82.04 100.00 --      46.12 --     100.00 --     uart_rfifo 
-
-
-Parent : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
- 82.33  90.99 100.00  82.17  56.52  81.97 --     receiver 
-
-
-Subtrees :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME  
-100.00 100.00 --     100.00 --     100.00 --     rfifo 
-
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
-Module : uart_receiver
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 82.33  90.99 100.00  82.17  56.52  81.97 --     
-
-Source File(s) : 
-
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_receiver.v
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                     
- 82.33  90.99 100.00  82.17  56.52  81.97 --     tb_top.dut.regs.receiver 
-
-
-
--------------------------------------------------------------------------------
-Line Coverage for Module : uart_receiver
-
-             Line No.   Total   Covered  Percent
-TOTAL                      111      101    90.99
-ALWAYS            277       87       77    88.51
-ALWAYS            424        3        3   100.00
-ALWAYS            440        9        9   100.00
-ALWAYS            456        6        6   100.00
-ALWAYS            472        6        6   100.00
-
-276                     begin
-277        1/1            if (wb_rst_i)
-278                       begin
-279        1/1               rstate 			<= #1 sr_idle;
-280        1/1          	  rbit_in 				<= #1 1'b0;
-281        1/1          	  rcounter16 			<= #1 0;
-282        1/1          	  rbit_counter 		<= #1 0;
-283        1/1          	  rparity_xor 		<= #1 1'b0;
-284        1/1          	  rframing_error 	<= #1 1'b0;
-285        1/1          	  rparity_error 		<= #1 1'b0;
-286        1/1          	  rparity 				<= #1 1'b0;
-287        1/1          	  rshift 				<= #1 0;
-288        1/1          	  rf_push 				<= #1 1'b0;
-289        1/1          	  rf_data_in 			<= #1 0;
-290                       end
-291                       else
-292        1/1            if (enable)
-293                       begin
-294        1/1          	case (rstate)
-295                     	sr_idle : begin
-296        1/1          			rf_push 			  <= #1 1'b0;
-297        1/1          			rf_data_in 	  <= #1 0;
-298        1/1          			rcounter16 	  <= #1 4'b1110;
-299        1/1          			if (srx_pad_i==1'b0 & ~break_error)   // detected a pulse (start bit?)
-300                     			begin
-301        1/1          				rstate 		  <= #1 sr_rec_start;
-302                     			end
-                        MISSING_ELSE
-303                     		end
-304                     	sr_rec_start :	begin
-305        1/1            			rf_push 			  <= #1 1'b0;
-306        1/1          				if (rcounter16_eq_7)    // check the pulse
-307        1/1          					if (srx_pad_i==1'b1)   // no start bit
-308        0/1     ==>  						rstate <= #1 sr_idle;
-309                     					else            // start bit detected
-310        1/1          						rstate <= #1 sr_rec_prepare;
-                        MISSING_ELSE
-311        1/1          				rcounter16 <= #1 rcounter16_minus_1;
-312                     			end
-313                     	sr_rec_prepare:begin
-314        1/1          				case (lcr[/*`UART_LC_BITS*/1:0])  // number of bits in a word
-315        1/1          				2'b00 : rbit_counter <= #1 3'b100;
-316        1/1          				2'b01 : rbit_counter <= #1 3'b101;
-317        1/1          				2'b10 : rbit_counter <= #1 3'b110;
-318        1/1          				2'b11 : rbit_counter <= #1 3'b111;
-                   ==>  MISSING_DEFAULT
-319                     				endcase
-320        1/1          				if (rcounter16_eq_0)
-321                     				begin
-322        1/1          					rstate		<= #1 sr_rec_bit;
-323        1/1          					rcounter16	<= #1 4'b1110;
-324        1/1          					rshift		<= #1 0;
-325                     				end
-326                     				else
-327        1/1          					rstate <= #1 sr_rec_prepare;
-328        1/1          				rcounter16 <= #1 rcounter16_minus_1;
-329                     			end
-330                     	sr_rec_bit :	begin
-331        1/1          				if (rcounter16_eq_0)
-332        1/1          					rstate <= #1 sr_end_bit;
-                        MISSING_ELSE
-333        1/1          				if (rcounter16_eq_7) // read the bit
-334        1/1          					case (lcr[/*`UART_LC_BITS*/1:0])  // number of bits in a word
-335        1/1          					2'b00 : rshift[4:0]  <= #1 {srx_pad_i, rshift[4:1]};
-336        1/1          					2'b01 : rshift[5:0]  <= #1 {srx_pad_i, rshift[5:1]};
-337        1/1          					2'b10 : rshift[6:0]  <= #1 {srx_pad_i, rshift[6:1]};
-338        1/1          					2'b11 : rshift[7:0]  <= #1 {srx_pad_i, rshift[7:1]};
-                   ==>  MISSING_DEFAULT
-                        MISSING_ELSE
-339                     					endcase
-340        1/1          				rcounter16 <= #1 rcounter16_minus_1;
-341                     			end
-342                     	sr_end_bit :   begin
-343        1/1          				if (rbit_counter==3'b0) // no more bits in word
-344        1/1          					if (lcr[`UART_LC_PE]) // choose state based on parity
-345        1/1          						rstate <= #1 sr_rec_parity;
-346                     					else
-347                     					begin
-348        1/1          						rstate <= #1 sr_rec_stop;
-349        1/1          						rparity_error <= #1 1'b0;  // no parity - no error :)
-350                     					end
-351                     				else		// else we have more bits to read
-352                     				begin
-353        1/1          					rstate <= #1 sr_rec_bit;
-354        1/1          					rbit_counter <= #1 rbit_counter - 1'b1;
-355                     				end
-356        1/1          				rcounter16 <= #1 4'b1110;
-357                     			end
-358                     	sr_rec_parity: begin
-359        1/1          				if (rcounter16_eq_7)	// read the parity
-360                     				begin
-361        1/1          					rparity <= #1 srx_pad_i;
-362        1/1          					rstate <= #1 sr_ca_lc_parity;
-363                     				end
-                        MISSING_ELSE
-364        1/1          				rcounter16 <= #1 rcounter16_minus_1;
-365                     			end
-366                     	sr_ca_lc_parity : begin    // rcounter equals 6
-367        1/1          				rcounter16  <= #1 rcounter16_minus_1;
-368        1/1          				rparity_xor <= #1 ^{rshift,rparity}; // calculate parity on all incoming data
-369        1/1          				rstate      <= #1 sr_check_parity;
-370                     			  end
-371                     	sr_check_parity: begin	  // rcounter equals 5
-372        1/1          				case ({lcr[`UART_LC_EP],lcr[`UART_LC_SP]})
-373        1/1          					2'b00: rparity_error <= #1  rparity_xor == 0;  // no error if parity 1
-374        0/1     ==>  					2'b01: rparity_error <= #1 ~rparity;      // parity should sticked to 1
-375        1/1          					2'b10: rparity_error <= #1  rparity_xor == 1;   // error if parity is odd
-376        0/1     ==>  					2'b11: rparity_error <= #1  rparity;	  // parity should be sticked to 0
-                   ==>  MISSING_DEFAULT
-377                     				endcase
-378        1/1          				rcounter16 <= #1 rcounter16_minus_1;
-379        1/1          				rstate <= #1 sr_wait1;
-380                     			  end
-381        1/1          	sr_wait1 :	if (rcounter16_eq_0)
-382                     			begin
-383        1/1          				rstate <= #1 sr_rec_stop;
-384        1/1          				rcounter16 <= #1 4'b1110;
-385                     			end
-386                     			else
-387        1/1          				rcounter16 <= #1 rcounter16_minus_1;
-388                     	sr_rec_stop :	begin
-389        1/1          				if (rcounter16_eq_7)	// read the parity
-390                     				begin
-391        1/1          					rframing_error <= #1 !srx_pad_i; // no framing error if input is 1 (stop bit)
-392        1/1          					rstate <= #1 sr_push;
-393                     				end
-                        MISSING_ELSE
-394        1/1          				rcounter16 <= #1 rcounter16_minus_1;
-395                     			end
-396                     	sr_push :	begin
-397                     ///////////////////////////////////////
-398                     //				$display($time, ": received: %b", rf_data_in);
-399        1/1                  if(srx_pad_i | break_error)
-400                               begin
-401        1/1                      if(break_error)
-402        0/1     ==>          		  rf_data_in 	<= #1 {8'b0, 3'b100}; // break input (empty character) to receiver FIFO
-403                                 else
-404        1/1                  			rf_data_in  <= #1 {rshift, 1'b0, rparity_error, rframing_error};
-405        1/1                		  rf_push 		  <= #1 1'b1;
-406        1/1              				rstate        <= #1 sr_idle;
-407                               end
-408        0/1     ==>          else if(~rframing_error)  // There's always a framing before break_error -> wait for break or srx_pad_i
-409                               begin
-410        0/1     ==>         			rf_data_in  <= #1 {rshift, 1'b0, rparity_error, rframing_error};
-411        0/1     ==>        		  rf_push 		  <= #1 1'b1;
-412        0/1     ==>        			rcounter16 	  <= #1 4'b1110;
-413        0/1     ==>      				rstate 		  <= #1 sr_rec_start;
-414                               end
-                   ==>  MISSING_ELSE
-415                                           
-416                     			end
-417        0/1     ==>  	default : rstate <= #1 sr_idle;
-418                     	endcase
-419                       end  // if (enable)
-                        MISSING_ELSE
-420                     end // always of receiver
-421                     
-422                     always @ (posedge clk or posedge wb_rst_i)
-423                     begin
-424        1/1            if(wb_rst_i)
-425        1/1              rf_push_q <= 0;
-426                       else
-427        1/1              rf_push_q <= #1 rf_push;
-428                     end
-429                     
-430                     assign rf_push_pulse = rf_push & ~rf_push_q;
-431                     
-432                       
-433                     //
-434                     // Break condition detection.
-435                     // Works in conjuction with the receiver state machine
-436                     
-437                     reg 	[9:0]	toc_value; // value to be set to timeout counter
-438                     
-439                     always @(lcr)
-440        1/1          	case (lcr[3:0])
-441        1/1          		4'b0000										: toc_value = 447; // 7 bits
-442        1/1          		4'b0100										: toc_value = 479; // 7.5 bits
-443        1/1          		4'b0001,	4'b1000							: toc_value = 511; // 8 bits
-444        1/1          		4'b1100										: toc_value = 543; // 8.5 bits
-445        1/1          		4'b0010, 4'b0101, 4'b1001				: toc_value = 575; // 9 bits
-446        1/1          		4'b0011, 4'b0110, 4'b1010, 4'b1101	: toc_value = 639; // 10 bits
-447        1/1          		4'b0111, 4'b1011, 4'b1110				: toc_value = 703; // 11 bits
-448        1/1          		4'b1111										: toc_value = 767; // 12 bits
-                   ==>  MISSING_DEFAULT
-449                     	endcase // case(lcr[3:0])
-450                     
-451                     wire [7:0] 	brc_value; // value to be set to break counter
-452                     assign 		brc_value = toc_value[9:2]; // the same as timeout but 1 insead of 4 character times
-453                     
-454                     always @(posedge clk or posedge wb_rst_i)
-455                     begin
-456        1/1          	if (wb_rst_i)
-457        1/1          		counter_b <= #1 8'd159;
-458                     	else
-459        1/1          	if (srx_pad_i)
-460        1/1          		counter_b <= #1 brc_value; // character time length - 1
-461                     	else
-462        1/1          	if(enable & counter_b != 8'b0)            // only work on enable times  break not reached.
-463        1/1          		counter_b <= #1 counter_b - 1;  // decrement break counter
-                        MISSING_ELSE
-464                     end // always of break condition detection
-465                     
-466                     ///
-467                     /// Timeout condition detection
-468                     reg	[9:0]	counter_t;	// counts the timeout condition clocks
-469                     
-470                     always @(posedge clk or posedge wb_rst_i)
-471                     begin
-472        1/1          	if (wb_rst_i)
-473        1/1          		counter_t <= #1 10'd639; // 10 bits for the default 8N1
-474                     	else
-475        1/1          		if(rf_push_pulse || rf_pop || rf_count == 0) // counter is reset when RX FIFO is empty, accessed or above trigger level
-476        1/1          			counter_t <= #1 toc_value;
-477                     		else
-478        1/1          		if (enable && counter_t != 10'b0)  // we don't want to underflow
-479        1/1          			counter_t <= #1 counter_t - 1;		
-                        MISSING_ELSE
-
--------------------------------------------------------------------------------
-Cond Coverage for Module : uart_receiver
-
-               Total   Covered  Percent
-Conditions          7        7   100.00
-Logical             7        7   100.00
-Non-Logical         0        0
-Event               0        0
-
- LINE       475
- EXPRESSION (rf_push_pulse || rf_pop || (rf_count == 5'b0))
-             ------1------    ---2--    ---------3--------
-
--1- -2- -3- Status
- 0   0   0  Covered
- 0   0   1  Covered
- 0   1   0  Covered
- 1   0   0  Covered
-
- LINE       478
- EXPRESSION (enable && (counter_t != 10'b0))
-             ---1--    ----------2---------
-
--1- -2- Status
- 0   1  Covered
- 1   0  Covered
- 1   1  Covered
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : uart_receiver
-                Total Covered Percent 
-Totals          34    23      67.65   
-Total Bits      230   189     82.17   
-Total Bits 0->1 115   94      81.74   
-Total Bits 1->0 115   95      82.61   
-
-                            
-Ports          15 11 73.33  
-Port Bits      96 85 88.54  
-Port Bits 0->1 48 42 87.50  
-Port Bits 1->0 48 43 89.58  
-
-                                
-Signals          19  12  63.16  
-Signal Bits      134 104 77.61  
-Signal Bits 0->1 67  52  77.61  
-Signal Bits 1->0 67  52  77.61  
-
-Port Details
-                  Toggle Toggle 1->0 Toggle 0->1 Direction 
-clk               Yes    Yes         Yes         INPUT     
-wb_rst_i          No     Yes         No          INPUT     
-lcr[5:0]          Yes    Yes         Yes         INPUT     
-lcr[6]            No     No          No          INPUT     
-lcr[7]            Yes    Yes         Yes         INPUT     
-rf_pop            Yes    Yes         Yes         INPUT     
-srx_pad_i         Yes    Yes         Yes         INPUT     
-enable            Yes    Yes         Yes         INPUT     
-rx_reset          Yes    Yes         Yes         INPUT     
-lsr_mask          Yes    Yes         Yes         INPUT     
-counter_t[9:0]    Yes    Yes         Yes         OUTPUT    
-rf_count[4:0]     Yes    Yes         Yes         OUTPUT    
-rf_data_out[2:0]  No     No          No          OUTPUT    
-rf_data_out[10:3] Yes    Yes         Yes         OUTPUT    
-rf_overrun        Yes    Yes         Yes         OUTPUT    
-rf_error_bit      No     No          No          OUTPUT    
-rstate[3:0]       Yes    Yes         Yes         OUTPUT    
-rf_push_pulse     Yes    Yes         Yes         OUTPUT    
-
-Signal Details
-                        Toggle Toggle 1->0 Toggle 0->1 
-rcounter16[3:0]         Yes    Yes         Yes         
-rbit_counter[2:0]       Yes    Yes         Yes         
-rshift[7:0]             Yes    Yes         Yes         
-rparity                 Yes    Yes         Yes         
-rparity_error           No     No          No          
-rframing_error          No     No          No          
-rbit_in                 No     No          No          
-rparity_xor             Yes    Yes         Yes         
-counter_b[7:0]          Yes    Yes         Yes         
-rf_push_q               Yes    Yes         Yes         
-rf_data_in[2:0]         No     No          No          
-rf_data_in[10:3]        Yes    Yes         Yes         
-rf_push                 Yes    Yes         Yes         
-break_error             No     No          No          
-rcounter16_eq_7         Yes    Yes         Yes         
-rcounter16_eq_0         Yes    Yes         Yes         
-rcounter16_eq_1         Yes    Yes         Yes         
-rcounter16_minus_1[3:0] Yes    Yes         Yes         
-toc_value[4:0]          No     No          No          
-toc_value[9:5]          Yes    Yes         Yes         
-brc_value[2:0]          No     No          No          
-brc_value[7:3]          Yes    Yes         Yes         
-
-
--------------------------------------------------------------------------------
-FSM Coverage for Module : uart_receiver
-Summary for FSM :: rstate
-            Total Covered Percent                         
-States      11    11      100.00  (Not included in score) 
-Transitions 23    13      56.52                           
-Sequences   0     0                                       
-
-State, Transition and Sequence Details for FSM :: rstate
--------------------------------------------------------------------------------
-states          Line No. Covered 
-sr_ca_lc_parity 362      Covered 
-sr_check_parity 369      Covered 
-sr_end_bit      332      Covered 
-sr_idle         279      Covered 
-sr_push         392      Covered 
-sr_rec_bit      322      Covered 
-sr_rec_parity   345      Covered 
-sr_rec_prepare  310      Covered 
-sr_rec_start    301      Covered 
-sr_rec_stop     348      Covered 
-sr_wait1        379      Covered 
-
-transitions                      Line No. Covered     
-sr_ca_lc_parity->sr_check_parity 369      Covered     
-sr_ca_lc_parity->sr_idle         279      Not Covered 
-sr_check_parity->sr_idle         279      Not Covered 
-sr_check_parity->sr_wait1        379      Covered     
-sr_end_bit->sr_idle              279      Not Covered 
-sr_end_bit->sr_rec_bit           353      Covered     
-sr_end_bit->sr_rec_parity        345      Covered     
-sr_end_bit->sr_rec_stop          348      Covered     
-sr_idle->sr_rec_start            301      Covered     
-sr_push->sr_idle                 279      Covered     
-sr_push->sr_rec_start            413      Not Covered 
-sr_rec_bit->sr_end_bit           332      Covered     
-sr_rec_bit->sr_idle              279      Not Covered 
-sr_rec_parity->sr_ca_lc_parity   362      Covered     
-sr_rec_parity->sr_idle           279      Not Covered 
-sr_rec_prepare->sr_idle          279      Not Covered 
-sr_rec_prepare->sr_rec_bit       322      Covered     
-sr_rec_start->sr_idle            279      Not Covered 
-sr_rec_start->sr_rec_prepare     310      Covered     
-sr_rec_stop->sr_idle             279      Not Covered 
-sr_rec_stop->sr_push             392      Covered     
-sr_wait1->sr_idle                279      Not Covered 
-sr_wait1->sr_rec_stop            383      Covered     
-
-
--------------------------------------------------------------------------------
-Branch Coverage for Module : uart_receiver
-         Line No. Total Covered Percent 
-Branches          61    50      81.97   
-IF       277      42    32      76.19   
-IF       424      2     2       100.00  
-CASE     440      9     8       88.89   
-IF       456      4     4       100.00  
-IF       472      4     4       100.00  
-
-
-277          if (wb_rst_i)
-             -1-  
-278          begin
-279             rstate 			<= #1 sr_idle;
-                ==>
-280        	  rbit_in 				<= #1 1'b0;
-281        	  rcounter16 			<= #1 0;
-282        	  rbit_counter 		<= #1 0;
-283        	  rparity_xor 		<= #1 1'b0;
-284        	  rframing_error 	<= #1 1'b0;
-285        	  rparity_error 		<= #1 1'b0;
-286        	  rparity 				<= #1 1'b0;
-287        	  rshift 				<= #1 0;
-288        	  rf_push 				<= #1 1'b0;
-289        	  rf_data_in 			<= #1 0;
-290          end
-291          else
-292          if (enable)
-             -2-  
-293          begin
-294        	case (rstate)
-           	-3-  
-295        	sr_idle : begin
-296        			rf_push 			  <= #1 1'b0;
-297        			rf_data_in 	  <= #1 0;
-298        			rcounter16 	  <= #1 4'b1110;
-299        			if (srx_pad_i==1'b0 & ~break_error)   // detected a pulse (start bit?)
-           			-4-  
-300        			begin
-301        				rstate 		  <= #1 sr_rec_start;
-           				==>
-302        			end
-           			MISSING_ELSE
-           			==>
-303        		end
-304        	sr_rec_start :	begin
-305          			rf_push 			  <= #1 1'b0;
-306        				if (rcounter16_eq_7)    // check the pulse
-           				-5-  
-307        					if (srx_pad_i==1'b1)   // no start bit
-           					-6-  
-           					MISSING_ELSE
-           					==>
-308        						rstate <= #1 sr_idle;
-           						==>
-309        					else            // start bit detected
-310        						rstate <= #1 sr_rec_prepare;
-           						==>
-311        				rcounter16 <= #1 rcounter16_minus_1;
-312        			end
-313        	sr_rec_prepare:begin
-314        				case (lcr[/*`UART_LC_BITS*/1:0])  // number of bits in a word
-           				-7-  
-315        				2'b00 : rbit_counter <= #1 3'b100;
-           				==>
-316        				2'b01 : rbit_counter <= #1 3'b101;
-           				==>
-317        				2'b10 : rbit_counter <= #1 3'b110;
-           				==>
-318        				2'b11 : rbit_counter <= #1 3'b111;
-           				==>
-           				MISSING_DEFAULT
-           				==>
-319        				endcase
-320        				if (rcounter16_eq_0)
-           				-8-  
-321        				begin
-322        					rstate		<= #1 sr_rec_bit;
-           					==>
-323        					rcounter16	<= #1 4'b1110;
-324        					rshift		<= #1 0;
-325        				end
-326        				else
-327        					rstate <= #1 sr_rec_prepare;
-           					==>
-328        				rcounter16 <= #1 rcounter16_minus_1;
-329        			end
-330        	sr_rec_bit :	begin
-331        				if (rcounter16_eq_0)
-           				-9-  
-332        					rstate <= #1 sr_end_bit;
-           					==>
-           					MISSING_ELSE
-           					==>
-333        				if (rcounter16_eq_7) // read the bit
-           				-10-  
-334        					case (lcr[/*`UART_LC_BITS*/1:0])  // number of bits in a word
-           					-11-  
-           					MISSING_ELSE
-           					==>
-335        					2'b00 : rshift[4:0]  <= #1 {srx_pad_i, rshift[4:1]};
-           					==>
-336        					2'b01 : rshift[5:0]  <= #1 {srx_pad_i, rshift[5:1]};
-           					==>
-337        					2'b10 : rshift[6:0]  <= #1 {srx_pad_i, rshift[6:1]};
-           					==>
-338        					2'b11 : rshift[7:0]  <= #1 {srx_pad_i, rshift[7:1]};
-           					==>
-           					MISSING_DEFAULT
-           					==>
-339        					endcase
-340        				rcounter16 <= #1 rcounter16_minus_1;
-341        			end
-342        	sr_end_bit :   begin
-343        				if (rbit_counter==3'b0) // no more bits in word
-           				-12-  
-344        					if (lcr[`UART_LC_PE]) // choose state based on parity
-           					-13-  
-345        						rstate <= #1 sr_rec_parity;
-           						==>
-346        					else
-347        					begin
-348        						rstate <= #1 sr_rec_stop;
-           						==>
-349        						rparity_error <= #1 1'b0;  // no parity - no error :)
-350        					end
-351        				else		// else we have more bits to read
-352        				begin
-353        					rstate <= #1 sr_rec_bit;
-           					==>
-354        					rbit_counter <= #1 rbit_counter - 1'b1;
-355        				end
-356        				rcounter16 <= #1 4'b1110;
-357        			end
-358        	sr_rec_parity: begin
-359        				if (rcounter16_eq_7)	// read the parity
-           				-14-  
-360        				begin
-361        					rparity <= #1 srx_pad_i;
-           					==>
-362        					rstate <= #1 sr_ca_lc_parity;
-363        				end
-           				MISSING_ELSE
-           				==>
-364        				rcounter16 <= #1 rcounter16_minus_1;
-365        			end
-366        	sr_ca_lc_parity : begin    // rcounter equals 6
-367        				rcounter16  <= #1 rcounter16_minus_1;
-           				==>
-368        				rparity_xor <= #1 ^{rshift,rparity}; // calculate parity on all incoming data
-369        				rstate      <= #1 sr_check_parity;
-370        			  end
-371        	sr_check_parity: begin	  // rcounter equals 5
-372        				case ({lcr[`UART_LC_EP],lcr[`UART_LC_SP]})
-           				-15-  
-373        					2'b00: rparity_error <= #1  rparity_xor == 0;  // no error if parity 1
-           					==>
-374        					2'b01: rparity_error <= #1 ~rparity;      // parity should sticked to 1
-           					==>
-375        					2'b10: rparity_error <= #1  rparity_xor == 1;   // error if parity is odd
-           					==>
-376        					2'b11: rparity_error <= #1  rparity;	  // parity should be sticked to 0
-           					==>
-           					MISSING_DEFAULT
-           					==>
-377        				endcase
-378        				rcounter16 <= #1 rcounter16_minus_1;
-379        				rstate <= #1 sr_wait1;
-380        			  end
-381        	sr_wait1 :	if (rcounter16_eq_0)
-           	          	-16-  
-382        			begin
-383        				rstate <= #1 sr_rec_stop;
-           				==>
-384        				rcounter16 <= #1 4'b1110;
-385        			end
-386        			else
-387        				rcounter16 <= #1 rcounter16_minus_1;
-           				==>
-388        	sr_rec_stop :	begin
-389        				if (rcounter16_eq_7)	// read the parity
-           				-17-  
-390        				begin
-391        					rframing_error <= #1 !srx_pad_i; // no framing error if input is 1 (stop bit)
-           					==>
-392        					rstate <= #1 sr_push;
-393        				end
-           				MISSING_ELSE
-           				==>
-394        				rcounter16 <= #1 rcounter16_minus_1;
-395        			end
-396        	sr_push :	begin
-397        ///////////////////////////////////////
-398        //				$display($time, ": received: %b", rf_data_in);
-399                if(srx_pad_i | break_error)
-                   -18-  
-400                  begin
-401                    if(break_error)
-                       -19-  
-402                		  rf_data_in 	<= #1 {8'b0, 3'b100}; // break input (empty character) to receiver FIFO
-                   		  ==>
-403                    else
-404                			rf_data_in  <= #1 {rshift, 1'b0, rparity_error, rframing_error};
-                   			==>
-405              		  rf_push 		  <= #1 1'b1;
-406            				rstate        <= #1 sr_idle;
-407                  end
-408                else if(~rframing_error)  // There's always a framing before break_error -> wait for break or srx_pad_i
-                        -20-  
-409                  begin
-410               			rf_data_in  <= #1 {rshift, 1'b0, rparity_error, rframing_error};
-                  			==>
-411              		  rf_push 		  <= #1 1'b1;
-412              			rcounter16 	  <= #1 4'b1110;
-413            				rstate 		  <= #1 sr_rec_start;
-414                  end
-                     MISSING_ELSE
-                     ==>
-415                              
-416        			end
-417        	default : rstate <= #1 sr_idle;
-           	==>
-418        	endcase
-419          end  // if (enable)
-             MISSING_ELSE
-             ==>
-
-Branches:
-
--1- -2- -3-              -4- -5- -6- -7-             -8- -9- -10- -11-            -12- -13- -14- -15-            -16- -17- -18- -19- -20- Status      
-1   -   -                -   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_idle          1   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_idle          0   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_start     -   1   1   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Not Covered 
-0   1   sr_rec_start     -   1   0   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_start     -   0   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_prepare   -   -   -   2'b00           -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_prepare   -   -   -   2'b01           -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_prepare   -   -   -   2'b10           -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_prepare   -   -   -   2'b11           -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_prepare   -   -   -   MISSING_DEFAULT -   -   -    -               -    -    -    -               -    -    -    -    -    Not Covered 
-0   1   sr_rec_prepare   -   -   -   -               1   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_prepare   -   -   -   -               0   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_bit       -   -   -   -               -   1   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_bit       -   -   -   -               -   0   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_bit       -   -   -   -               -   -   1    2'b00           -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_bit       -   -   -   -               -   -   1    2'b01           -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_bit       -   -   -   -               -   -   1    2'b10           -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_bit       -   -   -   -               -   -   1    2'b11           -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_bit       -   -   -   -               -   -   1    MISSING_DEFAULT -    -    -    -               -    -    -    -    -    Not Covered 
-0   1   sr_rec_bit       -   -   -   -               -   -   0    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_end_bit       -   -   -   -               -   -   -    -               1    1    -    -               -    -    -    -    -    Covered     
-0   1   sr_end_bit       -   -   -   -               -   -   -    -               1    0    -    -               -    -    -    -    -    Covered     
-0   1   sr_end_bit       -   -   -   -               -   -   -    -               0    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_rec_parity    -   -   -   -               -   -   -    -               -    -    1    -               -    -    -    -    -    Covered     
-0   1   sr_rec_parity    -   -   -   -               -   -   -    -               -    -    0    -               -    -    -    -    -    Covered     
-0   1   sr_ca_lc_parity  -   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-0   1   sr_check_parity  -   -   -   -               -   -   -    -               -    -    -    2'b00           -    -    -    -    -    Covered     
-0   1   sr_check_parity  -   -   -   -               -   -   -    -               -    -    -    2'b01           -    -    -    -    -    Not Covered 
-0   1   sr_check_parity  -   -   -   -               -   -   -    -               -    -    -    2'b10           -    -    -    -    -    Covered     
-0   1   sr_check_parity  -   -   -   -               -   -   -    -               -    -    -    2'b11           -    -    -    -    -    Not Covered 
-0   1   sr_check_parity  -   -   -   -               -   -   -    -               -    -    -    MISSING_DEFAULT -    -    -    -    -    Not Covered 
-0   1   sr_wait1         -   -   -   -               -   -   -    -               -    -    -    -               1    -    -    -    -    Covered     
-0   1   sr_wait1         -   -   -   -               -   -   -    -               -    -    -    -               0    -    -    -    -    Covered     
-0   1   sr_rec_stop      -   -   -   -               -   -   -    -               -    -    -    -               -    1    -    -    -    Covered     
-0   1   sr_rec_stop      -   -   -   -               -   -   -    -               -    -    -    -               -    0    -    -    -    Covered     
-0   1   sr_push          -   -   -   -               -   -   -    -               -    -    -    -               -    -    1    1    -    Not Covered 
-0   1   sr_push          -   -   -   -               -   -   -    -               -    -    -    -               -    -    1    0    -    Covered     
-0   1   sr_push          -   -   -   -               -   -   -    -               -    -    -    -               -    -    0    -    1    Not Covered 
-0   1   sr_push          -   -   -   -               -   -   -    -               -    -    -    -               -    -    0    -    0    Not Covered 
-0   1   default          -   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Not Covered 
-0   0   -                -   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
-
-
-424          if(wb_rst_i)
-             -1-  
-425            rf_push_q <= 0;
-               ==>
-426          else
-427            rf_push_q <= #1 rf_push;
-               ==>
-
-Branches:
-
--1- Status  
-1   Covered 
-0   Covered 
-
-
-440        	case (lcr[3:0])
-           	-1-  
-441        		4'b0000										: toc_value = 447; // 7 bits
-           		==>
-442        		4'b0100										: toc_value = 479; // 7.5 bits
-           		==>
-443        		4'b0001,	4'b1000							: toc_value = 511; // 8 bits
-           		==>
-444        		4'b1100										: toc_value = 543; // 8.5 bits
-           		==>
-445        		4'b0010, 4'b0101, 4'b1001				: toc_value = 575; // 9 bits
-           		==>
-446        		4'b0011, 4'b0110, 4'b1010, 4'b1101	: toc_value = 639; // 10 bits
-           		==>
-447        		4'b0111, 4'b1011, 4'b1110				: toc_value = 703; // 11 bits
-           		==>
-448        		4'b1111										: toc_value = 767; // 12 bits
-           		==>
-           		MISSING_DEFAULT
-           		==>
-
-Branches:
-
--1-                              Status      
-4'b0000                          Covered     
-4'b0100                          Covered     
-4'b1 4'b1000                     Covered     
-4'b1100                          Covered     
-4'b0010 4'b0101 4'b1001          Covered     
-4'b0011 4'b0110 4'b1010 4'b1101  Covered     
-4'b0111 4'b1011 4'b1110          Covered     
-4'b1111                          Covered     
-MISSING_DEFAULT                  Not Covered 
-
-
-456        	if (wb_rst_i)
-           	-1-  
-457        		counter_b <= #1 8'd159;
-           		==>
-458        	else
-459        	if (srx_pad_i)
-           	-2-  
-460        		counter_b <= #1 brc_value; // character time length - 1
-           		==>
-461        	else
-462        	if(enable & counter_b != 8'b0)            // only work on enable times  break not reached.
-           	-3-  
-463        		counter_b <= #1 counter_b - 1;  // decrement break counter
-           		==>
-           		MISSING_ELSE
-           		==>
-
-Branches:
-
--1- -2- -3- Status  
-1   -   -   Covered 
-0   1   -   Covered 
-0   0   1   Covered 
-0   0   0   Covered 
-
-
-472        	if (wb_rst_i)
-           	-1-  
-473        		counter_t <= #1 10'd639; // 10 bits for the default 8N1
-           		==>
-474        	else
-475        		if(rf_push_pulse || rf_pop || rf_count == 0) // counter is reset when RX FIFO is empty, accessed or above trigger level
-           		-2-  
-476        			counter_t <= #1 toc_value;
-           			==>
-477        		else
-478        		if (enable && counter_t != 10'b0)  // we don't want to underflow
-           		-3-  
-479        			counter_t <= #1 counter_t - 1;		
-           			==>
-           			MISSING_ELSE
-           			==>
-
-Branches:
-
--1- -2- -3- Status  
-1   -   -   Covered 
-0   1   -   Covered 
-0   0   1   Covered 
-0   0   0   Covered 
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : tb_top.dut.regs.receiver
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 82.33  90.99 100.00  82.17  56.52  81.97 --     
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 80.98  94.19 100.00  68.85  56.52  85.33 --     
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
- 82.33  90.99 100.00  82.17  56.52  81.97 --     uart_receiver 
-
-
-Parent : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 92.46  99.01  86.19  87.20 --      97.45 --     regs 
-
-
-Subtrees :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
- 85.66 100.00 --      56.98 --     100.00 --     fifo_rx 
+ 97.62 100.00 --     100.00 --      92.86 --     fifo_tx 
 
 
 
@@ -1881,16 +740,16 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : uart_wb
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 85.69 100.00 --      86.61  60.00  96.15 --     
+ 85.76 100.00 --      86.89  60.00  96.15 --     
 
 Source File(s) : 
 
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_wb.v
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_wb.v
 
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                    
- 85.69 100.00 --      86.61  60.00  96.15 --     tb_top.dut.wb_interface 
+ 85.76 100.00 --      86.89  60.00  96.15 --     tb_top.dut.wb_interface 
 
 
 
@@ -2014,15 +873,15 @@ ALWAYS            276       12       12   100.00
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : uart_wb
                 Total Covered Percent 
-Totals          25    20      80.00   
-Total Bits      366   317     86.61   
-Total Bits 0->1 183   158     86.34   
+Totals          25    21      84.00   
+Total Bits      366   318     86.89   
+Total Bits 0->1 183   159     86.89   
 Total Bits 1->0 183   159     86.89   
 
                               
-Ports          16  12  75.00  
-Port Bits      268 221 82.46  
-Port Bits 0->1 134 110 82.09  
+Ports          16  13  81.25  
+Port Bits      268 222 82.84  
+Port Bits 0->1 134 111 82.84  
 Port Bits 1->0 134 111 82.84  
 
                               
@@ -2034,7 +893,7 @@ Signal Bits 1->0 49 48 97.96
 Port Details
                   Toggle Toggle 1->0 Toggle 0->1 Direction 
 clk               Yes    Yes         Yes         INPUT     
-wb_rst_i          No     Yes         No          INPUT     
+wb_rst_i          Yes    Yes         Yes         INPUT     
 wb_we_i           Yes    Yes         Yes         INPUT     
 wb_stb_i          Yes    Yes         Yes         INPUT     
 wb_cyc_i          Yes    Yes         Yes         INPUT     
@@ -2268,25 +1127,25 @@ Module Instance : tb_top.dut.wb_interface
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 85.69 100.00 --      86.61  60.00  96.15 --     
+ 85.76 100.00 --      86.89  60.00  96.15 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 85.69 100.00 --      86.61  60.00  96.15 --     
+ 85.76 100.00 --      86.89  60.00  96.15 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
- 85.69 100.00 --      86.61  60.00  96.15 --     uart_wb 
+ 85.76 100.00 --      86.89  60.00  96.15 --     uart_wb 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 91.83 100.00 --      83.67 --     --     --     dut  
+ 93.72 100.00 --      87.44 --     --     --     dut  
 
 
 Subtrees :
@@ -2299,19 +1158,370 @@ no children
 -------------------------------------------------------------------------------
 Since this is the module's only instance, the coverage report is the same as for the module.
 ===============================================================================
-Module : uart_debug_if
+Module : uart_rfifo
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 89.61 100.00 --      68.82 --     100.00 --     
+ 90.94 100.00 --      72.82 --     100.00 --     
 
 Source File(s) : 
 
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_debug_if.v
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_rfifo.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                             
+ 90.94 100.00 --      72.82 --     100.00 --     tb_top.dut.regs.receiver.fifo_rx 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : uart_rfifo
+
+             Line No.   Total   Covered  Percent
+TOTAL                       59       59   100.00
+ALWAYS            208       53       53   100.00
+ALWAYS            279        6        6   100.00
+
+207                     begin
+208        1/1          	if (wb_rst_i)
+209                     	begin
+210        1/1          		top		<= #1 0;
+211        1/1          		bottom		<= #1 1'b0;
+212        1/1          		count		<= #1 0;
+213        1/1          		fifo[0] <= #1 0;
+214        1/1          		fifo[1] <= #1 0;
+215        1/1          		fifo[2] <= #1 0;
+216        1/1          		fifo[3] <= #1 0;
+217        1/1          		fifo[4] <= #1 0;
+218        1/1          		fifo[5] <= #1 0;
+219        1/1          		fifo[6] <= #1 0;
+220        1/1          		fifo[7] <= #1 0;
+221        1/1          		fifo[8] <= #1 0;
+222        1/1          		fifo[9] <= #1 0;
+223        1/1          		fifo[10] <= #1 0;
+224        1/1          		fifo[11] <= #1 0;
+225        1/1          		fifo[12] <= #1 0;
+226        1/1          		fifo[13] <= #1 0;
+227        1/1          		fifo[14] <= #1 0;
+228        1/1          		fifo[15] <= #1 0;
+229                     	end
+230                     	else
+231        1/1          	if (fifo_reset) begin
+232        1/1          		top		<= #1 0;
+233        1/1          		bottom		<= #1 1'b0;
+234        1/1          		count		<= #1 0;
+235        1/1          		fifo[0] <= #1 0;
+236        1/1          		fifo[1] <= #1 0;
+237        1/1          		fifo[2] <= #1 0;
+238        1/1          		fifo[3] <= #1 0;
+239        1/1          		fifo[4] <= #1 0;
+240        1/1          		fifo[5] <= #1 0;
+241        1/1          		fifo[6] <= #1 0;
+242        1/1          		fifo[7] <= #1 0;
+243        1/1          		fifo[8] <= #1 0;
+244        1/1          		fifo[9] <= #1 0;
+245        1/1          		fifo[10] <= #1 0;
+246        1/1          		fifo[11] <= #1 0;
+247        1/1          		fifo[12] <= #1 0;
+248        1/1          		fifo[13] <= #1 0;
+249        1/1          		fifo[14] <= #1 0;
+250        1/1          		fifo[15] <= #1 0;
+251                     	end
+252                       else
+253                     	begin
+254        1/1          		case ({push, pop})
+255        1/1          		2'b10 : if (count<fifo_depth)  // overrun condition
+256                     			begin
+257        1/1          				top       <= #1 top_plus_1;
+258        1/1          				fifo[top] <= #1 data_in[2:0];
+259        1/1          				count     <= #1 count + 1'b1;
+260                     			end
+                        MISSING_ELSE
+261        1/1          		2'b01 : if(count>0)
+262                     			begin
+263        1/1                  fifo[bottom] <= #1 0;
+264        1/1          				bottom   <= #1 bottom + 1'b1;
+265        1/1          				count	 <= #1 count - 1'b1;
+266                     			end
+                        MISSING_ELSE
+267                     		2'b11 : begin
+268        1/1          				bottom   <= #1 bottom + 1'b1;
+269        1/1          				top       <= #1 top_plus_1;
+270        1/1          				fifo[top] <= #1 data_in[2:0];
+271                     		        end
+272        1/1              default: ;
+273                     		endcase
+274                     	end
+275                     end   // always
+276                     
+277                     always @(posedge clk or posedge wb_rst_i) // synchronous FIFO
+278                     begin
+279        1/1            if (wb_rst_i)
+280        1/1              overrun   <= #1 1'b0;
+281                       else
+282        1/1            if(fifo_reset | reset_status) 
+283        1/1              overrun   <= #1 1'b0;
+284                       else
+285        1/1            if(push & ~pop & (count==fifo_depth))
+286        1/1              overrun   <= #1 1'b1;
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : uart_rfifo
+                Total Covered Percent 
+Totals          31    13      41.94   
+Total Bits      206   150     72.82   
+Total Bits 0->1 103   75      72.82   
+Total Bits 1->0 103   75      72.82   
+
+                            
+Ports          11 9  81.82  
+Port Bits      70 66 94.29  
+Port Bits 0->1 35 33 94.29  
+Port Bits 1->0 35 33 94.29  
+
+                               
+Signals          20  4  20.00  
+Signal Bits      136 84 61.76  
+Signal Bits 0->1 68  42 61.76  
+Signal Bits 1->0 68  42 61.76  
+
+Port Details
+               Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk            Yes    Yes         Yes         INPUT     
+wb_rst_i       Yes    Yes         Yes         INPUT     
+push           Yes    Yes         Yes         INPUT     
+pop            Yes    Yes         Yes         INPUT     
+data_in[1:0]   Yes    Yes         Yes         INPUT     
+data_in[2]     No     No          No          INPUT     
+data_in[10:3]  Yes    Yes         Yes         INPUT     
+fifo_reset     Yes    Yes         Yes         INPUT     
+reset_status   Yes    Yes         Yes         INPUT     
+data_out[1:0]  Yes    Yes         Yes         OUTPUT    
+data_out[2]    No     No          No          OUTPUT    
+data_out[10:3] Yes    Yes         Yes         OUTPUT    
+overrun        Yes    Yes         Yes         OUTPUT    
+count[4:0]     Yes    Yes         Yes         OUTPUT    
+error_bit      Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                Toggle Toggle 1->0 Toggle 0->1 
+data8_out[7:0]  Yes    Yes         Yes         
+top[3:0]        Yes    Yes         Yes         
+bottom[3:0]     Yes    Yes         Yes         
+top_plus_1[3:0] Yes    Yes         Yes         
+word0[1:0]      Yes    Yes         Yes         
+word0[2]        No     No          No          
+word1[1:0]      Yes    Yes         Yes         
+word1[2]        No     No          No          
+word2[1:0]      Yes    Yes         Yes         
+word2[2]        No     No          No          
+word3[1:0]      Yes    Yes         Yes         
+word3[2]        No     No          No          
+word4[1:0]      Yes    Yes         Yes         
+word4[2]        No     No          No          
+word5[1:0]      Yes    Yes         Yes         
+word5[2]        No     No          No          
+word6[1:0]      Yes    Yes         Yes         
+word6[2]        No     No          No          
+word7[1:0]      Yes    Yes         Yes         
+word7[2]        No     No          No          
+word8[0]        No     No          No          
+word8[1]        Yes    Yes         Yes         
+word8[2]        No     No          No          
+word9[0]        No     No          No          
+word9[1]        Yes    Yes         Yes         
+word9[2]        No     No          No          
+word10[1:0]     Yes    Yes         Yes         
+word10[2]       No     No          No          
+word11[1:0]     Yes    Yes         Yes         
+word11[2]       No     No          No          
+word12[2:0]     No     No          No          
+word13[2:0]     No     No          No          
+word14[2:0]     No     No          No          
+word15[2:0]     No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : uart_rfifo
+         Line No. Total Covered Percent 
+Branches          12    12      100.00  
+IF       208      8     8       100.00  
+IF       279      4     4       100.00  
+
+
+208        	if (wb_rst_i)
+           	-1-  
+209        	begin
+210        		top		<= #1 0;
+           		==>
+211        		bottom		<= #1 1'b0;
+212        		count		<= #1 0;
+213        		fifo[0] <= #1 0;
+214        		fifo[1] <= #1 0;
+215        		fifo[2] <= #1 0;
+216        		fifo[3] <= #1 0;
+217        		fifo[4] <= #1 0;
+218        		fifo[5] <= #1 0;
+219        		fifo[6] <= #1 0;
+220        		fifo[7] <= #1 0;
+221        		fifo[8] <= #1 0;
+222        		fifo[9] <= #1 0;
+223        		fifo[10] <= #1 0;
+224        		fifo[11] <= #1 0;
+225        		fifo[12] <= #1 0;
+226        		fifo[13] <= #1 0;
+227        		fifo[14] <= #1 0;
+228        		fifo[15] <= #1 0;
+229        	end
+230        	else
+231        	if (fifo_reset) begin
+           	-2-     
+232        		top		<= #1 0;
+           		==>
+233        		bottom		<= #1 1'b0;
+234        		count		<= #1 0;
+235        		fifo[0] <= #1 0;
+236        		fifo[1] <= #1 0;
+237        		fifo[2] <= #1 0;
+238        		fifo[3] <= #1 0;
+239        		fifo[4] <= #1 0;
+240        		fifo[5] <= #1 0;
+241        		fifo[6] <= #1 0;
+242        		fifo[7] <= #1 0;
+243        		fifo[8] <= #1 0;
+244        		fifo[9] <= #1 0;
+245        		fifo[10] <= #1 0;
+246        		fifo[11] <= #1 0;
+247        		fifo[12] <= #1 0;
+248        		fifo[13] <= #1 0;
+249        		fifo[14] <= #1 0;
+250        		fifo[15] <= #1 0;
+251        	end
+252          else
+253        	begin
+254        		case ({push, pop})
+           		-3-  
+255        		2'b10 : if (count<fifo_depth)  // overrun condition
+           		        -4-           
+256        			begin
+257        				top       <= #1 top_plus_1;
+           				==>
+258        				fifo[top] <= #1 data_in[2:0];
+259        				count     <= #1 count + 1'b1;
+260        			end
+           			MISSING_ELSE
+           			==>
+261        		2'b01 : if(count>0)
+           		        -5-  
+262        			begin
+263                fifo[bottom] <= #1 0;
+                   ==>
+264        				bottom   <= #1 bottom + 1'b1;
+265        				count	 <= #1 count - 1'b1;
+266        			end
+           			MISSING_ELSE
+           			==>
+267        		2'b11 : begin
+268        				bottom   <= #1 bottom + 1'b1;
+           				==>
+269        				top       <= #1 top_plus_1;
+270        				fifo[top] <= #1 data_in[2:0];
+271        		        end
+272            default: ;
+               ==>
+
+Branches:
+
+-1- -2- -3-     -4- -5- Status  
+1   -   -       -   -   Covered 
+0   1   -       -   -   Covered 
+0   0   2'b10   1   -   Covered 
+0   0   2'b10   0   -   Covered 
+0   0   2'b01   -   1   Covered 
+0   0   2'b01   -   0   Covered 
+0   0   2'b11   -   -   Covered 
+0   0   default -   -   Covered 
+
+
+279          if (wb_rst_i)
+             -1-  
+280            overrun   <= #1 1'b0;
+               ==>
+281          else
+282          if(fifo_reset | reset_status) 
+             -2-    
+283            overrun   <= #1 1'b0;
+               ==>
+284          else
+285          if(push & ~pop & (count==fifo_depth))
+             -3-                          
+286            overrun   <= #1 1'b1;
+               ==>
+               MISSING_ELSE
+               ==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   -   Covered 
+0   0   1   Covered 
+0   0   0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.regs.receiver.fifo_rx
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 90.94 100.00 --      72.82 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 92.76 100.00 --      78.29 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+ 90.94 100.00 --      72.82 --     100.00 --     uart_rfifo 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 93.53  96.40 100.00  88.70  95.65  86.89 --     receiver 
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME  
+100.00 100.00 --     100.00 --     100.00 --     rfifo 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : uart_debug_if
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 91.40 100.00 --      74.19 --     100.00 --     
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_debug_if.v
 
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME           
- 89.61 100.00 --      68.82 --     100.00 --     tb_top.dut.dbg 
+ 91.40 100.00 --      74.19 --     100.00 --     tb_top.dut.dbg 
 
 
 
@@ -2333,16 +1543,16 @@ ALWAYS            117        4        4   100.00
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : uart_debug_if
                 Total Covered Percent 
-Totals          13    7       53.85   
-Total Bits      186   128     68.82   
-Total Bits 0->1 93    64      68.82   
-Total Bits 1->0 93    64      68.82   
+Totals          13    9       69.23   
+Total Bits      186   138     74.19   
+Total Bits 0->1 93    69      74.19   
+Total Bits 1->0 93    69      74.19   
 
                               
-Ports          13  7   53.85  
-Port Bits      186 128 68.82  
-Port Bits 0->1 93  64  68.82  
-Port Bits 1->0 93  64  68.82  
+Ports          13  9   69.23  
+Port Bits      186 138 74.19  
+Port Bits 0->1 93  69  74.19  
+Port Bits 1->0 93  69  74.19  
 
 Port Details
                   Toggle Toggle 1->0 Toggle 0->1 Direction 
@@ -2359,18 +1569,15 @@ wb_dat32_o[23:22] Yes    Yes         Yes         OUTPUT
 wb_dat32_o[27:24] No     No          No          OUTPUT    
 wb_dat32_o[31:28] Yes    Yes         Yes         OUTPUT    
 ier[3:0]          Yes    Yes         Yes         INPUT     
-iir[2:0]          Yes    Yes         Yes         INPUT     
-iir[3]            No     No          No          INPUT     
+iir[3:0]          Yes    Yes         Yes         INPUT     
 fcr[1:0]          Yes    Yes         Yes         INPUT     
 mcr[4:0]          Yes    Yes         Yes         INPUT     
 lcr[5:0]          Yes    Yes         Yes         INPUT     
 lcr[6]            No     No          No          INPUT     
 lcr[7]            Yes    Yes         Yes         INPUT     
-msr[0]            Yes    Yes         Yes         INPUT     
-msr[2:1]          No     No          No          INPUT     
-msr[7:3]          Yes    Yes         Yes         INPUT     
-lsr[1:0]          Yes    Yes         Yes         INPUT     
-lsr[4:2]          No     No          No          INPUT     
+msr[7:0]          Yes    Yes         Yes         INPUT     
+lsr[3:0]          Yes    Yes         Yes         INPUT     
+lsr[4]            No     No          No          INPUT     
 lsr[7:5]          Yes    Yes         Yes         INPUT     
 rf_count[4:0]     Yes    Yes         Yes         INPUT     
 tf_count[4:0]     Yes    Yes         Yes         INPUT     
@@ -2412,25 +1619,25 @@ Module Instance : tb_top.dut.dbg
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 89.61 100.00 --      68.82 --     100.00 --     
+ 91.40 100.00 --      74.19 --     100.00 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 89.61 100.00 --      68.82 --     100.00 --     
+ 91.40 100.00 --      74.19 --     100.00 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
- 89.61 100.00 --      68.82 --     100.00 --     uart_debug_if 
+ 91.40 100.00 --      74.19 --     100.00 --     uart_debug_if 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 91.83 100.00 --      83.67 --     --     --     dut  
+ 93.72 100.00 --      87.44 --     --     --     dut  
 
 
 Subtrees :
@@ -2443,19 +1650,827 @@ no children
 -------------------------------------------------------------------------------
 Since this is the module's only instance, the coverage report is the same as for the module.
 ===============================================================================
-Module : uart_top
+Module : uart_receiver
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 91.83 100.00 --      83.67 --     --     --     
+ 93.53  96.40 100.00  88.70  95.65  86.89 --     
 
 Source File(s) : 
 
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_top.v
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_receiver.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                     
+ 93.53  96.40 100.00  88.70  95.65  86.89 --     tb_top.dut.regs.receiver 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : uart_receiver
+
+             Line No.   Total   Covered  Percent
+TOTAL                      111      107    96.40
+ALWAYS            277       87       83    95.40
+ALWAYS            424        3        3   100.00
+ALWAYS            440        9        9   100.00
+ALWAYS            456        6        6   100.00
+ALWAYS            472        6        6   100.00
+
+276                     begin
+277        1/1            if (wb_rst_i)
+278                       begin
+279        1/1               rstate 			<= #1 sr_idle;
+280        1/1          	  rbit_in 				<= #1 1'b0;
+281        1/1          	  rcounter16 			<= #1 0;
+282        1/1          	  rbit_counter 		<= #1 0;
+283        1/1          	  rparity_xor 		<= #1 1'b0;
+284        1/1          	  rframing_error 	<= #1 1'b0;
+285        1/1          	  rparity_error 		<= #1 1'b0;
+286        1/1          	  rparity 				<= #1 1'b0;
+287        1/1          	  rshift 				<= #1 0;
+288        1/1          	  rf_push 				<= #1 1'b0;
+289        1/1          	  rf_data_in 			<= #1 0;
+290                       end
+291                       else
+292        1/1            if (enable)
+293                       begin
+294        1/1          	case (rstate)
+295                     	sr_idle : begin
+296        1/1          			rf_push 			  <= #1 1'b0;
+297        1/1          			rf_data_in 	  <= #1 0;
+298        1/1          			rcounter16 	  <= #1 4'b1110;
+299        1/1          			if (srx_pad_i==1'b0 & ~break_error)   // detected a pulse (start bit?)
+300                     			begin
+301        1/1          				rstate 		  <= #1 sr_rec_start;
+302                     			end
+                        MISSING_ELSE
+303                     		end
+304                     	sr_rec_start :	begin
+305        1/1            			rf_push 			  <= #1 1'b0;
+306        1/1          				if (rcounter16_eq_7)    // check the pulse
+307        1/1          					if (srx_pad_i==1'b1)   // no start bit
+308        1/1          						rstate <= #1 sr_idle;
+309                     					else            // start bit detected
+310        1/1          						rstate <= #1 sr_rec_prepare;
+                        MISSING_ELSE
+311        1/1          				rcounter16 <= #1 rcounter16_minus_1;
+312                     			end
+313                     	sr_rec_prepare:begin
+314        1/1          				case (lcr[/*`UART_LC_BITS*/1:0])  // number of bits in a word
+315        1/1          				2'b00 : rbit_counter <= #1 3'b100;
+316        1/1          				2'b01 : rbit_counter <= #1 3'b101;
+317        1/1          				2'b10 : rbit_counter <= #1 3'b110;
+318        1/1          				2'b11 : rbit_counter <= #1 3'b111;
+                   ==>  MISSING_DEFAULT
+319                     				endcase
+320        1/1          				if (rcounter16_eq_0)
+321                     				begin
+322        1/1          					rstate		<= #1 sr_rec_bit;
+323        1/1          					rcounter16	<= #1 4'b1110;
+324        1/1          					rshift		<= #1 0;
+325                     				end
+326                     				else
+327        1/1          					rstate <= #1 sr_rec_prepare;
+328        1/1          				rcounter16 <= #1 rcounter16_minus_1;
+329                     			end
+330                     	sr_rec_bit :	begin
+331        1/1          				if (rcounter16_eq_0)
+332        1/1          					rstate <= #1 sr_end_bit;
+                        MISSING_ELSE
+333        1/1          				if (rcounter16_eq_7) // read the bit
+334        1/1          					case (lcr[/*`UART_LC_BITS*/1:0])  // number of bits in a word
+335        1/1          					2'b00 : rshift[4:0]  <= #1 {srx_pad_i, rshift[4:1]};
+336        1/1          					2'b01 : rshift[5:0]  <= #1 {srx_pad_i, rshift[5:1]};
+337        1/1          					2'b10 : rshift[6:0]  <= #1 {srx_pad_i, rshift[6:1]};
+338        1/1          					2'b11 : rshift[7:0]  <= #1 {srx_pad_i, rshift[7:1]};
+                   ==>  MISSING_DEFAULT
+                        MISSING_ELSE
+339                     					endcase
+340        1/1          				rcounter16 <= #1 rcounter16_minus_1;
+341                     			end
+342                     	sr_end_bit :   begin
+343        1/1          				if (rbit_counter==3'b0) // no more bits in word
+344        1/1          					if (lcr[`UART_LC_PE]) // choose state based on parity
+345        1/1          						rstate <= #1 sr_rec_parity;
+346                     					else
+347                     					begin
+348        1/1          						rstate <= #1 sr_rec_stop;
+349        1/1          						rparity_error <= #1 1'b0;  // no parity - no error :)
+350                     					end
+351                     				else		// else we have more bits to read
+352                     				begin
+353        1/1          					rstate <= #1 sr_rec_bit;
+354        1/1          					rbit_counter <= #1 rbit_counter - 1'b1;
+355                     				end
+356        1/1          				rcounter16 <= #1 4'b1110;
+357                     			end
+358                     	sr_rec_parity: begin
+359        1/1          				if (rcounter16_eq_7)	// read the parity
+360                     				begin
+361        1/1          					rparity <= #1 srx_pad_i;
+362        1/1          					rstate <= #1 sr_ca_lc_parity;
+363                     				end
+                        MISSING_ELSE
+364        1/1          				rcounter16 <= #1 rcounter16_minus_1;
+365                     			end
+366                     	sr_ca_lc_parity : begin    // rcounter equals 6
+367        1/1          				rcounter16  <= #1 rcounter16_minus_1;
+368        1/1          				rparity_xor <= #1 ^{rshift,rparity}; // calculate parity on all incoming data
+369        1/1          				rstate      <= #1 sr_check_parity;
+370                     			  end
+371                     	sr_check_parity: begin	  // rcounter equals 5
+372        1/1          				case ({lcr[`UART_LC_EP],lcr[`UART_LC_SP]})
+373        1/1          					2'b00: rparity_error <= #1  rparity_xor == 0;  // no error if parity 1
+374        0/1     ==>  					2'b01: rparity_error <= #1 ~rparity;      // parity should sticked to 1
+375        1/1          					2'b10: rparity_error <= #1  rparity_xor == 1;   // error if parity is odd
+376        0/1     ==>  					2'b11: rparity_error <= #1  rparity;	  // parity should be sticked to 0
+                   ==>  MISSING_DEFAULT
+377                     				endcase
+378        1/1          				rcounter16 <= #1 rcounter16_minus_1;
+379        1/1          				rstate <= #1 sr_wait1;
+380                     			  end
+381        1/1          	sr_wait1 :	if (rcounter16_eq_0)
+382                     			begin
+383        1/1          				rstate <= #1 sr_rec_stop;
+384        1/1          				rcounter16 <= #1 4'b1110;
+385                     			end
+386                     			else
+387        1/1          				rcounter16 <= #1 rcounter16_minus_1;
+388                     	sr_rec_stop :	begin
+389        1/1          				if (rcounter16_eq_7)	// read the parity
+390                     				begin
+391        1/1          					rframing_error <= #1 !srx_pad_i; // no framing error if input is 1 (stop bit)
+392        1/1          					rstate <= #1 sr_push;
+393                     				end
+                        MISSING_ELSE
+394        1/1          				rcounter16 <= #1 rcounter16_minus_1;
+395                     			end
+396                     	sr_push :	begin
+397                     ///////////////////////////////////////
+398                     //				$display($time, ": received: %b", rf_data_in);
+399        1/1                  if(srx_pad_i | break_error)
+400                               begin
+401        1/1                      if(break_error)
+402        0/1     ==>          		  rf_data_in 	<= #1 {8'b0, 3'b100}; // break input (empty character) to receiver FIFO
+403                                 else
+404        1/1                  			rf_data_in  <= #1 {rshift, 1'b0, rparity_error, rframing_error};
+405        1/1                		  rf_push 		  <= #1 1'b1;
+406        1/1              				rstate        <= #1 sr_idle;
+407                               end
+408        1/1                  else if(~rframing_error)  // There's always a framing before break_error -> wait for break or srx_pad_i
+409                               begin
+410        1/1                 			rf_data_in  <= #1 {rshift, 1'b0, rparity_error, rframing_error};
+411        1/1                		  rf_push 		  <= #1 1'b1;
+412        1/1                			rcounter16 	  <= #1 4'b1110;
+413        1/1              				rstate 		  <= #1 sr_rec_start;
+414                               end
+                        MISSING_ELSE
+415                                           
+416                     			end
+417        0/1     ==>  	default : rstate <= #1 sr_idle;
+418                     	endcase
+419                       end  // if (enable)
+                        MISSING_ELSE
+420                     end // always of receiver
+421                     
+422                     always @ (posedge clk or posedge wb_rst_i)
+423                     begin
+424        1/1            if(wb_rst_i)
+425        1/1              rf_push_q <= 0;
+426                       else
+427        1/1              rf_push_q <= #1 rf_push;
+428                     end
+429                     
+430                     assign rf_push_pulse = rf_push & ~rf_push_q;
+431                     
+432                       
+433                     //
+434                     // Break condition detection.
+435                     // Works in conjuction with the receiver state machine
+436                     
+437                     reg 	[9:0]	toc_value; // value to be set to timeout counter
+438                     
+439                     always @(lcr)
+440        1/1          	case (lcr[3:0])
+441        1/1          		4'b0000										: toc_value = 447; // 7 bits
+442        1/1          		4'b0100										: toc_value = 479; // 7.5 bits
+443        1/1          		4'b0001,	4'b1000							: toc_value = 511; // 8 bits
+444        1/1          		4'b1100										: toc_value = 543; // 8.5 bits
+445        1/1          		4'b0010, 4'b0101, 4'b1001				: toc_value = 575; // 9 bits
+446        1/1          		4'b0011, 4'b0110, 4'b1010, 4'b1101	: toc_value = 639; // 10 bits
+447        1/1          		4'b0111, 4'b1011, 4'b1110				: toc_value = 703; // 11 bits
+448        1/1          		4'b1111										: toc_value = 767; // 12 bits
+                   ==>  MISSING_DEFAULT
+449                     	endcase // case(lcr[3:0])
+450                     
+451                     wire [7:0] 	brc_value; // value to be set to break counter
+452                     assign 		brc_value = toc_value[9:2]; // the same as timeout but 1 insead of 4 character times
+453                     
+454                     always @(posedge clk or posedge wb_rst_i)
+455                     begin
+456        1/1          	if (wb_rst_i)
+457        1/1          		counter_b <= #1 8'd159;
+458                     	else
+459        1/1          	if (srx_pad_i)
+460        1/1          		counter_b <= #1 brc_value; // character time length - 1
+461                     	else
+462        1/1          	if(enable & counter_b != 8'b0)            // only work on enable times  break not reached.
+463        1/1          		counter_b <= #1 counter_b - 1;  // decrement break counter
+                        MISSING_ELSE
+464                     end // always of break condition detection
+465                     
+466                     ///
+467                     /// Timeout condition detection
+468                     reg	[9:0]	counter_t;	// counts the timeout condition clocks
+469                     
+470                     always @(posedge clk or posedge wb_rst_i)
+471                     begin
+472        1/1          	if (wb_rst_i)
+473        1/1          		counter_t <= #1 10'd639; // 10 bits for the default 8N1
+474                     	else
+475        1/1          		if(rf_push_pulse || rf_pop || rf_count == 0) // counter is reset when RX FIFO is empty, accessed or above trigger level
+476        1/1          			counter_t <= #1 toc_value;
+477                     		else
+478        1/1          		if (enable && counter_t != 10'b0)  // we don't want to underflow
+479        1/1          			counter_t <= #1 counter_t - 1;		
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : uart_receiver
+
+               Total   Covered  Percent
+Conditions          7        7   100.00
+Logical             7        7   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       475
+ EXPRESSION (rf_push_pulse || rf_pop || (rf_count == 5'b0))
+             ------1------    ---2--    ---------3--------
+
+-1- -2- -3- Status
+ 0   0   0  Covered
+ 0   0   1  Covered
+ 0   1   0  Covered
+ 1   0   0  Covered
+
+ LINE       478
+ EXPRESSION (enable && (counter_t != 10'b0))
+             ---1--    ----------2---------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : uart_receiver
+                Total Covered Percent 
+Totals          34    27      79.41   
+Total Bits      230   204     88.70   
+Total Bits 0->1 115   102     88.70   
+Total Bits 1->0 115   102     88.70   
+
+                            
+Ports          15 13 86.67  
+Port Bits      96 92 95.83  
+Port Bits 0->1 48 46 95.83  
+Port Bits 1->0 48 46 95.83  
+
+                                
+Signals          19  14  73.68  
+Signal Bits      134 112 83.58  
+Signal Bits 0->1 67  56  83.58  
+Signal Bits 1->0 67  56  83.58  
+
+Port Details
+                  Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk               Yes    Yes         Yes         INPUT     
+wb_rst_i          Yes    Yes         Yes         INPUT     
+lcr[5:0]          Yes    Yes         Yes         INPUT     
+lcr[6]            No     No          No          INPUT     
+lcr[7]            Yes    Yes         Yes         INPUT     
+rf_pop            Yes    Yes         Yes         INPUT     
+srx_pad_i         Yes    Yes         Yes         INPUT     
+enable            Yes    Yes         Yes         INPUT     
+rx_reset          Yes    Yes         Yes         INPUT     
+lsr_mask          Yes    Yes         Yes         INPUT     
+counter_t[9:0]    Yes    Yes         Yes         OUTPUT    
+rf_count[4:0]     Yes    Yes         Yes         OUTPUT    
+rf_data_out[1:0]  Yes    Yes         Yes         OUTPUT    
+rf_data_out[2]    No     No          No          OUTPUT    
+rf_data_out[10:3] Yes    Yes         Yes         OUTPUT    
+rf_overrun        Yes    Yes         Yes         OUTPUT    
+rf_error_bit      Yes    Yes         Yes         OUTPUT    
+rstate[3:0]       Yes    Yes         Yes         OUTPUT    
+rf_push_pulse     Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                        Toggle Toggle 1->0 Toggle 0->1 
+rcounter16[3:0]         Yes    Yes         Yes         
+rbit_counter[2:0]       Yes    Yes         Yes         
+rshift[7:0]             Yes    Yes         Yes         
+rparity                 Yes    Yes         Yes         
+rparity_error           Yes    Yes         Yes         
+rframing_error          Yes    Yes         Yes         
+rbit_in                 No     No          No          
+rparity_xor             Yes    Yes         Yes         
+counter_b[7:0]          Yes    Yes         Yes         
+rf_push_q               Yes    Yes         Yes         
+rf_data_in[1:0]         Yes    Yes         Yes         
+rf_data_in[2]           No     No          No          
+rf_data_in[10:3]        Yes    Yes         Yes         
+rf_push                 Yes    Yes         Yes         
+break_error             No     No          No          
+rcounter16_eq_7         Yes    Yes         Yes         
+rcounter16_eq_0         Yes    Yes         Yes         
+rcounter16_eq_1         Yes    Yes         Yes         
+rcounter16_minus_1[3:0] Yes    Yes         Yes         
+toc_value[4:0]          No     No          No          
+toc_value[9:5]          Yes    Yes         Yes         
+brc_value[2:0]          No     No          No          
+brc_value[7:3]          Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+FSM Coverage for Module : uart_receiver
+Summary for FSM :: rstate
+            Total Covered Percent                         
+States      11    11      100.00  (Not included in score) 
+Transitions 23    22      95.65                           
+Sequences   0     0                                       
+
+State, Transition and Sequence Details for FSM :: rstate
+-------------------------------------------------------------------------------
+states          Line No. Covered 
+sr_ca_lc_parity 362      Covered 
+sr_check_parity 369      Covered 
+sr_end_bit      332      Covered 
+sr_idle         279      Covered 
+sr_push         392      Covered 
+sr_rec_bit      322      Covered 
+sr_rec_parity   345      Covered 
+sr_rec_prepare  310      Covered 
+sr_rec_start    301      Covered 
+sr_rec_stop     348      Covered 
+sr_wait1        379      Covered 
+
+transitions                      Line No. Covered     
+sr_ca_lc_parity->sr_check_parity 369      Covered     
+sr_ca_lc_parity->sr_idle         279      Not Covered 
+sr_check_parity->sr_idle         279      Covered     
+sr_check_parity->sr_wait1        379      Covered     
+sr_end_bit->sr_idle              279      Covered     
+sr_end_bit->sr_rec_bit           353      Covered     
+sr_end_bit->sr_rec_parity        345      Covered     
+sr_end_bit->sr_rec_stop          348      Covered     
+sr_idle->sr_rec_start            301      Covered     
+sr_push->sr_idle                 279      Covered     
+sr_push->sr_rec_start            413      Covered     
+sr_rec_bit->sr_end_bit           332      Covered     
+sr_rec_bit->sr_idle              279      Covered     
+sr_rec_parity->sr_ca_lc_parity   362      Covered     
+sr_rec_parity->sr_idle           279      Covered     
+sr_rec_prepare->sr_idle          279      Covered     
+sr_rec_prepare->sr_rec_bit       322      Covered     
+sr_rec_start->sr_idle            279      Covered     
+sr_rec_start->sr_rec_prepare     310      Covered     
+sr_rec_stop->sr_idle             279      Covered     
+sr_rec_stop->sr_push             392      Covered     
+sr_wait1->sr_idle                279      Covered     
+sr_wait1->sr_rec_stop            383      Covered     
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : uart_receiver
+         Line No. Total Covered Percent 
+Branches          61    53      86.89   
+IF       277      42    35      83.33   
+IF       424      2     2       100.00  
+CASE     440      9     8       88.89   
+IF       456      4     4       100.00  
+IF       472      4     4       100.00  
+
+
+277          if (wb_rst_i)
+             -1-  
+278          begin
+279             rstate 			<= #1 sr_idle;
+                ==>
+280        	  rbit_in 				<= #1 1'b0;
+281        	  rcounter16 			<= #1 0;
+282        	  rbit_counter 		<= #1 0;
+283        	  rparity_xor 		<= #1 1'b0;
+284        	  rframing_error 	<= #1 1'b0;
+285        	  rparity_error 		<= #1 1'b0;
+286        	  rparity 				<= #1 1'b0;
+287        	  rshift 				<= #1 0;
+288        	  rf_push 				<= #1 1'b0;
+289        	  rf_data_in 			<= #1 0;
+290          end
+291          else
+292          if (enable)
+             -2-  
+293          begin
+294        	case (rstate)
+           	-3-  
+295        	sr_idle : begin
+296        			rf_push 			  <= #1 1'b0;
+297        			rf_data_in 	  <= #1 0;
+298        			rcounter16 	  <= #1 4'b1110;
+299        			if (srx_pad_i==1'b0 & ~break_error)   // detected a pulse (start bit?)
+           			-4-  
+300        			begin
+301        				rstate 		  <= #1 sr_rec_start;
+           				==>
+302        			end
+           			MISSING_ELSE
+           			==>
+303        		end
+304        	sr_rec_start :	begin
+305          			rf_push 			  <= #1 1'b0;
+306        				if (rcounter16_eq_7)    // check the pulse
+           				-5-  
+307        					if (srx_pad_i==1'b1)   // no start bit
+           					-6-  
+           					MISSING_ELSE
+           					==>
+308        						rstate <= #1 sr_idle;
+           						==>
+309        					else            // start bit detected
+310        						rstate <= #1 sr_rec_prepare;
+           						==>
+311        				rcounter16 <= #1 rcounter16_minus_1;
+312        			end
+313        	sr_rec_prepare:begin
+314        				case (lcr[/*`UART_LC_BITS*/1:0])  // number of bits in a word
+           				-7-  
+315        				2'b00 : rbit_counter <= #1 3'b100;
+           				==>
+316        				2'b01 : rbit_counter <= #1 3'b101;
+           				==>
+317        				2'b10 : rbit_counter <= #1 3'b110;
+           				==>
+318        				2'b11 : rbit_counter <= #1 3'b111;
+           				==>
+           				MISSING_DEFAULT
+           				==>
+319        				endcase
+320        				if (rcounter16_eq_0)
+           				-8-  
+321        				begin
+322        					rstate		<= #1 sr_rec_bit;
+           					==>
+323        					rcounter16	<= #1 4'b1110;
+324        					rshift		<= #1 0;
+325        				end
+326        				else
+327        					rstate <= #1 sr_rec_prepare;
+           					==>
+328        				rcounter16 <= #1 rcounter16_minus_1;
+329        			end
+330        	sr_rec_bit :	begin
+331        				if (rcounter16_eq_0)
+           				-9-  
+332        					rstate <= #1 sr_end_bit;
+           					==>
+           					MISSING_ELSE
+           					==>
+333        				if (rcounter16_eq_7) // read the bit
+           				-10-  
+334        					case (lcr[/*`UART_LC_BITS*/1:0])  // number of bits in a word
+           					-11-  
+           					MISSING_ELSE
+           					==>
+335        					2'b00 : rshift[4:0]  <= #1 {srx_pad_i, rshift[4:1]};
+           					==>
+336        					2'b01 : rshift[5:0]  <= #1 {srx_pad_i, rshift[5:1]};
+           					==>
+337        					2'b10 : rshift[6:0]  <= #1 {srx_pad_i, rshift[6:1]};
+           					==>
+338        					2'b11 : rshift[7:0]  <= #1 {srx_pad_i, rshift[7:1]};
+           					==>
+           					MISSING_DEFAULT
+           					==>
+339        					endcase
+340        				rcounter16 <= #1 rcounter16_minus_1;
+341        			end
+342        	sr_end_bit :   begin
+343        				if (rbit_counter==3'b0) // no more bits in word
+           				-12-  
+344        					if (lcr[`UART_LC_PE]) // choose state based on parity
+           					-13-  
+345        						rstate <= #1 sr_rec_parity;
+           						==>
+346        					else
+347        					begin
+348        						rstate <= #1 sr_rec_stop;
+           						==>
+349        						rparity_error <= #1 1'b0;  // no parity - no error :)
+350        					end
+351        				else		// else we have more bits to read
+352        				begin
+353        					rstate <= #1 sr_rec_bit;
+           					==>
+354        					rbit_counter <= #1 rbit_counter - 1'b1;
+355        				end
+356        				rcounter16 <= #1 4'b1110;
+357        			end
+358        	sr_rec_parity: begin
+359        				if (rcounter16_eq_7)	// read the parity
+           				-14-  
+360        				begin
+361        					rparity <= #1 srx_pad_i;
+           					==>
+362        					rstate <= #1 sr_ca_lc_parity;
+363        				end
+           				MISSING_ELSE
+           				==>
+364        				rcounter16 <= #1 rcounter16_minus_1;
+365        			end
+366        	sr_ca_lc_parity : begin    // rcounter equals 6
+367        				rcounter16  <= #1 rcounter16_minus_1;
+           				==>
+368        				rparity_xor <= #1 ^{rshift,rparity}; // calculate parity on all incoming data
+369        				rstate      <= #1 sr_check_parity;
+370        			  end
+371        	sr_check_parity: begin	  // rcounter equals 5
+372        				case ({lcr[`UART_LC_EP],lcr[`UART_LC_SP]})
+           				-15-  
+373        					2'b00: rparity_error <= #1  rparity_xor == 0;  // no error if parity 1
+           					==>
+374        					2'b01: rparity_error <= #1 ~rparity;      // parity should sticked to 1
+           					==>
+375        					2'b10: rparity_error <= #1  rparity_xor == 1;   // error if parity is odd
+           					==>
+376        					2'b11: rparity_error <= #1  rparity;	  // parity should be sticked to 0
+           					==>
+           					MISSING_DEFAULT
+           					==>
+377        				endcase
+378        				rcounter16 <= #1 rcounter16_minus_1;
+379        				rstate <= #1 sr_wait1;
+380        			  end
+381        	sr_wait1 :	if (rcounter16_eq_0)
+           	          	-16-  
+382        			begin
+383        				rstate <= #1 sr_rec_stop;
+           				==>
+384        				rcounter16 <= #1 4'b1110;
+385        			end
+386        			else
+387        				rcounter16 <= #1 rcounter16_minus_1;
+           				==>
+388        	sr_rec_stop :	begin
+389        				if (rcounter16_eq_7)	// read the parity
+           				-17-  
+390        				begin
+391        					rframing_error <= #1 !srx_pad_i; // no framing error if input is 1 (stop bit)
+           					==>
+392        					rstate <= #1 sr_push;
+393        				end
+           				MISSING_ELSE
+           				==>
+394        				rcounter16 <= #1 rcounter16_minus_1;
+395        			end
+396        	sr_push :	begin
+397        ///////////////////////////////////////
+398        //				$display($time, ": received: %b", rf_data_in);
+399                if(srx_pad_i | break_error)
+                   -18-  
+400                  begin
+401                    if(break_error)
+                       -19-  
+402                		  rf_data_in 	<= #1 {8'b0, 3'b100}; // break input (empty character) to receiver FIFO
+                   		  ==>
+403                    else
+404                			rf_data_in  <= #1 {rshift, 1'b0, rparity_error, rframing_error};
+                   			==>
+405              		  rf_push 		  <= #1 1'b1;
+406            				rstate        <= #1 sr_idle;
+407                  end
+408                else if(~rframing_error)  // There's always a framing before break_error -> wait for break or srx_pad_i
+                        -20-  
+409                  begin
+410               			rf_data_in  <= #1 {rshift, 1'b0, rparity_error, rframing_error};
+                  			==>
+411              		  rf_push 		  <= #1 1'b1;
+412              			rcounter16 	  <= #1 4'b1110;
+413            				rstate 		  <= #1 sr_rec_start;
+414                  end
+                     MISSING_ELSE
+                     ==>
+415                              
+416        			end
+417        	default : rstate <= #1 sr_idle;
+           	==>
+418        	endcase
+419          end  // if (enable)
+             MISSING_ELSE
+             ==>
+
+Branches:
+
+-1- -2- -3-              -4- -5- -6- -7-             -8- -9- -10- -11-            -12- -13- -14- -15-            -16- -17- -18- -19- -20- Status      
+1   -   -                -   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_idle          1   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_idle          0   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_start     -   1   1   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_start     -   1   0   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_start     -   0   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_prepare   -   -   -   2'b00           -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_prepare   -   -   -   2'b01           -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_prepare   -   -   -   2'b10           -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_prepare   -   -   -   2'b11           -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_prepare   -   -   -   MISSING_DEFAULT -   -   -    -               -    -    -    -               -    -    -    -    -    Not Covered 
+0   1   sr_rec_prepare   -   -   -   -               1   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_prepare   -   -   -   -               0   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_bit       -   -   -   -               -   1   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_bit       -   -   -   -               -   0   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_bit       -   -   -   -               -   -   1    2'b00           -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_bit       -   -   -   -               -   -   1    2'b01           -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_bit       -   -   -   -               -   -   1    2'b10           -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_bit       -   -   -   -               -   -   1    2'b11           -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_bit       -   -   -   -               -   -   1    MISSING_DEFAULT -    -    -    -               -    -    -    -    -    Not Covered 
+0   1   sr_rec_bit       -   -   -   -               -   -   0    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_end_bit       -   -   -   -               -   -   -    -               1    1    -    -               -    -    -    -    -    Covered     
+0   1   sr_end_bit       -   -   -   -               -   -   -    -               1    0    -    -               -    -    -    -    -    Covered     
+0   1   sr_end_bit       -   -   -   -               -   -   -    -               0    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_rec_parity    -   -   -   -               -   -   -    -               -    -    1    -               -    -    -    -    -    Covered     
+0   1   sr_rec_parity    -   -   -   -               -   -   -    -               -    -    0    -               -    -    -    -    -    Covered     
+0   1   sr_ca_lc_parity  -   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+0   1   sr_check_parity  -   -   -   -               -   -   -    -               -    -    -    2'b00           -    -    -    -    -    Covered     
+0   1   sr_check_parity  -   -   -   -               -   -   -    -               -    -    -    2'b01           -    -    -    -    -    Not Covered 
+0   1   sr_check_parity  -   -   -   -               -   -   -    -               -    -    -    2'b10           -    -    -    -    -    Covered     
+0   1   sr_check_parity  -   -   -   -               -   -   -    -               -    -    -    2'b11           -    -    -    -    -    Not Covered 
+0   1   sr_check_parity  -   -   -   -               -   -   -    -               -    -    -    MISSING_DEFAULT -    -    -    -    -    Not Covered 
+0   1   sr_wait1         -   -   -   -               -   -   -    -               -    -    -    -               1    -    -    -    -    Covered     
+0   1   sr_wait1         -   -   -   -               -   -   -    -               -    -    -    -               0    -    -    -    -    Covered     
+0   1   sr_rec_stop      -   -   -   -               -   -   -    -               -    -    -    -               -    1    -    -    -    Covered     
+0   1   sr_rec_stop      -   -   -   -               -   -   -    -               -    -    -    -               -    0    -    -    -    Covered     
+0   1   sr_push          -   -   -   -               -   -   -    -               -    -    -    -               -    -    1    1    -    Not Covered 
+0   1   sr_push          -   -   -   -               -   -   -    -               -    -    -    -               -    -    1    0    -    Covered     
+0   1   sr_push          -   -   -   -               -   -   -    -               -    -    -    -               -    -    0    -    1    Covered     
+0   1   sr_push          -   -   -   -               -   -   -    -               -    -    -    -               -    -    0    -    0    Covered     
+0   1   default          -   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Not Covered 
+0   0   -                -   -   -   -               -   -   -    -               -    -    -    -               -    -    -    -    -    Covered     
+
+
+424          if(wb_rst_i)
+             -1-  
+425            rf_push_q <= 0;
+               ==>
+426          else
+427            rf_push_q <= #1 rf_push;
+               ==>
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+440        	case (lcr[3:0])
+           	-1-  
+441        		4'b0000										: toc_value = 447; // 7 bits
+           		==>
+442        		4'b0100										: toc_value = 479; // 7.5 bits
+           		==>
+443        		4'b0001,	4'b1000							: toc_value = 511; // 8 bits
+           		==>
+444        		4'b1100										: toc_value = 543; // 8.5 bits
+           		==>
+445        		4'b0010, 4'b0101, 4'b1001				: toc_value = 575; // 9 bits
+           		==>
+446        		4'b0011, 4'b0110, 4'b1010, 4'b1101	: toc_value = 639; // 10 bits
+           		==>
+447        		4'b0111, 4'b1011, 4'b1110				: toc_value = 703; // 11 bits
+           		==>
+448        		4'b1111										: toc_value = 767; // 12 bits
+           		==>
+           		MISSING_DEFAULT
+           		==>
+
+Branches:
+
+-1-                              Status      
+4'b0000                          Covered     
+4'b0100                          Covered     
+4'b1 4'b1000                     Covered     
+4'b1100                          Covered     
+4'b0010 4'b0101 4'b1001          Covered     
+4'b0011 4'b0110 4'b1010 4'b1101  Covered     
+4'b0111 4'b1011 4'b1110          Covered     
+4'b1111                          Covered     
+MISSING_DEFAULT                  Not Covered 
+
+
+456        	if (wb_rst_i)
+           	-1-  
+457        		counter_b <= #1 8'd159;
+           		==>
+458        	else
+459        	if (srx_pad_i)
+           	-2-  
+460        		counter_b <= #1 brc_value; // character time length - 1
+           		==>
+461        	else
+462        	if(enable & counter_b != 8'b0)            // only work on enable times  break not reached.
+           	-3-  
+463        		counter_b <= #1 counter_b - 1;  // decrement break counter
+           		==>
+           		MISSING_ELSE
+           		==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   -   Covered 
+0   0   1   Covered 
+0   0   0   Covered 
+
+
+472        	if (wb_rst_i)
+           	-1-  
+473        		counter_t <= #1 10'd639; // 10 bits for the default 8N1
+           		==>
+474        	else
+475        		if(rf_push_pulse || rf_pop || rf_count == 0) // counter is reset when RX FIFO is empty, accessed or above trigger level
+           		-2-  
+476        			counter_t <= #1 toc_value;
+           			==>
+477        		else
+478        		if (enable && counter_t != 10'b0)  // we don't want to underflow
+           		-3-  
+479        			counter_t <= #1 counter_t - 1;		
+           			==>
+           			MISSING_ELSE
+           			==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   -   Covered 
+0   0   1   Covered 
+0   0   0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.regs.receiver
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.53  96.40 100.00  88.70  95.65  86.89 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.17  97.67 100.00  83.20  95.65  89.33 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
+ 93.53  96.40 100.00  88.70  95.65  86.89 --     uart_receiver 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 96.79 100.00  92.38  96.06 --      98.73 --     regs 
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
+ 92.76 100.00 --      78.29 --     100.00 --     fifo_rx 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : uart_top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.72 100.00 --      87.44 --     --     --     
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_top.v
 
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
- 91.83 100.00 --      83.67 --     --     --     tb_top.dut 
+ 93.72 100.00 --      87.44 --     --     --     tb_top.dut 
 
 
 
@@ -2477,27 +2492,27 @@ INITIAL           329        2        2   100.00
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : uart_top
                 Total Covered Percent 
-Totals          36    26      72.22   
-Total Bits      398   333     83.67   
-Total Bits 0->1 199   166     83.42   
-Total Bits 1->0 199   167     83.92   
+Totals          36    31      86.11   
+Total Bits      398   348     87.44   
+Total Bits 0->1 199   174     87.44   
+Total Bits 1->0 199   174     87.44   
 
                               
-Ports          19  15  78.95  
-Port Bits      176 169 96.02  
-Port Bits 0->1 88  84  95.45  
-Port Bits 1->0 88  85  96.59  
+Ports          19  18  94.74  
+Port Bits      176 174 98.86  
+Port Bits 0->1 88  87  98.86  
+Port Bits 1->0 88  87  98.86  
 
                                 
-Signals          17  11  64.71  
-Signal Bits      222 164 73.87  
-Signal Bits 0->1 111 82  73.87  
-Signal Bits 1->0 111 82  73.87  
+Signals          17  13  76.47  
+Signal Bits      222 174 78.38  
+Signal Bits 0->1 111 87  78.38  
+Signal Bits 1->0 111 87  78.38  
 
 Port Details
                Toggle Toggle 1->0 Toggle 0->1 Direction 
 wb_clk_i       Yes    Yes         Yes         INPUT     
-wb_rst_i       No     Yes         No          INPUT     
+wb_rst_i       Yes    Yes         Yes         INPUT     
 wb_adr_i[3:0]  Yes    Yes         Yes         INPUT     
 wb_adr_i[4]    No     No          No          INPUT     
 wb_dat_i[31:0] Yes    Yes         Yes         INPUT     
@@ -2513,8 +2528,8 @@ stx_pad_o      Yes    Yes         Yes         OUTPUT
 rts_pad_o      Yes    Yes         Yes         OUTPUT    
 cts_pad_i      Yes    Yes         Yes         INPUT     
 dtr_pad_o      Yes    Yes         Yes         OUTPUT    
-dsr_pad_i      No     No          No          INPUT     
-ri_pad_i       No     No          No          INPUT     
+dsr_pad_i      Yes    Yes         Yes         INPUT     
+ri_pad_i       Yes    Yes         Yes         INPUT     
 dcd_pad_i      Yes    Yes         Yes         INPUT     
 
 Signal Details
@@ -2536,18 +2551,15 @@ wb_adr_int[4]     No     No          No
 we_o              Yes    Yes         Yes         
 re_o              Yes    Yes         Yes         
 ier[3:0]          Yes    Yes         Yes         
-iir[2:0]          Yes    Yes         Yes         
-iir[3]            No     No          No          
+iir[3:0]          Yes    Yes         Yes         
 fcr[1:0]          Yes    Yes         Yes         
 mcr[4:0]          Yes    Yes         Yes         
 lcr[5:0]          Yes    Yes         Yes         
 lcr[6]            No     No          No          
 lcr[7]            Yes    Yes         Yes         
-msr[0]            Yes    Yes         Yes         
-msr[2:1]          No     No          No          
-msr[7:3]          Yes    Yes         Yes         
-lsr[1:0]          Yes    Yes         Yes         
-lsr[4:2]          No     No          No          
+msr[7:0]          Yes    Yes         Yes         
+lsr[3:0]          Yes    Yes         Yes         
+lsr[4]            No     No          No          
 lsr[7:5]          Yes    Yes         Yes         
 rf_count[4:0]     Yes    Yes         Yes         
 tf_count[4:0]     Yes    Yes         Yes         
@@ -2563,19 +2575,19 @@ Module Instance : tb_top.dut
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 91.83 100.00 --      83.67 --     --     --     
+ 93.72 100.00 --      87.44 --     --     --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 85.72  97.20  87.10  83.65  58.97  92.38  95.00 
+ 93.62  98.60  92.34  89.56  92.31  93.90  95.00 
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
- 91.83 100.00 --      83.67 --     --     --     uart_top 
+ 93.72 100.00 --      87.44 --     --     --     uart_top 
 
 
 Parent : 
@@ -2587,10 +2599,10 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME         
- 89.61 100.00 --      68.82 --     100.00 --     dbg          
- 83.13  96.69  86.30  82.29  58.82  91.55 --     regs         
- 96.94 100.00  93.10  96.59 --     100.00  95.00 u_uart_sva   
- 85.69 100.00 --      86.61  60.00  96.15 --     wb_interface 
+ 91.40 100.00 --      74.19 --     100.00 --     dbg          
+ 94.50  98.34  92.24  91.54  97.06  93.31 --     regs         
+ 97.17 100.00  93.10  97.73 --     100.00  95.00 u_uart_sva   
+ 85.76 100.00 --      86.89  60.00  96.15 --     wb_interface 
 
 
 
@@ -2600,16 +2612,16 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : uart_regs
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 92.46  99.01  86.19  87.20 --      97.45 --     
+ 96.79 100.00  92.38  96.06 --      98.73 --     
 
 Source File(s) : 
 
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_regs.v
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_regs.v
 
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
- 92.46  99.01  86.19  87.20 --      97.45 --     tb_top.dut.regs 
+ 96.79 100.00  92.38  96.06 --      98.73 --     tb_top.dut.regs 
 
 
 
@@ -2617,7 +2629,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Line Coverage for Module : uart_regs
 
              Line No.   Total   Covered  Percent
-TOTAL                      202      200    99.01
+TOTAL                      202      202   100.00
 ALWAYS            407        9        9   100.00
 ALWAYS            423        6        6   100.00
 ALWAYS            448        3        3   100.00
@@ -2661,7 +2673,7 @@ ALWAYS            819        3        3   100.00
 ALWAYS            826        3        3   100.00
 ALWAYS            833        3        3   100.00
 ALWAYS            843        3        3   100.00
-ALWAYS            859       19       17    89.47
+ALWAYS            859       19       19   100.00
 
 406                     begin
 407        1/1          	case (wb_addr_i)
@@ -3140,8 +3152,8 @@ ALWAYS            859       19       17    89.47
 871                     	end
 872        1/1          	else if (ti_int_pnd)
 873                     	begin
-874        0/1     ==>  		iir[`UART_II_II] <= #1 `UART_II_TI;
-875        0/1     ==>  		iir[`UART_II_IP] <= #1 1'b0;
+874        1/1          		iir[`UART_II_II] <= #1 `UART_II_TI;
+875        1/1          		iir[`UART_II_IP] <= #1 1'b0;
 876                     	end
 877        1/1          	else if (thre_int_pnd)
 878                     	begin
@@ -3161,8 +3173,8 @@ ALWAYS            859       19       17    89.47
 Cond Coverage for Module : uart_regs
 
                Total   Covered  Percent
-Conditions        210      181    86.19
-Logical           210      181    86.19
+Conditions        210      194    92.38
+Logical           210      194    92.38
 Non-Logical         0        0
 Event               0        0
 
@@ -3278,7 +3290,7 @@ Event               0        0
 -1- -2- -3- Status
  0   1   1  Covered
  1   0   1  Covered
- 1   1   0  Not Covered
+ 1   1   0  Covered
  1   1   1  Covered
 
  LINE       611
@@ -3339,8 +3351,8 @@ Event               0        0
 
 -1- -2- Status
  0   0  Covered
- 0   1  Not Covered
- 1   0  Not Covered
+ 0   1  Covered
+ 1   0  Covered
 
  LINE       634
  SUB-EXPRESSION (lsr2 && ((~lsr2_d)))
@@ -3348,8 +3360,8 @@ Event               0        0
 
 -1- -2- Status
  0   1  Covered
- 1   0  Not Covered
- 1   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
 
  LINE       645
  EXPRESSION (lsr_mask ? 0 : (lsr3r || (lsr3 && ((~lsr3_d)))))
@@ -3365,8 +3377,8 @@ Event               0        0
 
 -1- -2- Status
  0   0  Covered
- 0   1  Not Covered
- 1   0  Not Covered
+ 0   1  Covered
+ 1   0  Covered
 
  LINE       645
  SUB-EXPRESSION (lsr3 && ((~lsr3_d)))
@@ -3374,8 +3386,8 @@ Event               0        0
 
 -1- -2- Status
  0   1  Covered
- 1   0  Not Covered
- 1   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
 
  LINE       656
  EXPRESSION (lsr_mask ? 0 : (lsr4r || (lsr4 && ((~lsr4_d)))))
@@ -3647,7 +3659,7 @@ Event               0        0
 
 -1- Status
  0  Covered
- 1  Not Covered
+ 1  Covered
 
  LINE       846
  SUB-EXPRESSION (thre_int_pnd ? ((!(fifo_write & iir_read))) : (ms_int_pnd ? ((~msr_read)) : 0))
@@ -3781,7 +3793,7 @@ Event               0        0
              ---1--    -------------------2------------------
 
 -1- -2- Status
- 0   1  Not Covered
+ 0   1  Covered
  1   0  Covered
  1   1  Covered
 
@@ -3792,8 +3804,8 @@ Event               0        0
 -1- -2- -3- -4- Status
  0   0   0   0  Covered
  0   0   0   1  Not Covered
- 0   0   1   0  Not Covered
- 0   1   0   0  Not Covered
+ 0   0   1   0  Covered
+ 0   1   0   0  Covered
  1   0   0   0  Covered
 
  LINE       750
@@ -3836,27 +3848,27 @@ Event               0        0
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : uart_regs
                 Total Covered Percent 
-Totals          112   88      78.57   
-Total Bits      508   443     87.20   
-Total Bits 0->1 254   221     87.01   
-Total Bits 1->0 254   222     87.40   
+Totals          112   104     92.86   
+Total Bits      508   488     96.06   
+Total Bits 0->1 254   244     96.06   
+Total Bits 1->0 254   244     96.06   
 
                               
-Ports          24  17  70.83  
-Port Bits      180 159 88.33  
-Port Bits 0->1 90  79  87.78  
-Port Bits 1->0 90  80  88.89  
+Ports          24  21  87.50  
+Port Bits      180 174 96.67  
+Port Bits 0->1 90  87  96.67  
+Port Bits 1->0 90  87  96.67  
 
                                 
-Signals          88  71  80.68  
-Signal Bits      328 284 86.59  
-Signal Bits 0->1 164 142 86.59  
-Signal Bits 1->0 164 142 86.59  
+Signals          88  83  94.32  
+Signal Bits      328 314 95.73  
+Signal Bits 0->1 164 157 95.73  
+Signal Bits 1->0 164 157 95.73  
 
 Port Details
                   Toggle Toggle 1->0 Toggle 0->1 Direction 
 clk               Yes    Yes         Yes         INPUT     
-wb_rst_i          No     Yes         No          INPUT     
+wb_rst_i          Yes    Yes         Yes         INPUT     
 wb_addr_i[3:0]    Yes    Yes         Yes         INPUT     
 wb_addr_i[4]      No     No          No          INPUT     
 wb_dat_i[7:0]     Yes    Yes         Yes         INPUT     
@@ -3865,25 +3877,20 @@ wb_we_i           Yes    Yes         Yes         INPUT
 wb_re_i           Yes    Yes         Yes         INPUT     
 stx_pad_o         Yes    Yes         Yes         OUTPUT    
 srx_pad_i         Yes    Yes         Yes         INPUT     
-modem_inputs[0]   Yes    Yes         Yes         INPUT     
-modem_inputs[2:1] No     No          No          INPUT     
-modem_inputs[3]   Yes    Yes         Yes         INPUT     
+modem_inputs[3:0] Yes    Yes         Yes         INPUT     
 rts_pad_o         Yes    Yes         Yes         OUTPUT    
 dtr_pad_o         Yes    Yes         Yes         OUTPUT    
 int_o             Yes    Yes         Yes         OUTPUT    
 ier[3:0]          Yes    Yes         Yes         OUTPUT    
-iir[2:0]          Yes    Yes         Yes         OUTPUT    
-iir[3]            No     No          No          OUTPUT    
+iir[3:0]          Yes    Yes         Yes         OUTPUT    
 fcr[1:0]          Yes    Yes         Yes         OUTPUT    
 mcr[4:0]          Yes    Yes         Yes         OUTPUT    
 lcr[5:0]          Yes    Yes         Yes         OUTPUT    
 lcr[6]            No     No          No          OUTPUT    
 lcr[7]            Yes    Yes         Yes         OUTPUT    
-msr[0]            Yes    Yes         Yes         OUTPUT    
-msr[2:1]          No     No          No          OUTPUT    
-msr[7:3]          Yes    Yes         Yes         OUTPUT    
-lsr[1:0]          Yes    Yes         Yes         OUTPUT    
-lsr[4:2]          No     No          No          OUTPUT    
+msr[7:0]          Yes    Yes         Yes         OUTPUT    
+lsr[3:0]          Yes    Yes         Yes         OUTPUT    
+lsr[4]            No     No          No          OUTPUT    
 lsr[7:5]          Yes    Yes         Yes         OUTPUT    
 rf_count[4:0]     Yes    Yes         Yes         OUTPUT    
 tf_count[4:0]     Yes    Yes         Yes         OUTPUT    
@@ -3905,13 +3912,13 @@ rx_reset                   Yes    Yes         Yes
 tx_reset                   Yes    Yes         Yes         
 dlab                       Yes    Yes         Yes         
 cts_pad_i                  Yes    Yes         Yes         
-dsr_pad_i                  No     No          No          
-ri_pad_i                   No     No          No          
+dsr_pad_i                  Yes    Yes         Yes         
+ri_pad_i                   Yes    Yes         Yes         
 dcd_pad_i                  Yes    Yes         Yes         
 loopback                   Yes    Yes         Yes         
 cts                        Yes    Yes         Yes         
-dsr                        No     No          No          
-ri                         No     No          No          
+dsr                        Yes    Yes         Yes         
+ri                         Yes    Yes         Yes         
 dcd                        Yes    Yes         Yes         
 cts_c                      Yes    Yes         Yes         
 dsr_c                      Yes    Yes         Yes         
@@ -3919,16 +3926,16 @@ ri_c                       Yes    Yes         Yes
 dcd_c                      Yes    Yes         Yes         
 lsr0                       Yes    Yes         Yes         
 lsr1                       Yes    Yes         Yes         
-lsr2                       No     No          No          
-lsr3                       No     No          No          
+lsr2                       Yes    Yes         Yes         
+lsr3                       Yes    Yes         Yes         
 lsr4                       No     No          No          
 lsr5                       Yes    Yes         Yes         
 lsr6                       Yes    Yes         Yes         
 lsr7                       Yes    Yes         Yes         
 lsr0r                      Yes    Yes         Yes         
 lsr1r                      Yes    Yes         Yes         
-lsr2r                      No     No          No          
-lsr3r                      No     No          No          
+lsr2r                      Yes    Yes         Yes         
+lsr3r                      Yes    Yes         Yes         
 lsr4r                      No     No          No          
 lsr5r                      Yes    Yes         Yes         
 lsr6r                      Yes    Yes         Yes         
@@ -3941,9 +3948,10 @@ thre_int                   Yes    Yes         Yes
 ms_int                     Yes    Yes         Yes         
 tf_push                    Yes    Yes         Yes         
 rf_pop                     Yes    Yes         Yes         
-rf_data_out[2:0]           No     No          No          
+rf_data_out[1:0]           Yes    Yes         Yes         
+rf_data_out[2]             No     No          No          
 rf_data_out[10:3]          Yes    Yes         Yes         
-rf_error_bit               No     No          No          
+rf_error_bit               Yes    Yes         Yes         
 counter_t[9:0]             Yes    Yes         Yes         
 thre_set_en                Yes    Yes         Yes         
 block_cnt[7:0]             Yes    Yes         Yes         
@@ -3958,13 +3966,11 @@ iir_read                   Yes    Yes         Yes
 msr_read                   Yes    Yes         Yes         
 fifo_read                  Yes    Yes         Yes         
 fifo_write                 Yes    Yes         Yes         
-delayed_modem_signals[0]   Yes    Yes         Yes         
-delayed_modem_signals[2:1] No     No          No          
-delayed_modem_signals[3]   Yes    Yes         Yes         
+delayed_modem_signals[3:0] Yes    Yes         Yes         
 lsr0_d                     Yes    Yes         Yes         
 lsr1_d                     Yes    Yes         Yes         
-lsr2_d                     No     No          No          
-lsr3_d                     No     No          No          
+lsr2_d                     Yes    Yes         Yes         
+lsr3_d                     Yes    Yes         Yes         
 lsr4_d                     No     No          No          
 lsr5_d                     Yes    Yes         Yes         
 lsr6_d                     Yes    Yes         Yes         
@@ -3989,7 +3995,7 @@ ti_int_pnd                 Yes    Yes         Yes
 -------------------------------------------------------------------------------
 Branch Coverage for Module : uart_regs
          Line No. Total Covered Percent 
-Branches          157   153     97.45   
+Branches          157   155     98.73   
 TERNARY  344      2     2       100.00  
 TERNARY  395      2     2       100.00  
 TERNARY  396      2     2       100.00  
@@ -4035,8 +4041,8 @@ IF       812      4     4       100.00
 IF       819      4     4       100.00  
 IF       826      4     4       100.00  
 IF       833      4     4       100.00  
-IF       843      7     6       85.71   
-IF       859      7     6       85.71   
+IF       843      7     7       100.00  
+IF       859      7     7       100.00  
 
 
 344        assign                  {cts_c, dsr_c, ri_c, dcd_c} = loopback ? {mcr[`UART_MC_RTS],mcr[`UART_MC_DTR],mcr[`UART_MC_OUT1],mcr[`UART_MC_OUT2]}
@@ -4910,14 +4916,14 @@ Branches:
 
 Branches:
 
--1- -2- -3- -4- -5- -6- Status      
-1   -   -   -   -   -   Covered     
-0   1   -   -   -   -   Covered     
-0   0   1   -   -   -   Covered     
-0   0   0   1   -   -   Not Covered 
-0   0   0   0   1   -   Covered     
-0   0   0   0   0   1   Covered     
-0   0   0   0   0   0   Covered     
+-1- -2- -3- -4- -5- -6- Status  
+1   -   -   -   -   -   Covered 
+0   1   -   -   -   -   Covered 
+0   0   1   -   -   -   Covered 
+0   0   0   1   -   -   Covered 
+0   0   0   0   1   -   Covered 
+0   0   0   0   0   1   Covered 
+0   0   0   0   0   0   Covered 
 
 
 859        	if (wb_rst_i)
@@ -4966,14 +4972,14 @@ Branches:
 
 Branches:
 
--1- -2- -3- -4- -5- -6- Status      
-1   -   -   -   -   -   Covered     
-0   1   -   -   -   -   Covered     
-0   0   1   -   -   -   Covered     
-0   0   0   1   -   -   Not Covered 
-0   0   0   0   1   -   Covered     
-0   0   0   0   0   1   Covered     
-0   0   0   0   0   0   Covered     
+-1- -2- -3- -4- -5- -6- Status  
+1   -   -   -   -   -   Covered 
+0   1   -   -   -   -   Covered 
+0   0   1   -   -   -   Covered 
+0   0   0   1   -   -   Covered 
+0   0   0   0   1   -   Covered 
+0   0   0   0   0   1   Covered 
+0   0   0   0   0   0   Covered 
 
 
 -------------------------------------------------------------------------------
@@ -4984,278 +4990,33 @@ Module Instance : tb_top.dut.regs
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 92.46  99.01  86.19  87.20 --      97.45 --     
+ 96.79 100.00  92.38  96.06 --      98.73 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 83.13  96.69  86.30  82.29  58.82  91.55 --     
+ 94.50  98.34  92.24  91.54  97.06  93.31 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
- 92.46  99.01  86.19  87.20 --      97.45 --     uart_regs 
+ 96.79 100.00  92.38  96.06 --      98.73 --     uart_regs 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 91.83 100.00 --      83.67 --     --     --     dut  
+ 93.72 100.00 --      87.44 --     --     --     dut  
 
 
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME              
- 73.28  88.89 --      64.29 --      66.67 --     i_uart_sync_flops 
- 80.98  94.19 100.00  68.85  56.52  85.33 --     receiver          
- 78.78  97.00  50.00  98.50  63.64  84.78 --     transmitter       
-
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
-Module : uart_tfifo
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 96.81 100.00 --      98.75 --      91.67 --     
-
-Source File(s) : 
-
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_tfifo.v
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                                
- 96.81 100.00 --      98.75 --      91.67 --     tb_top.dut.regs.transmitter.fifo_tx 
-
-
-
--------------------------------------------------------------------------------
-Line Coverage for Module : uart_tfifo
-
-             Line No.   Total   Covered  Percent
-TOTAL                       24       24   100.00
-ALWAYS            197       18       18   100.00
-ALWAYS            233        6        6   100.00
-
-196                     begin
-197        1/1          	if (wb_rst_i)
-198                     	begin
-199        1/1          		top		<= #1 0;
-200        1/1          		bottom		<= #1 1'b0;
-201        1/1          		count		<= #1 0;
-202                     	end
-203                     	else
-204        1/1          	if (fifo_reset) begin
-205        1/1          		top		<= #1 0;
-206        1/1          		bottom		<= #1 1'b0;
-207        1/1          		count		<= #1 0;
-208                     	end
-209                       else
-210                     	begin
-211        1/1          		case ({push, pop})
-212        1/1          		2'b10 : if (count<fifo_depth)  // overrun condition
-213                     			begin
-214        1/1          				top       <= #1 top_plus_1;
-215        1/1          				count     <= #1 count + 1'b1;
-216                     			end
-                        MISSING_ELSE
-217        1/1          		2'b01 : if(count>0)
-218                     			begin
-219        1/1          				bottom   <= #1 bottom + 1'b1;
-220        1/1          				count	 <= #1 count - 1'b1;
-221                     			end
-                   ==>  MISSING_ELSE
-222                     		2'b11 : begin
-223        1/1          				bottom   <= #1 bottom + 1'b1;
-224        1/1          				top       <= #1 top_plus_1;
-225                     		        end
-226        1/1              default: ;
-227                     		endcase
-228                     	end
-229                     end   // always
-230                     
-231                     always @(posedge clk or posedge wb_rst_i) // synchronous FIFO
-232                     begin
-233        1/1            if (wb_rst_i)
-234        1/1              overrun   <= #1 1'b0;
-235                       else
-236        1/1            if(fifo_reset | reset_status) 
-237        1/1              overrun   <= #1 1'b0;
-238                       else
-239        1/1            if(push & (count==fifo_depth))
-240        1/1              overrun   <= #1 1'b1;
-                        MISSING_ELSE
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : uart_tfifo
-                Total Covered Percent 
-Totals          13    12      92.31   
-Total Bits      80    79      98.75   
-Total Bits 0->1 40    39      97.50   
-Total Bits 1->0 40    40      100.00  
-
-                            
-Ports          10 9  90.00  
-Port Bits      56 55 98.21  
-Port Bits 0->1 28 27 96.43  
-Port Bits 1->0 28 28 100.00 
-
-                              
-Signals          3  3  100.00 
-Signal Bits      24 24 100.00 
-Signal Bits 0->1 12 12 100.00 
-Signal Bits 1->0 12 12 100.00 
-
-Port Details
-              Toggle Toggle 1->0 Toggle 0->1 Direction 
-clk           Yes    Yes         Yes         INPUT     
-wb_rst_i      No     Yes         No          INPUT     
-push          Yes    Yes         Yes         INPUT     
-pop           Yes    Yes         Yes         INPUT     
-data_in[7:0]  Yes    Yes         Yes         INPUT     
-fifo_reset    Yes    Yes         Yes         INPUT     
-reset_status  Yes    Yes         Yes         INPUT     
-data_out[7:0] Yes    Yes         Yes         OUTPUT    
-overrun       Yes    Yes         Yes         OUTPUT    
-count[4:0]    Yes    Yes         Yes         OUTPUT    
-
-Signal Details
-                Toggle Toggle 1->0 Toggle 0->1 
-top[3:0]        Yes    Yes         Yes         
-bottom[3:0]     Yes    Yes         Yes         
-top_plus_1[3:0] Yes    Yes         Yes         
-
-
--------------------------------------------------------------------------------
-Branch Coverage for Module : uart_tfifo
-         Line No. Total Covered Percent 
-Branches          12    11      91.67   
-IF       197      8     7       87.50   
-IF       233      4     4       100.00  
-
-
-197        	if (wb_rst_i)
-           	-1-  
-198        	begin
-199        		top		<= #1 0;
-           		==>
-200        		bottom		<= #1 1'b0;
-201        		count		<= #1 0;
-202        	end
-203        	else
-204        	if (fifo_reset) begin
-           	-2-     
-205        		top		<= #1 0;
-           		==>
-206        		bottom		<= #1 1'b0;
-207        		count		<= #1 0;
-208        	end
-209          else
-210        	begin
-211        		case ({push, pop})
-           		-3-  
-212        		2'b10 : if (count<fifo_depth)  // overrun condition
-           		        -4-           
-213        			begin
-214        				top       <= #1 top_plus_1;
-           				==>
-215        				count     <= #1 count + 1'b1;
-216        			end
-           			MISSING_ELSE
-           			==>
-217        		2'b01 : if(count>0)
-           		        -5-  
-218        			begin
-219        				bottom   <= #1 bottom + 1'b1;
-           				==>
-220        				count	 <= #1 count - 1'b1;
-221        			end
-           			MISSING_ELSE
-           			==>
-222        		2'b11 : begin
-223        				bottom   <= #1 bottom + 1'b1;
-           				==>
-224        				top       <= #1 top_plus_1;
-225        		        end
-226            default: ;
-               ==>
-
-Branches:
-
--1- -2- -3-     -4- -5- Status      
-1   -   -       -   -   Covered     
-0   1   -       -   -   Covered     
-0   0   2'b10   1   -   Covered     
-0   0   2'b10   0   -   Covered     
-0   0   2'b01   -   1   Covered     
-0   0   2'b01   -   0   Not Covered 
-0   0   2'b11   -   -   Covered     
-0   0   default -   -   Covered     
-
-
-233          if (wb_rst_i)
-             -1-  
-234            overrun   <= #1 1'b0;
-               ==>
-235          else
-236          if(fifo_reset | reset_status) 
-             -2-    
-237            overrun   <= #1 1'b0;
-               ==>
-238          else
-239          if(push & (count==fifo_depth))
-             -3-                   
-240            overrun   <= #1 1'b1;
-               ==>
-               MISSING_ELSE
-               ==>
-
-Branches:
-
--1- -2- -3- Status  
-1   -   -   Covered 
-0   1   -   Covered 
-0   0   1   Covered 
-0   0   0   Covered 
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : tb_top.dut.regs.transmitter.fifo_tx
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 96.81 100.00 --      98.75 --      91.67 --     
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 97.37 100.00 --      99.24 --      92.86 --     
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
- 96.81 100.00 --      98.75 --      91.67 --     uart_tfifo 
-
-
-Parent : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
- 77.72  95.95  50.00  97.76  63.64  81.25 --     transmitter 
-
-
-Subtrees :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME  
-100.00 100.00 --     100.00 --     100.00 --     tfifo 
+ 75.66  88.89 --      71.43 --      66.67 --     i_uart_sync_flops 
+ 93.17  97.67 100.00  83.20  95.65  89.33 --     receiver          
+ 86.21  97.00  50.00  99.25 100.00  84.78 --     transmitter       
 
 
 
@@ -5265,16 +5026,16 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : uart_sva
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 96.94 100.00  93.10  96.59 --     100.00  95.00 
+ 97.17 100.00  93.10  97.73 --     100.00  95.00 
 
 Source File(s) : 
 
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart_sva.sv
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart_sva.sv
 
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                  
- 96.94 100.00  93.10  96.59 --     100.00  95.00 tb_top.dut.u_uart_sva 
+ 97.17 100.00  93.10  97.73 --     100.00  95.00 tb_top.dut.u_uart_sva 
 
 
 
@@ -5433,27 +5194,27 @@ Event               0        0
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : uart_sva
                 Total Covered Percent 
-Totals          26    20      76.92   
-Total Bits      264   255     96.59   
-Total Bits 0->1 132   128     96.97   
-Total Bits 1->0 132   127     96.21   
+Totals          26    23      88.46   
+Total Bits      264   258     97.73   
+Total Bits 0->1 132   129     97.73   
+Total Bits 1->0 132   129     97.73   
 
                               
-Ports          14  12  85.71  
-Port Bits      166 163 98.19  
-Port Bits 0->1 83  81  97.59  
+Ports          14  13  92.86  
+Port Bits      166 164 98.80  
+Port Bits 0->1 83  82  98.80  
 Port Bits 1->0 83  82  98.80  
 
                               
-Signals          12 8  66.67  
-Signal Bits      98 92 93.88  
+Signals          12 10 83.33  
+Signal Bits      98 94 95.92  
 Signal Bits 0->1 49 47 95.92  
-Signal Bits 1->0 49 45 91.84  
+Signal Bits 1->0 49 47 95.92  
 
 Port Details
                Toggle Toggle 1->0 Toggle 0->1 Direction 
 wb_clk_i       Yes    Yes         Yes         INPUT     
-wb_rst_i       No     Yes         No          INPUT     
+wb_rst_i       Yes    Yes         Yes         INPUT     
 wb_adr_i[3:0]  Yes    Yes         Yes         INPUT     
 wb_adr_i[4]    No     No          No          INPUT     
 wb_dat_i[31:0] Yes    Yes         Yes         INPUT     
@@ -5479,8 +5240,8 @@ lcr_sh[6]   No     No          No
 lcr_sh[7]   Yes    Yes         Yes         
 mcr_sh[4:0] Yes    Yes         Yes         
 dl_sh[15:0] Yes    Yes         Yes         
-thr_written No     No          Yes         
-ier_written No     No          Yes         
+thr_written Yes    Yes         Yes         
+ier_written Yes    Yes         Yes         
 dlab        Yes    Yes         Yes         
 wr_thr      Yes    Yes         Yes         
 wr_ier      Yes    Yes         Yes         
@@ -5574,33 +5335,33 @@ Total            20    20        100.00  19                95.00
 Assertion Details
 
 Name             Attempts Real Successes Failures Incomplete 
-a_int_fall       12046754 107            0        0          
-a_int_reset      12046754 200            0        0          
-a_lb_stx         12046754 151979         0        0          
-a_mdm_change     12046754 49             0        0          
-a_mdm_reset      12046754 0              5        0          
-a_no_x           12046754 12046724       0        0          
-a_rd_no_x        12046754 2110           0        0          
-a_tx_bit         12046754 892            0        0          
-a_tx_idle        12046754 25704          0        0          
-a_wb_ack         12046754 10146          0        0          
-a_wb_master_hold 12046754 6764           0        0          
-m_wb_no_x        12046754 10146          0        0          
+a_int_fall       80927478 933            0        0          
+a_int_reset      80927478 5387           0        0          
+a_lb_stx         80927478 10562056       0        0          
+a_mdm_change     80927478 380            0        0          
+a_mdm_reset      80927478 0              139      0          
+a_no_x           80927478 80926843       0        0          
+a_rd_no_x        80927478 14877          0        0          
+a_tx_bit         80927478 6051           0        0          
+a_tx_idle        80927478 15231417       0        0          
+a_wb_ack         80927478 73449          0        0          
+a_wb_master_hold 80927478 48966          0        0          
+m_wb_no_x        80927478 73449          0        0          
 
 
 -------------------------------------------------------------------------------
 
 Cover Directives for Properties: Details
 
-Name             Attempts Matches Incomplete 
-c_int_fall       12046754 107     0          
-c_int_first      12046754 107     0          
-c_lb             12046754 151984  0          
-c_mdm_change     12046754 49      0          
-c_tx_bit         12046754 606     0          
-c_tx_first       12046754 892     0          
-c_wb_ack         12046754 3382    0          
-c_wb_master_hold 12046754 3382    0          
+Name             Attempts Matches  Incomplete 
+c_int_fall       80927478 933      0          
+c_int_first      80927478 977      0          
+c_lb             80927478 10557087 0          
+c_mdm_change     80927478 380      0          
+c_tx_bit         80927478 3175     0          
+c_tx_first       80927478 6098     0          
+c_wb_ack         80927478 24483    0          
+c_wb_master_hold 80927478 24483    0          
 
 
 -------------------------------------------------------------------------------
@@ -5611,25 +5372,25 @@ Module Instance : tb_top.dut.u_uart_sva
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 96.94 100.00  93.10  96.59 --     100.00  95.00 
+ 97.17 100.00  93.10  97.73 --     100.00  95.00 
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 96.94 100.00  93.10  96.59 --     100.00  95.00 
+ 97.17 100.00  93.10  97.73 --     100.00  95.00 
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
- 96.94 100.00  93.10  96.59 --     100.00  95.00 uart_sva 
+ 97.17 100.00  93.10  97.73 --     100.00  95.00 uart_sva 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 91.83 100.00 --      83.67 --     --     --     dut  
+ 93.72 100.00 --      87.44 --     --     --     dut  
 
 
 Subtrees :
@@ -5642,6 +5403,251 @@ no children
 -------------------------------------------------------------------------------
 Since this is the module's only instance, the coverage report is the same as for the module.
 ===============================================================================
+Module : uart_tfifo
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.22 100.00 --     100.00 --      91.67 --     
+
+Source File(s) : 
+
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/uart_tfifo.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                                
+ 97.22 100.00 --     100.00 --      91.67 --     tb_top.dut.regs.transmitter.fifo_tx 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : uart_tfifo
+
+             Line No.   Total   Covered  Percent
+TOTAL                       24       24   100.00
+ALWAYS            197       18       18   100.00
+ALWAYS            233        6        6   100.00
+
+196                     begin
+197        1/1          	if (wb_rst_i)
+198                     	begin
+199        1/1          		top		<= #1 0;
+200        1/1          		bottom		<= #1 1'b0;
+201        1/1          		count		<= #1 0;
+202                     	end
+203                     	else
+204        1/1          	if (fifo_reset) begin
+205        1/1          		top		<= #1 0;
+206        1/1          		bottom		<= #1 1'b0;
+207        1/1          		count		<= #1 0;
+208                     	end
+209                       else
+210                     	begin
+211        1/1          		case ({push, pop})
+212        1/1          		2'b10 : if (count<fifo_depth)  // overrun condition
+213                     			begin
+214        1/1          				top       <= #1 top_plus_1;
+215        1/1          				count     <= #1 count + 1'b1;
+216                     			end
+                        MISSING_ELSE
+217        1/1          		2'b01 : if(count>0)
+218                     			begin
+219        1/1          				bottom   <= #1 bottom + 1'b1;
+220        1/1          				count	 <= #1 count - 1'b1;
+221                     			end
+                   ==>  MISSING_ELSE
+222                     		2'b11 : begin
+223        1/1          				bottom   <= #1 bottom + 1'b1;
+224        1/1          				top       <= #1 top_plus_1;
+225                     		        end
+226        1/1              default: ;
+227                     		endcase
+228                     	end
+229                     end   // always
+230                     
+231                     always @(posedge clk or posedge wb_rst_i) // synchronous FIFO
+232                     begin
+233        1/1            if (wb_rst_i)
+234        1/1              overrun   <= #1 1'b0;
+235                       else
+236        1/1            if(fifo_reset | reset_status) 
+237        1/1              overrun   <= #1 1'b0;
+238                       else
+239        1/1            if(push & (count==fifo_depth))
+240        1/1              overrun   <= #1 1'b1;
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : uart_tfifo
+                Total Covered Percent 
+Totals          13    13      100.00  
+Total Bits      80    80      100.00  
+Total Bits 0->1 40    40      100.00  
+Total Bits 1->0 40    40      100.00  
+
+                            
+Ports          10 10 100.00 
+Port Bits      56 56 100.00 
+Port Bits 0->1 28 28 100.00 
+Port Bits 1->0 28 28 100.00 
+
+                              
+Signals          3  3  100.00 
+Signal Bits      24 24 100.00 
+Signal Bits 0->1 12 12 100.00 
+Signal Bits 1->0 12 12 100.00 
+
+Port Details
+              Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk           Yes    Yes         Yes         INPUT     
+wb_rst_i      Yes    Yes         Yes         INPUT     
+push          Yes    Yes         Yes         INPUT     
+pop           Yes    Yes         Yes         INPUT     
+data_in[7:0]  Yes    Yes         Yes         INPUT     
+fifo_reset    Yes    Yes         Yes         INPUT     
+reset_status  Yes    Yes         Yes         INPUT     
+data_out[7:0] Yes    Yes         Yes         OUTPUT    
+overrun       Yes    Yes         Yes         OUTPUT    
+count[4:0]    Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                Toggle Toggle 1->0 Toggle 0->1 
+top[3:0]        Yes    Yes         Yes         
+bottom[3:0]     Yes    Yes         Yes         
+top_plus_1[3:0] Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : uart_tfifo
+         Line No. Total Covered Percent 
+Branches          12    11      91.67   
+IF       197      8     7       87.50   
+IF       233      4     4       100.00  
+
+
+197        	if (wb_rst_i)
+           	-1-  
+198        	begin
+199        		top		<= #1 0;
+           		==>
+200        		bottom		<= #1 1'b0;
+201        		count		<= #1 0;
+202        	end
+203        	else
+204        	if (fifo_reset) begin
+           	-2-     
+205        		top		<= #1 0;
+           		==>
+206        		bottom		<= #1 1'b0;
+207        		count		<= #1 0;
+208        	end
+209          else
+210        	begin
+211        		case ({push, pop})
+           		-3-  
+212        		2'b10 : if (count<fifo_depth)  // overrun condition
+           		        -4-           
+213        			begin
+214        				top       <= #1 top_plus_1;
+           				==>
+215        				count     <= #1 count + 1'b1;
+216        			end
+           			MISSING_ELSE
+           			==>
+217        		2'b01 : if(count>0)
+           		        -5-  
+218        			begin
+219        				bottom   <= #1 bottom + 1'b1;
+           				==>
+220        				count	 <= #1 count - 1'b1;
+221        			end
+           			MISSING_ELSE
+           			==>
+222        		2'b11 : begin
+223        				bottom   <= #1 bottom + 1'b1;
+           				==>
+224        				top       <= #1 top_plus_1;
+225        		        end
+226            default: ;
+               ==>
+
+Branches:
+
+-1- -2- -3-     -4- -5- Status      
+1   -   -       -   -   Covered     
+0   1   -       -   -   Covered     
+0   0   2'b10   1   -   Covered     
+0   0   2'b10   0   -   Covered     
+0   0   2'b01   -   1   Covered     
+0   0   2'b01   -   0   Not Covered 
+0   0   2'b11   -   -   Covered     
+0   0   default -   -   Covered     
+
+
+233          if (wb_rst_i)
+             -1-  
+234            overrun   <= #1 1'b0;
+               ==>
+235          else
+236          if(fifo_reset | reset_status) 
+             -2-    
+237            overrun   <= #1 1'b0;
+               ==>
+238          else
+239          if(push & (count==fifo_depth))
+             -3-                   
+240            overrun   <= #1 1'b1;
+               ==>
+               MISSING_ELSE
+               ==>
+
+Branches:
+
+-1- -2- -3- Status  
+1   -   -   Covered 
+0   1   -   Covered 
+0   0   1   Covered 
+0   0   0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.regs.transmitter.fifo_tx
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.22 100.00 --     100.00 --      91.67 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.62 100.00 --     100.00 --      92.86 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+ 97.22 100.00 --     100.00 --      91.67 --     uart_tfifo 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
+ 85.14  95.95  50.00  98.51 100.00  81.25 --     transmitter 
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME  
+100.00 100.00 --     100.00 --     100.00 --     tfifo 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
 Module : raminfr
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
@@ -5649,7 +5655,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 
 Source File(s) : 
 
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/raminfr.v
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/uart16550_proyecto_uvm/rtl/raminfr.v
 
 Module self-instances :
 
@@ -5742,7 +5748,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
- 96.81 100.00 --      98.75 --      91.67 --     fifo_tx 
+ 97.22 100.00 --     100.00 --      91.67 --     fifo_tx 
 
 
 Subtrees :
@@ -5835,7 +5841,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
- 82.04 100.00 --      46.12 --     100.00 --     fifo_rx 
+ 90.94 100.00 --      72.82 --     100.00 --     fifo_rx 
 
 
 Subtrees :
@@ -5910,7 +5916,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 
 Source File(s) : 
 
-/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/tb_top.sv
+/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/tb_top.sv
 
 Module self-instances :
 
@@ -5933,7 +5939,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 85.72  97.20  87.10  83.65  58.97  92.38  95.00 
+ 93.62  98.60  92.34  89.56  92.31  93.90  95.00 
 
 
 Module : 
@@ -5951,7 +5957,7 @@ none
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 85.72  97.20  87.10  83.65  58.97  92.38  95.00 dut  
+ 93.62  98.60  92.34  89.56  92.31  93.90  95.00 dut  
 
 
 

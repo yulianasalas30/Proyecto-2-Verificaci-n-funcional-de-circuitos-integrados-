@@ -17,7 +17,7 @@ InstrSpecs 0
 TglUnpkdLimitVal -1
 IrisFlow -1
 HierFile simv.vdb/db/verilog/cm.hier_info
-cm_hier_file /mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/cm_hier.cfg
+cm_hier_file /mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/cm_hier.cfg
 cm_assert_hier 0
 cm_common_hier 0
 cm_hier_advanced_wildcards 0

@@ -1,0 +1,482 @@
+=== Compilación ===
+      1 Warning-[TLRCE] Too large repetition count expression
+(compilación: 34 s)
+=== Prueba base: 10 semillas ===
+base               semilla 3    FALLA sva=0   tx=120   rx=149   lecturas=503    omitidos=35    cov=66.77
+UVM_ERROR uart_scoreboard.svh(230) @ 414030000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 20333: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 553750000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 27319: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 851030000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 42503: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 871670000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 43535: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 874390000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 43671: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 2107630000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 104933: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 2602330000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 129668: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 2639990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 131551: DUT 1, modelo 0
+base               semilla 5    FALLA sva=0   tx=94    rx=79    lecturas=368    omitidos=12    cov=64.84
+UVM_ERROR uart_scoreboard.svh(230) @ 245130000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 11888: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 406750000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 19969: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 629110000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 31127: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 2939430000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 142403: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 5130350000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 253192: DUT 1, modelo 0
+base               semilla 6    FALLA sva=0   tx=94    rx=115   lecturas=434    omitidos=9     cov=71.82
+UVM_ERROR uart_scoreboard.svh(230) @ 1904110000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 94557: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 2309790000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 114881: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 2567790000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 127781: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 2939410000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 146362: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 3433930000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 171448: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 7216190000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 324601: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 19198810000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 930974: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 19256250000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 962204: DUT 1, modelo 0
+base               semilla 4    FALLA sva=0   tx=49    rx=91    lecturas=384    omitidos=13    cov=58.38
+UVM_ERROR uart_scoreboard.svh(230) @ 2008670000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 100145: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 2143670000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 106895: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 2169130000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 108168: DUT 0x71, modelo 0xf1
+UVM_ERROR uart_scoreboard.svh(230) @ 22775010000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1090142: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 56051990000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 2779647: DUT 0x09, modelo 0x1b
+UVM_ERROR uart_scoreboard.svh(230) @ 56051990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2779723: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 56051990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2787297: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 56051990000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 2787674: DUT 0x21, modelo 0x01 (máscara 0xff)
+base               semilla 8    FALLA sva=0   tx=106   rx=147   lecturas=487    omitidos=8     cov=63.79
+UVM_ERROR uart_scoreboard.svh(230) @ 309430000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 15063: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1284970000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 64200: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 1298270000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 64865: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 3505610000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 174992: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 3528010000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 176112: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 3664650000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 182944: DUT 1, modelo 0
+base               semilla 7    FALLA sva=0   tx=80    rx=123   lecturas=467    omitidos=11    cov=70.31
+UVM_ERROR uart_scoreboard.svh(230) @ 1164210000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 58122: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1214450000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 60634: DUT 0x21, modelo 0x01 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 1214690000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 60646: DUT 0x21, modelo 0x01 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 2704950000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 127079: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 5672130000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 280512: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 5672130000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 282117: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 5970890000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 298136: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 16209390000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 771461: DUT 1, modelo 0
+base               semilla 2    FALLA sva=0   tx=60    rx=90    lecturas=376    omitidos=18    cov=57.10
+UVM_ERROR uart_scoreboard.svh(230) @ 220350000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1532: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 220350000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2292: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1224650000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 55744: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1224750000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 55749: DUT 0xc2, modelo 0xc1 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 1230250000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 56024: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 2272610000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 108142: DUT 0xc1, modelo 0xc2 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 4118570000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 201751: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 4118570000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 202231: DUT 1, modelo 0
+base               semilla 1    FALLA sva=0   tx=52    rx=129   lecturas=458    omitidos=11    cov=60.31
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 10044: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 750270000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 37265: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 843130000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 41908: DUT 0x0d, modelo 0x17
+UVM_ERROR uart_scoreboard.svh(230) @ 857930000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 42648: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 981690000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48836: DUT 0x21, modelo 0x01 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 981850000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48844: DUT 0x21, modelo 0x01 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 982070000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48855: DUT 0x21, modelo 0x01 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 982270000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 48865: DUT 0x21, modelo 0x01 (máscara 0x7c)
+base               semilla 10   FALLA sva=0   tx=78    rx=94    lecturas=391    omitidos=12    cov=67.10
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1544: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2904: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 8414770000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 398130: DUT 0x60, modelo 0x20 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 10043070000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 491376: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 10043070000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 491559: DUT 1, modelo 0
+base               semilla 9    FALLA sva=0   tx=77    rx=113   lecturas=415    omitidos=10    cov=60.93
+UVM_ERROR uart_scoreboard.svh(230) @ 24737610000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1197032: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 40674010000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2009025: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 44095490000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2199126: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 48401470000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2417025: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 51356390000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2565657: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 64301530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 3189826: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 64301530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 3202169: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 64301530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 3204656: DUT 1, modelo 0
+=== Casos de esquina (cc_*.args) ===
+cc_dl_pequeno      semilla 1    FALLA sva=0   tx=79    rx=126   lecturas=469    omitidos=28    cov=70.46
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 4591: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 6199: DUT 0x39, modelo 0x2d
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 7195: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 7200: DUT 0xc4, modelo 0xc1 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 7323: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 7835: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 7841: DUT 0xc4, modelo 0xc1 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 7963: DUT 1, modelo 0
+cc_fifo_vacia      semilla 1    FALLA sva=0   tx=6     rx=11    lecturas=199    omitidos=14    cov=61.94
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 4233: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 7404: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 7485: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 7338050000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 294934: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 7338150000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 294939: DUT 0xc2, modelo 0xc1 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 7410990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 298581: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 15434930000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 699778: DUT 0xc1, modelo 0xc2 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 15435550000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 703954: DUT 1, modelo 0
+cc_fifo_llena_vacia semilla 1    FALLA sva=0   tx=202   rx=240   lecturas=685    omitidos=63    cov=62.68
+UVM_ERROR uart_scoreboard.svh(230) @ 214910000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2023: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1091230000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 53913: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 4158810000: uvm_test_top.env.scb [SCB_TX] carácter en stx terminado en 205092: DUT 0x28, modelo 0xf6
+UVM_ERROR uart_scoreboard.svh(230) @ 7667690000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 380536: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 8174750000: uvm_test_top.env.scb [SCB_TX] el carácter 0x1e previsto para el ciclo 393171 nunca salió por stx
+UVM_ERROR uart_scoreboard.svh(230) @ 10754070000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 537335: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 10777110000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 538487: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 10938390000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 546551: DUT 1, modelo 0
+cc_int_rapida      semilla 1    FALLA sva=0   tx=52    rx=128   lecturas=543    omitidos=79    cov=67.63
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 10044: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 384410000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 18972: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 493530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 24428: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 507210000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 25112: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 665170000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 33010: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 680650000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 33784: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 681150000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 33809: DUT 0x0f, modelo 0x1d
+UVM_ERROR uart_scoreboard.svh(230) @ 726750000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 36089: DUT 1, modelo 0
+cc_loopback_aislado semilla 1    FALLA sva=0   tx=0     rx=131   lecturas=464    omitidos=14    cov=68.30
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 6257: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 9300: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 362390000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 17871: DUT 0x61, modelo 0x21 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 362670000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 17885: DUT 0x61, modelo 0x21 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 362910000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 17897: DUT 0x61, modelo 0x21 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 363150000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 17909: DUT 0x61, modelo 0x21 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 363330000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 17918: DUT 0x61, modelo 0x21 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 363630000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 17933: DUT 0x61, modelo 0x21 (máscara 0xff)
+cc_int_varias      semilla 1    FALLA sva=0   tx=132   rx=130   lecturas=434    omitidos=1     cov=66.05
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 10044: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 362450000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 17874: DUT 0x61, modelo 0x21 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 1520590000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 75781: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 1820110000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 90757: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 1856010000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 92752: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 22364310000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1046247: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 98354490000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 4914388: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 123332790000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 6143471: DUT 0, modelo 1
+cc_int_lenta       semilla 1    FALLA sva=0   tx=52    rx=127   lecturas=434    omitidos=1     cov=74.13
+UVM_ERROR uart_scoreboard.svh(230) @ 1228090000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 61156: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 1503830000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 74943: DUT 0x2c, modelo 0x2e
+UVM_ERROR uart_scoreboard.svh(230) @ 1565110000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 78207: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 22073390000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1031701: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 28334390000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 1344751: DUT 0x61, modelo 0x21 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 129654290000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 6464008: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 133472710000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 6650467: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 135303590000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 6742011: DUT 0x60, modelo 0x20 (máscara 0xff)
+cc_reset_fsm       semilla 1    FALLA sva=0   tx=689   rx=1042  lecturas=3216   omitidos=162   cov=81.67
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 3050: DUT 0xe5, modelo 0x61 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 3092: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 3247: DUT 0x3e, modelo 0x46
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 3252: DUT 0x69, modelo 0x61 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 3260: DUT 0x7c, modelo 0x4b
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 3264: DUT 0x65, modelo 0x61 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 3269: DUT 0x69, modelo 0x02
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 3283: DUT 0x70, modelo 0x66
+cc_loopback        semilla 1    FALLA sva=0   tx=0     rx=128   lecturas=535    omitidos=38    cov=55.25
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 9300: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 341470000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 16825: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 672250000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 33364: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 826790000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 41091: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 950490000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 47276: DUT 0x2f, modelo 0x31
+UVM_ERROR uart_scoreboard.svh(230) @ 965170000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 48010: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1057330000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 52618: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1057470000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 52625: DUT 0xc4, modelo 0xc1 (máscara 0xff)
+cc_reset           semilla 1    FALLA sva=0   tx=16    rx=94    lecturas=388    omitidos=9     cov=75.27
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 10044: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 387250000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 19114: DUT 0xed, modelo 0x61 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 408750000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 20189: DUT 0x27, modelo 0x0a
+UVM_ERROR uart_scoreboard.svh(230) @ 717630000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 35633: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 749030000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 37203: DUT 0x02, modelo 0x1c
+UVM_ERROR uart_scoreboard.svh(230) @ 886650000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 44084: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 933770000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 46440: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 933830000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 46443: DUT 0x01, modelo 0x00 (máscara 0xff)
+cc_rx_llena        semilla 1    FALLA sva=0   tx=0     rx=192   lecturas=547    omitidos=1     cov=57.02
+UVM_ERROR uart_scoreboard.svh(230) @ 3982070000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 198055: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 10446970000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 519500: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 24364830000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1210233: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 26453710000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1322437: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 26676390000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1333771: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 26905610000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1345152: DUT 0, modelo 1
+cc_dl_grande       semilla 1    FALLA sva=0   tx=17    rx=30    lecturas=226    omitidos=6     cov=55.79
+UVM_ERROR uart_scoreboard.svh(230) @ 31764670000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1510505: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 31764790000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 1510511: DUT 0xc2, modelo 0xc1 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 31842510000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1514397: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 39225990000: uvm_test_top.env.scb [SCB_READ] lectura de IIR en el ciclo 1883571: DUT 0xc1, modelo 0xc2 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 51177230000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2510733: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 51587050000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 2531224: DUT 0x61, modelo 0x21 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 76025730000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 3786718: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 89089650000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 4422194: DUT 1, modelo 0
+cc_solo_tx         semilla 1    FALLA sva=0   tx=92    rx=39    lecturas=333    omitidos=17    cov=66.66
+UVM_ERROR uart_scoreboard.svh(230) @ 651110000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 32307: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 21615090000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 1008786: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 27877070000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 1321885: DUT 0x60, modelo 0x20 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 53206170000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2617903: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 56695970000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2811630: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 58526870000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 2903175: DUT 0x60, modelo 0x20 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 60402150000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2998578: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 60402150000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 3006909: DUT 1, modelo 0
+cc_solo_rx         semilla 1    FALLA sva=0   tx=0     rx=133   lecturas=461    omitidos=8     cov=45.39
+UVM_ERROR uart_scoreboard.svh(230) @ 220530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 10044: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 46879310000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2296876: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 46879310000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2297740: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 46879310000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2302828: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 46879310000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 2309164: DUT 1, modelo 0
+cc_tx_llena        semilla 1    FALLA sva=0   tx=151   rx=48    lecturas=438    omitidos=31    cov=63.11
+UVM_ERROR uart_scoreboard.svh(230) @ 589130000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 28808: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1019630000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 50333: DUT 0x69, modelo 0xed
+UVM_ERROR uart_scoreboard.svh(230) @ 1020530000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 50378: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1021630000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 50433: DUT 0x01, modelo 0x00 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 1087710000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 53737: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1387510000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 68727: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 1825310000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 90617: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 1825330000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 90618: DUT 0xf1, modelo 0x13
+cc_sel_ilegal      semilla 1    FALLA sva=0   tx=52    rx=127   lecturas=600    omitidos=10    cov=72.70
+UVM_ERROR uart_scoreboard.svh(230) @ 228410000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 11172: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 707190000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 35111: DUT 0, modelo 1
+UVM_ERROR uart_scoreboard.svh(230) @ 784850000: uvm_test_top.env.scb [SCB_RBR] RBR en el ciclo 38994: DUT 0x00, modelo 0x06
+UVM_ERROR uart_scoreboard.svh(230) @ 799470000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 39725: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 906990000: uvm_test_top.env.scb [SCB_IRQ] int_o en el ciclo 45101: DUT 1, modelo 0
+UVM_ERROR uart_scoreboard.svh(230) @ 953530000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 47428: DUT 0x61, modelo 0x21 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 953870000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 47445: DUT 0x61, modelo 0x20 (máscara 0xff)
+UVM_ERROR uart_scoreboard.svh(230) @ 954210000: uvm_test_top.env.scb [SCB_READ] lectura de LSR en el ciclo 47462: DUT 0x60, modelo 0x20 (máscara 0xff)
+cc_rx_timeout      semilla 1    PASA  sva=0   tx=0     rx=25    lecturas=202    omitidos=0     cov=48.22
+(simulaciones: 220 s)
+=== Resultado: 1 de 27 simulaciones pasan ===
+--- Errores conocidos del DUT (ID: ocurrencias en los logs) ---
+     54 KNOWN_BUG_AMB03
+     32 KNOWN_BUG_AMB04
+      2 KNOWN_BUG_AMB05
+     36 KNOWN_BUG_AMB12
+--- Aserciones que fallaron (ID: ocurrencias; A-MDM-02 es AMB-03) ---
+    139 A-MDM-02
+=== Cobertura fusionada (URG) ===
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
+ 94.17  98.60  92.34  89.56  92.31  93.90  95.00  97.50 
+
+--- Por módulo ---
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 92.23  98.60  92.34  89.34  92.31  93.87  86.96 
+
+
+Total modules in report: 13
+-------------------------------------------------------------------------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
+ 33.33 --     --     --     --     --      33.33 uvm_pkg          
+ 75.66  88.89 --      71.43 --      66.67 --     uart_sync_flops  
+ 85.14  95.95  50.00  98.51 100.00  81.25 --     uart_transmitter 
+ 85.76 100.00 --      86.89  60.00  96.15 --     uart_wb          
+ 90.94 100.00 --      72.82 --     100.00 --     uart_rfifo       
+ 91.40 100.00 --      74.19 --     100.00 --     uart_debug_if    
+ 93.53  96.40 100.00  88.70  95.65  86.89 --     uart_receiver    
+ 93.72 100.00 --      87.44 --     --     --     uart_top         
+ 96.79 100.00  92.38  96.06 --      98.73 --     uart_regs        
+ 97.17 100.00  93.10  97.73 --     100.00  95.00 uart_sva         
+ 97.22 100.00 --     100.00 --      91.67 --     uart_tfifo       
+100.00 100.00 --     100.00 --     100.00 --     raminfr          
+--     --     --     --     --     --     --     tb_top           
+
+--- Grupos de cobertura funcional ---
+ 90.91  90.91    1      100    1        1            64           64                    uart_pkg::uart_coverage::cg_wb      
+ 91.58  91.58    1      100    1        1            64           64                    uart_pkg::uart_coverage::cg_int     
+100.00 100.00    1      100    1        1            64           64                    uart_pkg::uart_coverage::cg_modem   
+100.00 100.00    1      100    1        1            64           64                    uart_pkg::uart_coverage::cg_traffic 
+100.00 100.00    1      100    1        1            64           64                    uart_pkg::uart_coverage::cg_fifo    
+100.00 100.00    1      100    1        1            64           64                    uart_pkg::uart_coverage::cg_cfg     
+100.00 100.00    1      100    1        1            64           64                    uart_pkg::uart_coverage::cg_rst     
+=== Huecos de código dentro de tb_top.dut ===
+--- Totales por métrica ---
+Line Coverage for Module : uart_sync_flops
+TOTAL                        9        8    88.89
+Toggle Coverage for Module : uart_sync_flops
+Branch Coverage for Module : uart_sync_flops
+Branches          6     4       66.67   
+Branches:
+Branches:
+Line Coverage for Module : uart_transmitter
+TOTAL                       74       71    95.95
+Conditions          2        1    50.00
+Toggle Coverage for Module : uart_transmitter
+FSM Coverage for Module : uart_transmitter
+Branch Coverage for Module : uart_transmitter
+Branches          32    26      81.25   
+Branches:
+Branches:
+Line Coverage for Module : uart_wb
+TOTAL                       52       52   100.00
+Toggle Coverage for Module : uart_wb
+FSM Coverage for Module : uart_wb
+Branch Coverage for Module : uart_wb
+Branches          26    25      96.15   
+Branches:
+Branches:
+Branches:
+Branches:
+Branches:
+Line Coverage for Module : uart_rfifo
+TOTAL                       59       59   100.00
+Toggle Coverage for Module : uart_rfifo
+--- Líneas no ejecutadas ---
+117        0/1     ==>          sync_dat_o <= #Tp {width{init_value}};
+                   ==>  MISSING_ELSE
+                   ==>
+                   ==>
+                   ==>
+                   ==>
+                   ==>
+                   ==>
+                   ==>  MISSING_DEFAULT
+296        0/1     ==>  						2'b01:	bit_out <= #1 1'b1;
+298        0/1     ==>  						2'b11:	bit_out <= #1 1'b0;
+                   ==>  MISSING_DEFAULT
+342        0/1     ==>  			tstate <= #1 s_idle;
+                                               ==>  
+                                               ==>  
+           	==>
+           				==>
+           				==>
+           					==>
+           					==>
+--- Condiciones, FSM y ramas no cubiertas ---
+                   MISSING_ELSE
+                   ==>
+Branches:
+-1- -2- -3- Status      
+1   -   -   Covered     
+0   1   -   Not Covered 
+0   0   1   Covered     
+0   0   0   Not Covered 
+-------------------------------------------------------------------------------
+--
+ LINE       349
+ EXPRESSION (lcr[6] ? 1'b0 : stx_o_tmp)
+             ---1--
+-1- Status
+ 0  Covered
+ 1  Not Covered
+-------------------------------------------------------------------------------
+--
+                                               -1-  
+                                               ==>  
+                                               ==>  
+Branches:
+-1- Status      
+1   Not Covered 
+0   Covered     
+--
+0   1   s_idle         0   -               -   -   -   -   -    -    -               -    -    -    -       -    Covered     
+0   1   s_pop_byte     -   2'b00           -   -   -   -   -    -    -               -    -    -    -       -    Covered     
+0   1   s_pop_byte     -   2'b01           -   -   -   -   -    -    -               -    -    -    -       -    Covered     
+0   1   s_pop_byte     -   2'b10           -   -   -   -   -    -    -               -    -    -    -       -    Covered     
+0   1   s_pop_byte     -   2'b11           -   -   -   -   -    -    -               -    -    -    -       -    Covered     
+0   1   s_pop_byte     -   MISSING_DEFAULT -   -   -   -   -    -    -               -    -    -    -       -    Not Covered 
+0   1   s_send_start   -   -               1   -   -   -   -    -    -               -    -    -    -       -    Covered     
+--
+0   1   s_send_start   -   -               0   0   -   -   -    -    -               -    -    -    -       -    Covered     
+0   1   s_send_byte    -   -               -   -   1   -   -    -    -               -    -    -    -       -    Covered     
+0   1   s_send_byte    -   -               -   -   0   1   1    -    -               -    -    -    -       -    Covered     
+0   1   s_send_byte    -   -               -   -   0   1   0    1    -               -    -    -    -       -    Covered     
+0   1   s_send_byte    -   -               -   -   0   1   0    0    2'b00           -    -    -    -       -    Covered     
+0   1   s_send_byte    -   -               -   -   0   1   0    0    2'b01           -    -    -    -       -    Not Covered 
+0   1   s_send_byte    -   -               -   -   0   1   0    0    2'b10           -    -    -    -       -    Covered     
+0   1   s_send_byte    -   -               -   -   0   1   0    0    2'b11           -    -    -    -       -    Not Covered 
+0   1   s_send_byte    -   -               -   -   0   1   0    0    MISSING_DEFAULT -    -    -    -       -    Not Covered 
+0   1   s_send_byte    -   -               -   -   0   0   -    -    -               -    -    -    -       -    Covered     
+--
+0   1   s_send_stop    -   -               -   -   -   -   -    -    -               -    -    1    3'b0xx  -    Covered     
+0   1   s_send_stop    -   -               -   -   -   -   -    -    -               -    -    1    3'b100  -    Covered     
+0   1   s_send_stop    -   -               -   -   -   -   -    -    -               -    -    1    default -    Covered     
+0   1   s_send_stop    -   -               -   -   -   -   -    -    -               -    -    0    -       1    Covered     
+0   1   s_send_stop    -   -               -   -   -   -   -    -    -               -    -    0    -       0    Covered     
+0   1   default        -   -               -   -   -   -   -    -    -               -    -    -    -       -    Not Covered 
+0   0   -              -   -               -   -   -   -   -    -    -               -    -    -    -       -    Covered     
+--
+-------------------------------------------------------------------------------
+states Line No. Covered     
+'h0    198      Covered     
+'h1    205      Covered     
+'h2    214      Covered     
+'h3    217      Not Covered 
+transitions Line No. Covered     
+'h0->'h1    205      Covered     
+'h1->'h0    198      Not Covered 
+'h1->'h2    214      Covered     
+'h2->'h0    198      Covered     
+'h3->'h0    198      Not Covered 
+-------------------------------------------------------------------------------
+--
+1   -               -   Covered     
+0   0               1   Covered     
+0   0               0   Covered     
+0   1               -   Covered     
+0   2 3             -   Covered     
+0   MISSING_DEFAULT -   Not Covered 
+229        	if (wb_rst_i) begin
+--
+sr_rec_start    301      Covered 
+sr_rec_stop     348      Covered 
+sr_wait1        379      Covered 
+transitions                      Line No. Covered     
+sr_ca_lc_parity->sr_check_parity 369      Covered     
+--- Toggle no cubierto ---
+stage1_rst_i    No     No          No          INPUT     
+stage1_clk_en_i No     No          No          INPUT     
+lcr[6]        No     No          No          INPUT     
+wb_adr_i[4]       No     No          No          INPUT     
+wb_adr_int[4]     No     No          No          OUTPUT    
+wb_dat32_o[4:0]   No     No          No          INPUT     
+wb_dat32_o[11:7]  No     No          No          INPUT     
+wb_dat32_o[15:13] No     No          No          INPUT     
+wb_dat32_o[21:18] No     No          No          INPUT     
+wb_dat32_o[27:24] No     No          No          INPUT     
+wb_adr_is[4]        No     No          No          
+data_in[2]     No     No          No          INPUT     
+data_out[2]    No     No          No          OUTPUT    
+word0[2]        No     No          No          
+word1[2]        No     No          No          
+word2[2]        No     No          No          
+word3[2]        No     No          No          
+word4[2]        No     No          No          
+word5[2]        No     No          No          
+word6[2]        No     No          No          
+word7[2]        No     No          No          
+word8[0]        No     No          No          
+word8[2]        No     No          No          
+word9[0]        No     No          No          
+word9[2]        No     No          No          
+word10[2]       No     No          No          
+word11[2]       No     No          No          
+word12[2:0]     No     No          No          
+word13[2:0]     No     No          No          
+word14[2:0]     No     No          No          
+=== Bins funcionales no cubiertos ===
+Uncovered bins
+NAME COUNT AT LEAST NUMBER 
+otra 0     1        1      
+Covered bins
+NAME     COUNT AT LEAST 
+Uncovered bins
+cp_addr               cp_rw       COUNT AT LEAST NUMBER 
+[debug2 , debug1]     [escritura] --    --       2      
+[reg_[05] , reg_[06]] [escritura] --    --       2      
+Covered bins
+Uncovered bins
+NAME COUNT AT LEAST NUMBER 
+otra 0     1        1      
+Covered bins
+NAME     COUNT AT LEAST 
+Uncovered bins
+cp_addr               cp_rw       COUNT AT LEAST NUMBER 
+[debug2 , debug1]     [escritura] --    --       2      
+[reg_[05] , reg_[06]] [escritura] --    --       2      
+Covered bins
+Uncovered bins
+cp_id  cp_npend           COUNT AT LEAST NUMBER 
+[ms]   [tres_o_mas , dos] --    --       2      
+[thre] [tres_o_mas]       0     1        1      
+[ti]   [tres_o_mas , dos] --    --       2      
+[rls]  [tres_o_mas]       0     1        1      
+Uncovered bins
+cp_id cp_tl  COUNT AT LEAST NUMBER 
+[ti]  [tl14] 0     1        1      
+[ti]  [tl4]  0     1        1      
+Covered bins
+Uncovered bins
+cp_id  cp_npend           COUNT AT LEAST NUMBER 
+[ms]   [tres_o_mas , dos] --    --       2      
+[thre] [tres_o_mas]       0     1        1      
+[ti]   [tres_o_mas , dos] --    --       2      
+[rls]  [tres_o_mas]       0     1        1      
+Uncovered bins
+cp_id cp_tl  COUNT AT LEAST NUMBER 
+[ti]  [tl14] 0     1        1      
+[ti]  [tl4]  0     1        1      
+Covered bins
+(t = 224 s)
+Reporte HTML: urg_all/dashboard.html

@@ -1,6 +1,6 @@
 psSimBaseName                      	simv
 psLogFileName                      	comp.log
-pDaiDir                            	/mnt/vol_NFS_rh003/Est_Veri_II2026/SALAS_MORALES_YULIANA_VeriII26/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/simv.daidir
+pDaiDir                            	/mnt/vol_NFS_rh003/Est_Veri_II2026/LEZCANO_FERNANDEZ_CRISTHIAN_VeriII26/VeriProyectoII/Proyecto-2-Verificaci-n-funcional-de-circuitos-integrados-/simv.daidir
 destPath                           	csrc/
 fSharedMaster                      	0
 fHsimPCSharedLibSpecified          	0

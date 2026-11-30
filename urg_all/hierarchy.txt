@@ -3,25 +3,25 @@ Design Hierarchy
 
 ----------------
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
- 85.72  97.20  87.10  83.65  58.97  92.38  95.00 tb_top 
+ 93.62  98.60  92.34  89.56  92.31  93.90  95.00 tb_top 
   
   ----------------
   SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT     
-   85.72  97.20  87.10  83.65  58.97  92.38  95.00 dut 
+   93.62  98.60  92.34  89.56  92.31  93.90  95.00 dut 
     
     ----------------
     SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT      
-     89.61 100.00 --      68.82 --     100.00 --     dbg  
-     83.13  96.69  86.30  82.29  58.82  91.55 --     regs 
+     91.40 100.00 --      74.19 --     100.00 --     dbg  
+     94.50  98.34  92.24  91.54  97.06  93.31 --     regs 
       
       ----------------
       SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                   
-       73.28  88.89 --      64.29 --      66.67 --     i_uart_sync_flops 
-       80.98  94.19 100.00  68.85  56.52  85.33 --     receiver          
+       75.66  88.89 --      71.43 --      66.67 --     i_uart_sync_flops 
+       93.17  97.67 100.00  83.20  95.65  89.33 --     receiver          
         
         ----------------
         SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT         
-         85.66 100.00 --      56.98 --     100.00 --     fifo_rx 
+         92.76 100.00 --      78.29 --     100.00 --     fifo_rx 
           
           ----------------
           SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT       
@@ -29,11 +29,11 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
       
       ----------------
       SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT             
-       78.78  97.00  50.00  98.50  63.64  84.78 --     transmitter 
+       86.21  97.00  50.00  99.25 100.00  84.78 --     transmitter 
         
         ----------------
         SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT         
-         97.37 100.00 --      99.24 --      92.86 --     fifo_tx 
+         97.62 100.00 --     100.00 --      92.86 --     fifo_tx 
           
           ----------------
           SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT       
@@ -41,6 +41,6 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
     
     ----------------
     SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT              
-     96.94 100.00  93.10  96.59 --     100.00  95.00 u_uart_sva   
-     85.69 100.00 --      86.61  60.00  96.15 --     wb_interface 
+     97.17 100.00  93.10  97.73 --     100.00  95.00 u_uart_sva   
+     85.76 100.00 --      86.89  60.00  96.15 --     wb_interface 
 
