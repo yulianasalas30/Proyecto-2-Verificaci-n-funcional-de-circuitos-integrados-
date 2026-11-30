@@ -1,36 +1,6 @@
-//-------------------
-// uart_scoreboard.svh
-// Scoreboard y modelo de referencia para el UART
-//
-//Este modelo avanza ciclo a ciclo (o marcas de DL ) , tiene un retraso para que monitores
-//puedan capturar los datos y enviarlos al scoreboard, viene de uart_scb_cfg, los monitorees tienen 
-//un identificador para ver lo que ocurrio y scoreboard ordena
-//
-//Lo que compara es lo siguiente:
-// -Cada lectura de los registros por el bus contra RBR, IER, IIR, LCR, LSR, MSR,
-// scratch y la lectura de MCR, ademas el DLAB=1, con 0 da DLL y con 1 da DLM
-// -Caracter que sale por stx, contra lo que saca TX
-// -Los bytes de RBR con el primero de RX, o escrituras a THR en loopback
-// -el int_o comparado con cambios y tolerancia de 2 ciclos
-// -RTS y DTR contra el ultimo de  MCR
-// -Errores conocidos y un knob de uart_scb_cfg para ver si es error o aviso
-//
-//Memorias con colas de 16, una sobrescribe el mas antiguo, esto desde RTL
-//------------------------- ver en que posicion queda, tiene que tener un modelo, revisar historia de cola
-
-//funciona en nivel mas alto
-
-//XX simulacion no sabe que es
-
-// Tolerancias: las máquinas del DUT solo avanzan en las marcas, así que los
-// eventos del DUT ocurren entre 0 y DL + unos ciclos después del instante
-// nominal del modelo. En esa ventana no se comparan los bits afectados y se
-// cuenta como "omitido por ambigüedad".
-// ------
-
 typedef enum {EV_WB, EV_CFG, EV_FIFO, EV_IIR, EV_MDM, EV_RST, EV_EPI} uart_evt_e;
 
-//evento para la cobertura (uart_cov.svh)
+//evento para la cobertura 
 class uart_evt extends uvm_object;
   `uvm_object_utils(uart_evt)
   uart_evt_e       kind;
@@ -42,13 +12,13 @@ class uart_evt extends uvm_object;
   bit [1:0]        tl_sel;
   bit [3:0]        ier;
   bit              is_tx;
-  int unsigned     level;   //nivel antes de la operacion
-  bit [3:0]        iid;   //codigo leido del dut
-  int unsigned     npend;   //pendientes segun el modelo
-  longint unsigned delay;   //ciclos desde que subio int_o
-  int unsigned     sig;            // 0 cts, 1 dsr, 2 ri, 3 dcd
+  int unsigned     level;//nivel antes de la operacion
+  bit [3:0]        iid;//codigo leido del dut
+  int unsigned     npend;//pendientes segun el modelo
+  longint unsigned delay;//ciclos desde que subio int_o
+  int unsigned     sig;// 0 cts, 1 dsr, 2 ri, 3 dcd
   bit              rising;
-  bit              busy;   //el reset cayo con trafico
+  bit              busy;//el reset cayo con trafico
   uart_dir_e       dir;
   int unsigned     nchars;
   function new(string name = "uart_evt"); super.new(name); endfunction
@@ -57,7 +27,7 @@ endclass
 //dato de una fifo del modelo
 class uart_ent;
   bit [7:0] val;
-  bit       alt_v;   //valor alternativo (AMB-12)
+  bit       alt_v;//valor alternativo (AMB-12)
   bit [7:0] alt;
   function new(bit [7:0] v);
     val = v; alt_v = 0; alt = 0;
@@ -66,57 +36,57 @@ endclass
 
 //caracter que se espera ver en stx
 class uart_txexp;
-  bit [7:0]        val;
-  bit              alt_v;
-  bit [7:0]        alt;
-  longint unsigned start_pred;   //donde deberia bajar el start
-  longint unsigned end_pred;   //fin previsto de la trama
-  bit [4:0]        lcr_snap;   //formato con que salio de la fifo
-  bit [15:0]       dl_snap;
+  bit [7:0] val;
+  bit alt_v;
+  bit [7:0] alt;
+  longint unsigned start_pred;//donde deberia bajar el start
+  longint unsigned end_pred;//fin previsto de la trama
+  bit [4:0] lcr_snap;//formato con que salio de la fifo
+  bit [15:0] dl_snap;
 endclass
 
-typedef uart_ent   ent_q_t[$];
+typedef uart_ent ent_q_t[$];
 typedef modem_item mdm_q_t[$];
 
 class uart_scoreboard extends uvm_component;
   `uvm_component_utils(uart_scoreboard)
 
   //los conecta uart_env
-  uvm_tlm_analysis_fifo #(wb_item)      wb_fifo;   //accesos al bus
-  uvm_tlm_analysis_fifo #(wb_item)      evt_fifo;   //reset e int_o
-  uvm_tlm_analysis_fifo #(ser_item)     ser_tx_fifo;   //stx
-  uvm_tlm_analysis_fifo #(ser_item)     ser_rx_fifo;   //srx
-  uvm_tlm_analysis_fifo #(modem_item)   mdm_fifo;   //pines de modem
-  uvm_analysis_port #(uart_evt)         cov_ap;
+  uvm_tlm_analysis_fifo #(wb_item) wb_fifo;//accesos al bus
+  uvm_tlm_analysis_fifo #(wb_item) evt_fifo;//reset e int_o
+  uvm_tlm_analysis_fifo #(ser_item) ser_tx_fifo;//stx
+  uvm_tlm_analysis_fifo #(ser_item) ser_rx_fifo; //srx
+  uvm_tlm_analysis_fifo #(modem_item)  mdm_fifo; //pines de modem
+  uvm_analysis_port #(uart_evt) cov_ap;
 
-  uart_env_cfg   cfg;
-  virtual wb_if  vif;
+  uart_env_cfg cfg;
+  virtual wb_if vif;
 
 
 
   //calibracion, se ajusta en la primera corrida
-  int unsigned lag            = 8;   //retraso fijo, en ciclos
-  int unsigned lag_marks      = 40;   //retraso en marcas (16 x DL) para que los monitores alcancen a publicar
-  int unsigned tol_marks      = 3;   //tolerancia del inicio de trama en stx, en marcas
-  int unsigned tx_start_marks = 1;   //marcas entre sacar de la fifo y el start
-  int unsigned rx_lat         = 4;   //ciclos de la mitad del stop al push en la rx fifo
-  int unsigned int_tol        = 4;   //ambiguedad al comparar int_o
-  bit          int_check_en   = 1;   //comparar int_o contra el modelo
-  bit          check_fmt      = 1;   //comparar el formato del monitor con LCR y DL
+  int unsigned lag = 8;//retraso fijo, en ciclos
+  int unsigned lag_marks= 40;//retraso en marcas (16 x DL) para que los monitores alcancen a publicar
+  int unsigned tol_marks= 3;//tolerancia del inicio de trama en stx, en marcas
+  int unsigned tx_start_marks = 1; //marcas entre sacar de la fifo y el start
+  int unsigned rx_lat= 4; //ciclos de la mitad del stop al push en la rx fifo
+  int unsigned int_tol= 4;//ambiguedad al comparar int_o
+  bit int_check_en   = 1; //comparar int_o contra el modelo
+  bit check_fmt = 1;  //comparar el formato del monitor con LCR y DL
 
-  bit [7:0]   lcr = 8'h03;
-  bit [3:0]   ier;
+  bit [7:0] lcr = 8'h03;
+  bit [3:0] ier;
   bit [4:0]   mcr, mcr_prev;
-  bit [7:0]   scr;
+  bit [7:0]  scr;
   bit [1:0]   fcr_tl = 2'b11;
   bit [15:0]  dl;
-  bit         in_reset = 1;
+  bit in_reset = 1;
 
-  ent_q_t     txq, rxq;   //fifos de 16
-  uart_txexp  tx_exp[$];   //lo que se espera en stx
+  ent_q_t txq, rxq; //fifos de 16
+  uart_txexp  tx_exp[$]; //lo que se espera en stx
   uart_txexp  tx_cur;   //caracter que esta saliendo
-  bit         tx_busy;
-  bit         thre = 1, temt = 1, oe;
+  bit  tx_busy;
+  bit  thre = 1, temt = 1, oe;
   int unsigned tx_unc;   //pushes dudosos con la tx fifo llena
 
   longint unsigned thre_deadline, tx_idle_at, tx_pop_at, thr_wr_at;
@@ -139,9 +109,9 @@ class uart_scoreboard extends uvm_component;
   localparam bit TERI_ON_PIN_RISE = 1'b0;
 
   //items por estampa
-  wb_item         bus_at[longint unsigned];
-  bit             rst_at[longint unsigned];
-  ser_item        tx_at[longint unsigned];
+  wb_item  bus_at[longint unsigned];
+  bit  rst_at[longint unsigned];
+  ser_item  tx_at[longint unsigned];
   //formato con que el monitor decodifico cada caracter de stx, guardado cuando llego:
   //el modelo lo procesa mas tarde (lag) y para entonces cfg.ser ya pudo cambiar
   typedef struct { int unsigned dl, nbits; bit stb, pen, eps; } ser_fmt_t;
@@ -160,7 +130,7 @@ class uart_scoreboard extends uvm_component;
   int unsigned n_rbr_empty, n_overrun, n_tx_full, n_stage2, n_cut;
   longint unsigned rst_assert_at;   //ciclo del ultimo reset
   int unsigned n_known[string];
-  string       hist[$];                          //ultimos accesos al bus, para el mensaje de SCB_IRQ
+  string       hist[$];//ultimos accesos al bus, para el mensaje de SCB_IRQ
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -367,15 +337,15 @@ class uart_scoreboard extends uvm_component;
 
   function uart_evt new_evt(uart_evt_e k);
     uart_evt e = new("e");
-    e.kind   = k;
-    e.wls    = lcr[1:0];
-    e.stb    = lcr[2];
-    e.pen    = lcr[3];
-    e.eps    = lcr[4];
-    e.loop   = mcr[4];
-    e.dl     = dl;
+    e.kind= k;
+    e.wls= lcr[1:0];
+    e.stb=lcr[2];
+    e.pen= lcr[3];
+    e.eps = lcr[4];
+    e.loop= mcr[4];
+    e.dl= dl;
     e.tl_sel = fcr_tl;
-    e.ier    = ier;
+    e.ier = ier;
     return e;
   endfunction
 

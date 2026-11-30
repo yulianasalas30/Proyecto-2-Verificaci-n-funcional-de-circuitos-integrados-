@@ -406,7 +406,7 @@ endclass
 
 
 //------------------------------------------predictor --------------------------------
-//antes de cada transacción elige el mapa
+//antes de cada transaccion elige el mapa
 //RAL no puede entender el sel ilegal o direcciones sin registro
 
 class uart_reg_predictor extends uvm_reg_predictor #(wb_item);

@@ -1,13 +1,9 @@
-
-// uart_test.svh
-
-
 class uart_test extends uvm_test;
   `uvm_component_utils(uart_test)
 
-  uart_env     env;
+  uart_env env;
   uart_env_cfg cfg;
-  int unsigned timeout_us = 2000000;   // 2 s de simulación (100 M de ciclos a 50 MHz)
+  int unsigned timeout_us = 2000000;// 2 s de simulación (100 M de ciclos a 50 MHz)
 
   function new(string name = "uart_test", uvm_component parent = null);
     super.new(name, parent);

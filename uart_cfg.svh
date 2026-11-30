@@ -19,7 +19,7 @@ class uart_ser_agent_cfg extends uvm_object;
   `uvm_object_utils(uart_ser_agent_cfg)
   virtual uart_ser_if     vif;
   uvm_active_passive_enum is_active = UVM_ACTIVE;
-  // Formato vigente. Lo actualiza la secuencia virtual al reprogramar el DUT.
+  //formato vigente. Lo actualiza la secuencia virtual al reprogramar el DUT.
   int unsigned nbits = 8;     // largo del carácter: 5 a 8
   bit          stb, pen, eps; // 2 bits de parada, paridad habilitada, paridad par
   int unsigned dl    = 1;     // divisor: un bit dura 16 x dl ciclos
