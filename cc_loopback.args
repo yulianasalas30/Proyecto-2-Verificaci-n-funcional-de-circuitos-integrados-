@@ -1,0 +1,4 @@
+# caso de esquina 14 - Modo loopback
+# este caso activa MCR[4] en loopback en todas las configuraciones
+# En loopback la idea es que lo que sale por TX vuelve internamente a RX sin pasar por los pines
++UART_MCR_LOOP_PCT=100

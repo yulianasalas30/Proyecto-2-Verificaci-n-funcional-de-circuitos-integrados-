@@ -1,0 +1,11 @@
+# caso de esquina 7 - hay varias interrupciones pendientes al mismo tiempo
+# este caso activa en IER las interrupciones de THRE de errores de linea y de modem
+# y manda trafico TX y RX a la vez y mueve las señales del modem y hace que el software tarde en atender
+# la idea es que se junten varias fuentes y se pruebe que interrupcion tiene prioridad en IIR.
++UART_IER_THRE_PCT=100
++UART_IER_RLS_PCT=100
++UART_IER_MS_PCT=100
++UART_DIR_WEIGHTS=0,0,1
++UART_SVC_DELAY_MIN=10
++UART_SVC_DELAY_MAX=20
++UART_MDM_TOGGLE_PCT=50

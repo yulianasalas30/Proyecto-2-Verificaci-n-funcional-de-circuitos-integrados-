@@ -1,0 +1,4 @@
+# caso de esquina 5 - Interrupcion atendida rápido
+# hace que el software atiende la interrupción de inmediato con un retraso de 0
++UART_SVC_DELAY_MIN=0
++UART_SVC_DELAY_MAX=0

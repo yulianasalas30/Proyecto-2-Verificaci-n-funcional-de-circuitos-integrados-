@@ -1,0 +1,8 @@
+# caso de esquina 15 - loopback con ruido en srx y cambios en el modem
+# este caso lo que hace es que hace un loopback siempre activo y mientras tanto se mete ruido por el pin srx y se mueven
+# las entradas del modem
+# la idea principal es que en loopback el UART debe ignorar el pin srx y las entradas del modem, solo usa lo interno
+# Si el ruido o los cambios se notan, hay un error
++UART_MCR_LOOP_PCT=100
++UART_SER_LOOP_NOISE_PCT=100
++UART_MDM_TOGGLE_PCT=80
